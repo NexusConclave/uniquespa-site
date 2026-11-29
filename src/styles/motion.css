@@ -21,6 +21,9 @@
 
 @keyframes fx-in-rise { from { opacity: 0; translate: 0 var(--fx-rise); } to { opacity: 1; translate: 0 0; } }
 @keyframes fx-in-fade { from { opacity: 0; } to { opacity: 1; } }
+/* starts at 0.01, not 0: LCP still counts the element at first paint (owner opening sequence, 29 Nov 2026) */
+@keyframes fx-in-soft { from { opacity: 0.01; } to { opacity: 1; } }
+@keyframes fx-write { from { opacity: 0.01; clip-path: inset(-0.2em 100% -0.3em -0.2em); } to { opacity: 1; clip-path: inset(-0.2em -0.4em -0.3em -0.2em); } }
 @keyframes fx-settle { from { scale: 1.06; } to { scale: 1; } }
 @keyframes fx-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes fx-swap { from { opacity: 0; translate: 0 0.35em; } to { opacity: 1; translate: 0 0; } }
@@ -177,6 +180,27 @@
     animation-name: fx-draw; animation-duration: 0.9s; animation-timing-function: var(--fx-ease); animation-fill-mode: both;
     animation-delay: calc(0.15s + var(--pi, 0) * 0.09s);
   }
+  /* ---------- Home opening sequence (owner request, 29 Nov 2026) ----------
+     The lotus starts drawing first and finishes after the headline: 1 wordmark fades in, 2 bottom bar fades in,
+     3 "Hands that listen." writes itself word by word, lotus completes, 4 subhead, 5 buttons, 6 rating, 7 photo fades in.
+     Opacity starts at 0.01 so the LCP is still recorded at first paint. Home only (:has(.door)). */
+  :root[data-fx-intro]:not([data-motion='paused']):has(.door) .brand .lotus path {
+    animation-duration: 1.3s; animation-delay: calc(var(--pi, 0) * 0.18s);
+  }
+  :root[data-fx]:not([data-motion='paused']):has(.door) :is(.brand__word, .bottom-bar, .door__frame, .hero__title .hw) {
+    animation-name: fx-in-soft; animation-duration: 0.6s; animation-timing-function: var(--fx-ease); animation-fill-mode: both;
+  }
+  :root[data-fx]:not([data-motion='paused']):has(.door) .brand__word { animation-delay: 0.15s; }
+  :root[data-fx]:not([data-motion='paused']):has(.door) .bottom-bar { animation-delay: 0.35s; }
+  :root[data-fx]:not([data-motion='paused']):has(.door) .hero__title .hw { display: inline-block; animation-name: fx-write; animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+  :root[data-fx]:not([data-motion='paused']):has(.door) .hero__title .hw:nth-child(1) { animation-delay: 0.55s; }
+  :root[data-fx]:not([data-motion='paused']):has(.door) .hero__title .hw:nth-child(2) { animation-delay: 0.95s; }
+  :root[data-fx]:not([data-motion='paused']):has(.door) .hero__title .hw:nth-child(3) { animation-delay: 1.35s; }
+  :root[data-fx]:not([data-motion='paused']):has(.door) .hero__sub { animation-delay: 2.05s; }
+  :root[data-fx]:not([data-motion='paused']):has(.door) .hero__actions { animation-delay: 2.25s; }
+  :root[data-fx]:not([data-motion='paused']):has(.door) .hero__rating { animation-delay: 2.45s; }
+  :root[data-fx]:not([data-motion='paused']):has(.door) .door__frame { animation-duration: 0.9s; animation-delay: 2.65s; }
+
   /* Mobile menu: the lotus draws each time the menu opens (owner request, 27 Nov 2026: the logo draws wherever it appears) */
   :root[data-fx]:not([data-motion='paused']) dialog[open] .mm__brand .lotus path {
     stroke-dasharray: 1 1;

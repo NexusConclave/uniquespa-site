@@ -69,9 +69,9 @@ const og = ogImage ? new URL(ogImage, SITE_URL).href : undefined;
     <script is:inline>
       /* Pause motion: applied before first paint (no flash). Storage can throw in private mode. */
       try { if (localStorage.getItem('ush-motion') === 'paused') document.documentElement.setAttribute('data-motion', 'paused'); } catch (e) {}
-      /* Motion (styles/motion.css): JS is on, so load sequences may run; the lotus draws once per visit. */
+      /* Motion (styles/motion.css): JS is on, so load sequences may run; the lotus draws on every full page load. */
       document.documentElement.setAttribute('data-fx', '');
-      try { if (!sessionStorage.getItem('ush-intro')) { document.documentElement.setAttribute('data-fx-intro', ''); sessionStorage.setItem('ush-intro', '1'); } } catch (e) {}
+      document.documentElement.setAttribute('data-fx-intro', '');   /* every full page load (owner, 29 Nov 2026); never replayed on an in-site page change */
     </script>
     {CF_ANALYTICS_TOKEN && (
       <script is:inline define:vars={{ cfToken: CF_ANALYTICS_TOKEN }}>
