@@ -159,7 +159,7 @@ const bandQuote = review('anna-k');   // null until approved (or PREVIEW)
   <!-- 4 · Katy -->
   <Section labelledby="katy-title" class="katy">
     <div class="katy__grid">
-      <ArchFrame asset="hands-4x5" ratio="4 / 5" sizes="(min-width: 900px) 34vw, min(100vw, 560px)" class="katy__arch" parallax open />
+      <ArchFrame asset="hands-4x5" ratio="4 / 5" sizes="(min-width: 900px) 34vw, 100vw" class="katy__arch" open />
       <div class="katy__text">
         <p class="eyebrow">Book with the owner</p>
         <h2 id="katy-title">Massage with <em>Katy</em></h2>
@@ -309,8 +309,7 @@ const bandQuote = review('anna-k');   // null until approved (or PREVIEW)
   .katy__grid { display: grid; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
   @media (min-width: 900px) { .katy__grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); } }
   :global(.katy__arch) { width: min(100%, 440px); justify-self: center; }
-  @media (max-width: 899px) { :global(.katy__arch) { width: min(100vw, 560px); justify-self: center; position: relative; left: 0; } }
-  @media (max-width: 592px) { .katy__grid :global(.katy__arch) { width: 100vw; justify-self: start; margin-left: calc(-1 * var(--gutter)); } }   /* full width: the arch opens as you scroll (ArchFrame open) */
+  @media (max-width: 899px) { .katy__grid :global(.katy__arch) { width: 100vw; justify-self: start; margin-left: calc(-1 * var(--gutter)); } }   /* full bleed, same as the hero (ArchFrame open) */
   .katy__text { display: flex; flex-direction: column; gap: 1.1rem; }
   :global(.katy__svc) { margin-top: 0.5rem; }
   :global(.katy__quote) { margin-top: 1.25rem; padding-top: 1.5rem; border-top: 1px solid var(--hairline); }

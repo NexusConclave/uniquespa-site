@@ -50,21 +50,35 @@ const img = typeof a === 'string' ? getAsset(a) : a;
     background: var(--sand);
   }
 
-  /* Opening arch (phones and tablets <900px). The frame is full width (capped at the photo's own width, never upscaled).
-     At rest the photo shows as an arch about 78% wide; as it scrolls in, the arch widens to the full frame.
-     Bottom inset is always 0, so there is never empty space under it. Static (no animation) when the browser has no
-     scroll-driven animations, the visitor prefers reduced motion, or Pause motion is on: the arch just stays an arch. */
+  /* Opening arch (phones and tablets <900px): the same size and motion as the Home hero (DoorStage, portrait), owner
+     request 29 Nov 2026. The figure is a full-width stage; the picture is a sticky full-screen frame; the photo starts as
+     an arch (inset 2% 6% 0, a true semicircle top) and widens to fill the screen as you scroll, then holds while you keep
+     scrolling, exactly like the top photo. Bottom inset is always 0, so there is never empty space under it.
+     Static (no sticky, no animation, no dead scroll) with reduced motion, Pause motion, JS off, no scroll-driven
+     animation support, or a screen under 500px tall: a full-width arch at rest. */
   @media (max-width: 899px) {
-    .arch[data-open] :global(img) { clip-path: inset(4% 11% 0 11% round 39cqi 39cqi 0 0); }
+    .arch[data-open] { aspect-ratio: auto; height: min(118vw, 74svh); }
+    .arch[data-open] :global(img) { clip-path: inset(2% 6% 0 6% round 44cqi 44cqi 0 0); }
     @keyframes arch-open {
-      from { clip-path: inset(4% 11% 0 11% round 39cqi 39cqi 0 0); }
+      from { clip-path: inset(2% 6% 0 6% round 44cqi 44cqi 0 0); }
       to { clip-path: inset(0 0 0 0 round 0 0 0 0); }
     }
-    @supports (animation-timeline: view()) {
-      @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (timeline-scope: --a) {
+      @media (prefers-reduced-motion: no-preference) and (min-height: 500px) {
+        :global(html[data-fx]:not([data-motion='paused'])) .arch[data-open] {
+          height: calc(100svh - var(--header-h) + 70svh);   /* same stage as the hero: frame + 70svh of hold */
+          view-timeline: --arch block;
+          view-timeline-inset: var(--header-h) 0px;
+        }
+        :global(html[data-fx]:not([data-motion='paused'])) .arch[data-open] :global(picture) {
+          display: block;
+          position: sticky;
+          top: var(--header-h);
+          height: calc(100svh - var(--header-h));
+        }
         :global(html[data-fx]:not([data-motion='paused'])) .arch[data-open] :global(img) {   /* JS on only, like the site's other motion */
           animation-name: arch-open; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto;
-          animation-timeline: view(); animation-range: entry 40% cover 55%;
+          animation-timeline: --arch; animation-range: entry 35% contain 45%;
         }
       }
     }
