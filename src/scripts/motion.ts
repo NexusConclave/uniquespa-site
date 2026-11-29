@@ -178,10 +178,23 @@ function revealAtEnd(): void {
 }
 
 /* ---------- page lifecycle ---------- */
+/* Home opening sequence: the moment the visitor scrolls, finish every intro fade so nothing is ever left hidden
+   for a fast scroller (owner sequence, 29 Nov 2026; styles/motion.css). */
+const INTRO = '.brand__word, .bottom-bar, .door__frame, .hero__title .hw, .hero__sub, .hero__actions, .hero__rating';
+function finishIntroOnScroll(signal: AbortSignal): void {
+  if (!document.querySelector('.door')) return;
+  window.addEventListener('scroll', () => {
+    document.querySelectorAll(INTRO).forEach((el) => el.getAnimations().forEach((a) => {
+      if (a instanceof CSSAnimation && a.animationName === 'fx-in-soft') a.finish();
+    }));
+  }, { passive: true, once: true, signal });
+}
+
 function init(): void {
   teardown();
   abort = new AbortController();
   parallaxFallback(abort.signal);
+  finishIntroOnScroll(abort.signal);
   if (!motionOn() || !('IntersectionObserver' in window)) return;
   io = new IntersectionObserver(reveal, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
   ro = 'ResizeObserver' in window ? new ResizeObserver((list) => list.forEach((e) => layoutDoor(e.target as HTMLElement))) : null;

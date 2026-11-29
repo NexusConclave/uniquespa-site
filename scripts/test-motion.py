@@ -7,7 +7,7 @@
 - Same with scroll-driven animations unavailable (Safari < 26 / Firefox simulation): reveals and parallax still run.
 - Reduced motion, Pause motion and JS off: nothing armed, no word split, no load animation, ticker static, all visible.
 - Word-split headings keep their accessible name; the ticker lists live treatments only and has a working Pause.
-- Header lotus draws on the first page of a visit only. Chip price cross-fade fires. Menu items cascade.
+- Header lotus draws on every full page load (owner, 29 Nov 2026), not on in-site page changes. Chip price cross-fade fires. Menu items cascade.
 - CLS < 0.1 on Home while scrolling (390, 1440); Home LCP < 2.5 s on throttled mobile (4x CPU, ~1.6 Mbps, 150 ms RTT).
 """
 import functools, http.server, json, os, re, socketserver, sys, threading
@@ -155,7 +155,7 @@ def run():
         mm = pg.evaluate("() => [...document.querySelectorAll('#mobile-menu .mm__actions > *')].map(e => getComputedStyle(e).animationName)")
         check('mobile menu: items cascade in as it opens', mm and all(a == 'fx-in-rise' for a in mm), mm[:3])
         pg.keyboard.press('Escape')
-        # lotus intro: first page only
+        # lotus intro: every full page load, not on in-site page changes
         first = pg.evaluate("document.documentElement.hasAttribute('data-fx-intro')")
         ctx.close()
         ctx = b.new_context(viewport={'width': 1440, 'height': 900}); pg = ctx.new_page()
@@ -165,7 +165,7 @@ def run():
         a2 = pg.evaluate("() => [document.documentElement.hasAttribute('data-fx-intro'), document.documentElement.hasAttribute('data-fx'), getComputedStyle(document.querySelector('.brand .lotus path')).animationName]")
         pg.reload(wait_until='load')
         a3 = pg.evaluate("() => document.documentElement.hasAttribute('data-fx-intro')")
-        check('header lotus draws on the first page of a visit only (not after a page change or reload)', a1 == [True, 'fx-draw'] and a2 == [False, True, 'none'] and a3 is False, [a1, a2, a3])
+        check('header lotus draws on every full page load (owner, 29 Nov 2026), not replayed on an in-site page change', a1 == [True, 'fx-draw'] and a2 == [False, True, 'none'] and a3 is True, [a1, a2, a3])
         # hover: outline button fill sweep and link underline
         pg.goto(base + '/', wait_until='load'); pg.wait_for_timeout(1200)
         btn = pg.locator('.hero__actions .btn--outline').first; btn.hover(); pg.wait_for_timeout(600)
