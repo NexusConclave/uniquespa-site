@@ -309,6 +309,12 @@ const bandQuote = review('anna-k');   // null until approved (or PREVIEW)
   .katy__grid { display: grid; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
   @media (min-width: 900px) { .katy__grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); } }
   :global(.katy__arch) { width: min(100%, 440px); justify-self: center; }
+  /* Phones: balance the space around the photo (owner, 29 Nov 2026): no extra top padding, so the gap above the
+     photo is the previous section's bottom padding (var(--section)); the gap below is the same var(--section). */
+  @media (max-width: 899px) {
+    :global(.section.katy) { padding-top: 0; }
+    .katy__grid { gap: var(--section); }
+  }
   @media (max-width: 899px) { .katy__grid :global(.katy__arch) { width: 100vw; justify-self: start; margin-left: calc(-1 * var(--gutter)); } }   /* full bleed, same as the hero (ArchFrame open) */
   .katy__text { display: flex; flex-direction: column; gap: 1.1rem; }
   :global(.katy__svc) { margin-top: 0.5rem; }
