@@ -15,7 +15,7 @@ interface Props {
   loading?: 'lazy' | 'eager';
   class?: string;
   parallax?: boolean;      // gentle scroll drift (styles/motion.css)
-  open?: boolean;          // phones (<900px): the arch widens to full width as it scrolls into view, like the Home hero (owner, 29 Nov 2026)
+  open?: boolean;          // phones (<900px): card-sized arch that opens to a rounded card as it scrolls into view (owner, 29 Nov 2026)
 }
 const { asset: a, ratio = '4 / 5', sizes = '(min-width: 1024px) 40vw, 90vw', alt, loading = 'lazy', class: cls, parallax = false, open = false } = Astro.props;
 const img = typeof a === 'string' ? getAsset(a) : a;
@@ -50,35 +50,21 @@ const img = typeof a === 'string' ? getAsset(a) : a;
     background: var(--sand);
   }
 
-  /* Opening arch (phones and tablets <900px): the same size and motion as the Home hero (DoorStage, portrait), owner
-     request 29 Nov 2026. The figure is a full-width stage; the picture is a sticky full-screen frame; the photo starts as
-     an arch (inset 2% 6% 0, a true semicircle top) and widens to fill the screen as you scroll, then holds while you keep
-     scrolling, exactly like the top photo. Bottom inset is always 0, so there is never empty space under it.
-     Static (no sticky, no animation, no dead scroll) with reduced motion, Pause motion, JS off, no scroll-driven
-     animation support, or a screen under 500px tall: a full-width arch at rest. */
+  /* Opening arch (phones and tablets <900px), owner request 29 Nov 2026: card-sized (the width of the text, like the
+     "What would you like today?" cards), starts as an arch and opens to a rounded card as it scrolls into view.
+     Bottom inset is always 0, so there is never empty space under it. Static arch with reduced motion, Pause motion,
+     JS off, or no scroll-driven animation support. */
   @media (max-width: 899px) {
-    .arch[data-open] { aspect-ratio: auto; height: min(118vw, 74svh); }
     .arch[data-open] :global(img) { clip-path: inset(2% 6% 0 6% round 44cqi 44cqi 0 0); }
     @keyframes arch-open {
       from { clip-path: inset(2% 6% 0 6% round 44cqi 44cqi 0 0); }
-      to { clip-path: inset(0 0 0 0 round 0 0 0 0); }
+      to { clip-path: inset(0 0 0 0 round var(--radius-card) var(--radius-card) var(--radius-card) var(--radius-card)); }
     }
-    @supports (animation-timeline: view()) and (timeline-scope: --a) {
-      @media (prefers-reduced-motion: no-preference) and (min-height: 500px) {
-        :global(html[data-fx]:not([data-motion='paused'])) .arch[data-open] {
-          height: calc(100svh - var(--header-h) + 70svh);   /* same stage as the hero: frame + 70svh of hold */
-          view-timeline: --arch block;
-          view-timeline-inset: var(--header-h) 0px;
-        }
-        :global(html[data-fx]:not([data-motion='paused'])) .arch[data-open] :global(picture) {
-          display: block;
-          position: sticky;
-          top: var(--header-h);
-          height: calc(100svh - var(--header-h));
-        }
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
         :global(html[data-fx]:not([data-motion='paused'])) .arch[data-open] :global(img) {   /* JS on only, like the site's other motion */
           animation-name: arch-open; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto;
-          animation-timeline: --arch; animation-range: entry 35% contain 45%;
+          animation-timeline: view(); animation-range: entry 30% cover 50%;
         }
       }
     }

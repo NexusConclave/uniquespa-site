@@ -159,7 +159,7 @@ const bandQuote = review('anna-k');   // null until approved (or PREVIEW)
   <!-- 4 · Katy -->
   <Section labelledby="katy-title" class="katy">
     <div class="katy__grid">
-      <ArchFrame asset="hands-4x5" ratio="4 / 5" sizes="(min-width: 900px) 34vw, 100vw" class="katy__arch" open />
+      <ArchFrame asset="hands-4x5" ratio="4 / 5" sizes="(min-width: 900px) 34vw, 92vw" class="katy__arch" open />
       <div class="katy__text">
         <p class="eyebrow">Book with the owner</p>
         <h2 id="katy-title">Massage with <em>Katy</em></h2>
@@ -315,7 +315,7 @@ const bandQuote = review('anna-k');   // null until approved (or PREVIEW)
     :global(.section.katy) { padding-top: 0; }
     .katy__grid { gap: var(--section); }
   }
-  @media (max-width: 899px) { .katy__grid :global(.katy__arch) { width: 100vw; justify-self: start; margin-left: calc(-1 * var(--gutter)); } }   /* full bleed, same as the hero (ArchFrame open) */
+  @media (max-width: 899px) { .katy__grid :global(.katy__arch) { width: 100%; max-width: 560px; } }   /* card width, like the treatment cards (ArchFrame open) */
   .katy__text { display: flex; flex-direction: column; gap: 1.1rem; }
   :global(.katy__svc) { margin-top: 0.5rem; }
   :global(.katy__quote) { margin-top: 1.25rem; padding-top: 1.5rem; border-top: 1px solid var(--hairline); }
