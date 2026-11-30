@@ -134,7 +134,11 @@ html {
   font-synthesis: none;
   scroll-padding-top: calc(var(--header-h) + 16px);
   scroll-padding-bottom: var(--bar-total);   /* WCAG 2.4.11: the bar never hides focus */
+  /* iPhone Safari ignores overflow-x on <body> alone and grows the canvas to the right (owner report, 30 Nov 2026):
+     clip sideways overflow on <html> too. 'hidden' first for older Safari; 'clip' where supported keeps sticky working. */
+  overflow-x: hidden;
 }
+@supports (overflow: clip) { html { overflow-x: clip; } }
 body {
   margin: 0;
   min-height: 100svh;
