@@ -61,6 +61,9 @@ import { todayLA, shortDate, longDate } from '../lib/dates';
 
 Images: always go through `asset(id)` + `astro:assets` `<Picture formats={['avif','webp']} widths={widthsFor(src)} …>`. Widths 640/1280/1920 (capped at the source). Nothing over 200 KB ships (the test checks). Pass `formats={a.formats}`: a manifest entry can set `"formats": ["webp"]` where AVIF comes out larger (the facial frame does). New TEMP images: add a crop to `scripts/make-temp-images.py`, name it `TEMP-*.jpg`, list it in the manifest.
 
+### Seasonal snow (`site.json` → `season.snow`)
+A soft snowfall over every page between `starts` and `ends` (Los Angeles dates, both inclusive). Set either date to `null` to switch it off. `BaseLayout` renders one `.snow` layer and a tiny head script that sets `html[data-season="snow"]` on those days; the styles are at the end of `styles/motion.css` (two pseudo-elements, transform only, no script and no images). It follows the motion rules: JS on only, off with reduced motion and with Pause motion, `pointer-events: none`, under the header and bottom bar. Add `?snow=1` to any URL to preview it on another day (remembered for that tab). `scripts/test-motion.py` checks all of this.
+
 ## Layout
 
 ### `BaseLayout` (`src/layouts/BaseLayout.astro`)

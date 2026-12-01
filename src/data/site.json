@@ -100,6 +100,13 @@
     "guides_live": false,
     "_guides": "Service guides (/guides/, src/data/guides.json) go live only once Katy approves them (guides-notes/APPROVE.md). false = the pages are not built, nothing links to them, and they are in neither sitemap.xml nor llms.txt. true = built, linked from the footer, the related service pages and llms.txt, and listed in the sitemap on a launch build. Env GUIDES=1/0 overrides for a test build."
   },
+  "season": {
+    "_note": "Seasonal site effects (owner request, 1 Dec 2026). snow: a soft, slow snowfall over every page between starts and ends (Los Angeles dates, both inclusive); null dates = off. It follows the site's motion rules: JS on only, off with reduced motion or Pause motion, never blocks a tap. Add ?snow=1 to any URL to preview it on another day.",
+    "snow": {
+      "starts": "2026-12-08",
+      "ends": "2026-12-26"
+    }
+  },
   "gift_offer": {
     "option": "A",
     "starts": null,
