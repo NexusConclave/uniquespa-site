@@ -227,6 +227,7 @@ document.addEventListener('astro:before-swap', (e) => {
   teardown();
   const doc = (e as Event & { newDocument?: Document }).newDocument;
   if (doc && root.hasAttribute('data-fx')) doc.documentElement.setAttribute('data-fx', '');   // keep motion on; never replay the lotus intro
+  if (doc && root.hasAttribute('data-season')) doc.documentElement.setAttribute('data-season', root.getAttribute('data-season') || '');   // seasonal snow stays on across in-site page changes
 });
 document.addEventListener('astro:page-load', init);
 

@@ -3,7 +3,8 @@
 
    Contract
    - Only transform (translate / scale / rotate), opacity, clip-path and stroke-dashoffset move. 400–900 ms,
-     calm easing. Nothing loops except the treatment ticker, which has its own Pause button.
+     calm easing. Nothing loops except the treatment ticker, which has its own Pause button, and the seasonal
+     snow (end of this file), which the Pause motion toggle stops.
    - Nothing starts hidden unless JS has run: the head script sets html[data-fx] (load sequences), and
      src/scripts/motion.ts arms below-the-fold elements with [data-rv="kind"] and adds .is-in on entry
      (IntersectionObserver, so it works in every browser — scroll-driven CSS is only used for parallax).
@@ -312,4 +313,48 @@
 @media print {
   [data-rv], [data-rv] * { opacity: 1 !important; translate: none !important; clip-path: none !important; stroke-dashoffset: 0 !important; }
   .ticker__track[aria-hidden='true'], .ticker__toggle { display: none !important; }
+}
+
+/* =====================================================================================================
+   Seasonal snow (owner request, 1 Dec 2026). site.json season.snow sets the dates; the head script in
+   BaseLayout sets html[data-season='snow'] on those days (or with ?snow=1).
+   - One fixed layer, two pseudo-elements, transform only: no script, no images, no layout shift.
+   - pointer-events: none and below the header (50) and bottom bar (60), so it never blocks a tap.
+   - Each flake is white with a soft warm halo, so it reads on the cream ground and on photos.
+   - JS on only; off with reduced motion and with Pause motion (footer and mobile menu), like the ticker.
+   ===================================================================================================== */
+.snow { display: none; }
+@keyframes fx-snow { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, var(--snow-tile), 0); } }
+@keyframes fx-snow-sway { from { transform: translate3d(-10px, 0, 0); } to { transform: translate3d(10px, 0, 0); } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root[data-fx][data-season='snow']:not([data-motion='paused']) .snow {
+    --snow-flake: #fff 0 1.7px, rgba(105, 78, 64, 0.3) 2.7px, transparent 4.6px;
+    --snow-flake-lg: #fff 0 2.6px, rgba(105, 78, 64, 0.28) 3.7px, transparent 6px;
+    display: block; position: fixed; inset: 0 -12px; z-index: 40; overflow: hidden; pointer-events: none; contain: strict;
+    animation: fx-snow-sway 9s ease-in-out infinite alternate;
+  }
+  :root[data-fx][data-season='snow']:not([data-motion='paused']) .snow::before,
+  :root[data-fx][data-season='snow']:not([data-motion='paused']) .snow::after {
+    content: ''; position: absolute; left: 0; right: 0; top: calc(-1 * var(--snow-tile)); height: calc(100% + var(--snow-tile));
+    background-repeat: repeat; will-change: transform;
+    animation: fx-snow var(--snow-dur) linear infinite;
+  }
+  :root[data-fx][data-season='snow']:not([data-motion='paused']) .snow::before {
+    --snow-tile: 460px; --snow-dur: 17s;
+    background-size: 380px var(--snow-tile);
+    background-image:
+      radial-gradient(circle at 42px 60px, var(--snow-flake-lg)),
+      radial-gradient(circle at 208px 148px, var(--snow-flake)),
+      radial-gradient(circle at 318px 286px, var(--snow-flake-lg)),
+      radial-gradient(circle at 120px 392px, var(--snow-flake));
+  }
+  :root[data-fx][data-season='snow']:not([data-motion='paused']) .snow::after {
+    --snow-tile: 560px; --snow-dur: 27s;
+    background-size: 440px var(--snow-tile);
+    background-image:
+      radial-gradient(circle at 96px 110px, var(--snow-flake)),
+      radial-gradient(circle at 344px 52px, var(--snow-flake)),
+      radial-gradient(circle at 236px 318px, var(--snow-flake-lg)),
+      radial-gradient(circle at 30px 470px, var(--snow-flake));
+  }
 }

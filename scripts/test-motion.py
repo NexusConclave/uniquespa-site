@@ -7,6 +7,7 @@
 - Same with scroll-driven animations unavailable (Safari < 26 / Firefox simulation): reveals and parallax still run.
 - Reduced motion, Pause motion and JS off: nothing armed, no word split, no load animation, ticker static, all visible.
 - Word-split headings keep their accessible name; the ticker lists live treatments only and has a working Pause.
+- Seasonal snow (site.json season.snow): shows with ?snow=1, never takes a tap, off with reduced motion, Pause motion and JS off, follows its dates.
 - Header lotus draws on every full page load (owner, 29 Nov 2026), not on in-site page changes. Chip price cross-fade fires. Menu items cascade.
 - CLS < 0.1 on Home while scrolling (390, 1440); Home LCP < 2.5 s on throttled mobile (4x CPU, ~1.6 Mbps, 150 ms RTT).
 """
@@ -172,6 +173,44 @@ def run():
         sweep = pg.evaluate("() => { const b = document.querySelector('.hero__actions .btn--outline'); return [getComputedStyle(b, '::before').transform, getComputedStyle(b).color]; }")
         check('outline buttons: fill sweeps in on hover', sweep[0].startswith('matrix(1,') and sweep[1] == 'rgb(242, 232, 218)', sweep)
         ctx.close()
+
+        # 3b · seasonal snow (site.json season.snow; owner request, 1 Dec 2026): ?snow=1 previews it on any day
+        snow_cfg = (json.load(open(os.path.join(ROOT, 'src/data/site.json'))).get('season') or {}).get('snow') or {}
+        if snow_cfg.get('starts') and snow_cfg.get('ends'):
+            SNOW = """() => { const s = document.querySelector('.snow'); if (!s) return null; const cs = getComputedStyle(s);
+              const hit = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+              return { season: document.documentElement.getAttribute('data-season'), display: cs.display, pe: cs.pointerEvents, z: cs.zIndex,
+                anim: [getComputedStyle(s, '::before').animationName, getComputedStyle(s, '::after').animationName],
+                hitsSnow: !!(hit && hit.closest('.snow')), scrollW: document.documentElement.scrollWidth - innerWidth }; }"""
+            ctx = b.new_context(viewport={'width': 390, 'height': 664}); pg = ctx.new_page()
+            pg.goto(base + '/?snow=1', wait_until='load'); pg.wait_for_timeout(300)
+            on = pg.evaluate(SNOW)
+            check('snow: ?snow=1 shows it; it falls, never takes a tap, sits under the header and bottom bar, adds no sideways scroll',
+                  bool(on) and on['season'] == 'snow' and on['display'] == 'block' and on['pe'] == 'none' and on['anim'] == ['fx-snow', 'fx-snow']
+                  and int(on['z']) < 50 and not on['hitsSnow'] and on['scrollW'] <= 0, on)
+            pg.goto(base + '/about/', wait_until='load'); pg.wait_for_timeout(200)
+            kept = pg.evaluate(SNOW)
+            check('snow: the preview is remembered on the next page of the same tab', bool(kept) and kept['display'] == 'block', kept)
+            ctx.close()
+            for mode in ('reduced', 'paused', 'nojs'):
+                ctx = b.new_context(viewport={'width': 390, 'height': 664}, reduced_motion='reduce' if mode == 'reduced' else 'no-preference',
+                                    java_script_enabled=(mode != 'nojs'))
+                if mode == 'paused':
+                    ctx.add_init_script("try { localStorage.setItem('ush-motion', 'paused') } catch (e) {}")
+                pg = ctx.new_page(); pg.goto(base + '/?snow=1', wait_until='load'); pg.wait_for_timeout(200)
+                off = pg.evaluate("() => { const s = document.querySelector('.snow'); return s ? getComputedStyle(s).display : 'missing'; }")
+                check(f'snow: off with {mode}', off == 'none', off)
+                ctx.close()
+            from datetime import datetime
+            from zoneinfo import ZoneInfo
+            today = datetime.now(ZoneInfo('America/Los_Angeles')).strftime('%Y-%m-%d')
+            in_window = snow_cfg['starts'] <= today <= snow_cfg['ends']
+            ctx = b.new_context(viewport={'width': 390, 'height': 664}); pg = ctx.new_page()
+            pg.goto(base + '/', wait_until='load'); pg.wait_for_timeout(200)
+            plain = pg.evaluate("() => getComputedStyle(document.querySelector('.snow')).display")
+            check(f"snow: without the preview flag it follows the dates ({snow_cfg['starts']} to {snow_cfg['ends']}; today {today})",
+                  plain == ('block' if in_window else 'none'), plain)
+            ctx.close()
 
         # 4 · CLS while scrolling Home
         for (w, h) in ((390, 664), (1440, 900)):

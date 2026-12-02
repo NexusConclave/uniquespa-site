@@ -2,7 +2,7 @@
 /**
  * BaseLayout — every page. Head (title, description, robots meta + canonical from the launch switch, OG basics,
  * Instrument Serif preload, JSON-LD slot), skip link, Header, <main id="main">, Footer, BottomBar,
- * BookSheet, MobileMenu and the persisted Uni host. ClientRouter (no prefetch-all) for page transitions.
+ * BookSheet, MobileMenu, the persisted Uni host and (in season) the snow layer. ClientRouter (no prefetch-all) for page transitions.
  *
  * Props: title (≤ 60 chars, no "med spa"), description, path (canonical path; defaults to the URL),
  *        jsonLd (object or array), ogImage (absolute or root-relative), bodyClass,
@@ -21,6 +21,9 @@ import UniHost from '../components/UniHost.astro';
 import JsonLd from '../components/JsonLd.astro';
 import { site, SITE_URL, ROBOTS } from '../lib/site';
 import { CF_ANALYTICS_TOKEN } from '../lib/analytics';
+
+/* Seasonal snow: rendered only while site.json season.snow has both dates (null = off). */
+const SNOW = site.season?.snow?.starts && site.season?.snow?.ends ? site.season.snow : null;
 
 interface Props {
   title: string;
@@ -73,6 +76,18 @@ const og = ogImage ? new URL(ogImage, SITE_URL).href : undefined;
       document.documentElement.setAttribute('data-fx', '');
       document.documentElement.setAttribute('data-fx-intro', '');   /* every full page load (owner, 29 Nov 2026); never replayed on an in-site page change */
     </script>
+    {SNOW && (
+      <script is:inline define:vars={{ snowStarts: SNOW.starts, snowEnds: SNOW.ends }}>
+        /* Seasonal snow (site.json season.snow; styles/motion.css): on between the two Los Angeles dates, both inclusive.
+           ?snow=1 previews it on any day and is remembered for this tab only. Storage can throw in private mode. */
+        try {
+          var snowDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+          var snowPreview = /[?&]snow=1(&|$)/.test(location.search);
+          try { if (snowPreview) sessionStorage.setItem('ush-snow', '1'); else snowPreview = sessionStorage.getItem('ush-snow') === '1'; } catch (e) {}
+          if (snowPreview || (snowDay >= snowStarts && snowDay <= snowEnds)) document.documentElement.setAttribute('data-season', 'snow');
+        } catch (e) {}
+      </script>
+    )}
     {CF_ANALYTICS_TOKEN && (
       <script is:inline define:vars={{ cfToken: CF_ANALYTICS_TOKEN }}>
         /* Cloudflare Web Analytics (cookieless page views). Only when PUBLIC_CF_ANALYTICS_TOKEN is set at build time;
@@ -106,6 +121,7 @@ const og = ogImage ? new URL(ogImage, SITE_URL).href : undefined;
     <BookSheet />
     <MobileMenu />
     <UniHost />
+    {SNOW && <div class="snow" aria-hidden="true" transition:persist="snow"></div>}
     <script>
       import '../scripts/site.ts';
     </script>
