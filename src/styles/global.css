@@ -408,3 +408,38 @@ html[data-motion='paused']::view-transition-new(*) { animation: none !important;
 :root[data-season-theme='christmas'] :is(.brand, .mm__brand, .footer__logo) .lotus__snow { display: inline; fill: #fff; stroke-width: 1.1; }
 /* Uni's chat panel (public/chat/spa-chat.css) follows the theme through its own variables */
 :root[data-season-theme='christmas'] .usc-root { --usc-brown: #12351F; --usc-brown-2: #1B4A2E; --usc-muted: #415A4A; }
+
+/* ---------- Christmas theme, page body (owner request, 1 Dec 2026: "more Christmassy") ----------
+   Decoration only, drawn in CSS: no wording, no new images, nothing a screen reader announces, nothing that takes a tap.
+   - A pine garland with red berries hangs under the header.
+   - Snow lies along the top edge of the green band, the footer and the photo cards.
+   - A small holly sprig sits before each eyebrow label. */
+:root[data-season-theme='christmas'] {
+  --xmas-garland: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='26' viewBox='0 -4 96 30' fill='none' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M0 3Q48 27 96 3' stroke='%231F5B3A' stroke-width='2'/%3E%3Cpath d='M0.0 3.0l-5.8 3.0M3.7 4.8l-1.3 -6.4M7.4 6.4l-5.6 3.3M11.1 7.9l-1.7 -6.3M14.8 9.2l-5.3 3.7M18.5 10.5l-2.1 -6.1M22.2 11.5l-5.1 4.1M25.8 12.4l-2.5 -6.0M29.5 13.2l-4.7 4.4M33.2 13.9l-3.0 -5.8M36.9 14.4l-4.4 4.8M40.6 14.7l-3.4 -5.5M44.3 14.9l-4.0 5.1M48.0 15.0l-3.8 -5.3M51.7 14.9l-3.6 5.4M55.4 14.7l-4.2 -4.9M59.1 14.4l-3.2 5.7M62.8 13.9l-4.6 -4.6M66.5 13.2l-2.8 5.9M70.2 12.4l-4.9 -4.3M73.8 11.5l-2.3 6.1M77.5 10.5l-5.2 -3.9M81.2 9.2l-1.9 6.2M84.9 7.9l-5.5 -3.5M88.6 6.4l-1.5 6.3M92.3 4.8l-5.7 -3.2M96.0 3.0l-1.1 6.4' stroke='%231F5B3A'/%3E%3Cpath d='M0.0 3.0l-1.0 4.9M3.7 4.8l3.2 -3.8M7.4 6.4l-0.6 5.0M11.1 7.9l3.0 -4.0M14.8 9.2l-0.3 5.0M18.5 10.5l2.7 -4.2M22.2 11.5l0.0 5.0M25.8 12.4l2.4 -4.4M29.5 13.2l0.4 5.0M33.2 13.9l2.1 -4.6M36.9 14.4l0.8 4.9M40.6 14.7l1.7 -4.7M44.3 14.9l1.2 4.9M48.0 15.0l1.3 -4.8M51.7 14.9l1.5 4.8M55.4 14.7l1.0 -4.9M59.1 14.4l1.9 4.6M62.8 13.9l0.6 -5.0M66.5 13.2l2.2 4.5M70.2 12.4l0.2 -5.0M73.8 11.5l2.5 4.3M77.5 10.5l-0.1 -5.0M81.2 9.2l2.8 4.1M84.9 7.9l-0.5 -5.0M88.6 6.4l3.1 3.9M92.3 4.8l-0.8 -4.9M96.0 3.0l3.4 3.7' stroke='%232F7A50'/%3E%3Cg fill='%23B3202F' stroke='none'%3E%3Ccircle cx='48' cy='16.5' r='2.6'/%3E%3Ccircle cx='43.4' cy='14.4' r='2.1'/%3E%3Ccircle cx='52.6' cy='14.4' r='2.1'/%3E%3Ccircle cx='0' cy='4' r='2.3'/%3E%3Ccircle cx='96' cy='4' r='2.3'/%3E%3C/g%3E%3C/svg%3E");
+  --xmas-icing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16' viewBox='0 0 120 16'%3E%3Cpath fill='%23fff' d='M0 0h120v6.2c-3 2.2-6 2.6-8.6.4-2.3-1.9-4.6-.4-6.6 1.8-2.8 3-6 2.6-8.2-.4-2-2.7-4.6-2-6.6.4-2.6 3-6 3.2-8.4.2-2.2-2.8-4.7-2.3-6.9-.2-3.2 3.2-6.9 6.4-9.8 2.2-2-2.9-4.4-3.3-6.6-1.200-3 2.800-6.200 3.200-8.600.600-2.200-2.400-4.700-1.800-6.800.4-2.900 3-6.300 2.900-8.500-.2-1.900-2.700-4.400-2.300-6.500-.1-3.200 3.300-6.800 3.500-9.200.5C5.200 6.300 2.600 5.900 0 7.400z'/%3E%3C/svg%3E");
+  --xmas-holly: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='18' viewBox='0 0 26 18'%3E%3Cg fill='%231F5B3A'%3E%3Cpath d='M12.6 9.6C9.800 8.200 9.300 5.600 7.300 5.300 6.600 3.300 4.300 3.600 2.800 1.800c.1 2.300-1.700 3.400-.700 5.300-1.300 1.700.3 3.300 0 5.300 1.800-.900 3.300.5 5-.600 1.800 1 3.400-.3 5.500-2.200z'/%3E%3Cpath d='M13.400 9.600c2.800-1.400 3.300-4 5.300-4.300.7-2 3-1.700 4.500-3.500-.1 2.300 1.700 3.400.7 5.300 1.300 1.700-.3 3.300 0 5.300-1.800-.900-3.300.5-5-.600-1.800 1-3.400-.3-5.500-2.200z'/%3E%3C/g%3E%3Cg fill='%23B3202F'%3E%3Ccircle cx='13' cy='12.800' r='2.500'/%3E%3Ccircle cx='10.600' cy='15.300' r='2.200'/%3E%3Ccircle cx='15.400' cy='15.300' r='2.200'/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-season-theme='christmas'] .site-header::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 22px; pointer-events: none;
+  background: var(--xmas-garland) repeat-x center top / 80px 22px;
+}
+:root[data-season-theme='christmas'] main { padding-top: 16px; }
+@media (min-width: 1024px) {
+  :root[data-season-theme='christmas'] .site-header { border-bottom-color: transparent; }
+  :root[data-season-theme='christmas'] .site-header::after { height: 26px; background-size: 96px 26px; }
+  :root[data-season-theme='christmas'] main { padding-top: 20px; }
+}
+:root[data-season-theme='christmas'] :is(section.tone-brown, .site-footer) { position: relative; }
+:root[data-season-theme='christmas'] :is(section.tone-brown, .site-footer)::before {
+  content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 16px; pointer-events: none;
+  background: var(--xmas-icing) repeat-x left top / 120px 16px;
+}
+:root[data-season-theme='christmas'] :is(.card__media, .lymph__media, .b-media) { position: relative; }
+:root[data-season-theme='christmas'] :is(.card__media, .lymph__media, .b-media)::after {
+  content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 13px; pointer-events: none; z-index: 1;
+  background: var(--xmas-icing) repeat-x left top / 98px 13px;
+}
+:root[data-season-theme='christmas'] .eyebrow::before {
+  content: ''; display: inline-block; width: 1.5em; height: 1.05em; margin-right: 0.45em; vertical-align: -0.15em;
+  background: var(--xmas-holly) no-repeat center / contain;
+}
