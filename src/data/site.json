@@ -104,7 +104,9 @@
     "_note": "Seasonal site effects (owner request, 1 Dec 2026). snow: a soft, slow snowfall over every page between starts and ends (Los Angeles dates, both inclusive); null dates = off. It follows the site's motion rules: JS on only, off with reduced motion or Pause motion, never blocks a tap. Add ?snow=1 to any URL to preview it on another day.",
     "snow": {
       "starts": "2026-12-08",
-      "ends": "2026-12-26"
+      "ends": "2026-12-26",
+      "theme": "christmas",
+      "_theme": "christmas = on the same days the site also wears the Christmas look: pine green in place of the brown, cranberry red for Book buttons and accent words, and snow on the logo (styles/global.css, end). null = snow only, usual colours."
     }
   },
   "gift_offer": {

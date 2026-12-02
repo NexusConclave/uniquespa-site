@@ -372,3 +372,39 @@ html[data-motion='paused']::view-transition-new(*) { animation: none !important;
   font-weight: 400; vertical-align: baseline;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
+
+/* =====================================================================================================
+   Seasonal Christmas theme (owner request, 1 Dec 2026). site.json season.snow.theme = "christmas".
+   The head script in BaseLayout sets html[data-season-theme='christmas'] on the season's days (or with
+   ?snow=1), before first paint. Without JS the site keeps its usual colours.
+   - Pine green takes the place of the brown (text, outline buttons, the dark band and footer).
+   - Cranberry red takes the place of the copper accent and fills the Book buttons; accent words turn red.
+   - Contrast measured on the cream ground (#F2E8DA): pine 11.2, muted 6.1, soft/borders 4.3, red 7.4
+     (cream on red 7.4), focus red 5.5. On pine: cream 11.2, muted 7.7, borders 3.6, focus 7.8.
+   - Snow sits on the logo: the lotus petal tips (LotusMark .lotus__snow) and the wordmark (SnowCaps).
+   ===================================================================================================== */
+.lotus__snow, .snowcaps { display: none; }
+:root[data-season-theme='christmas'] {
+  --text: #12351F;
+  --text-muted: #415A4A;
+  --text-soft-lg: #587161;
+  --border-ui: #587161;
+  --focus: #B3202F;
+  --btn: #8E1B2A;
+  --btn-hover: #A32234;
+  --btn-active: #6F1220;
+  --brown: #12351F;
+  --on-dark-muted: #B9C7BA;
+  --on-dark-border: #6F8B78;
+}
+:root[data-season-theme='christmas'] :is(h1, h2) em, :root[data-season-theme='christmas'] .accent { color: var(--btn); }
+:root[data-season-theme='christmas'] .on-dark :is(h1, h2) em, :root[data-season-theme='christmas'] .on-dark .accent { color: inherit; }
+:root[data-season-theme='christmas'] .on-dark :focus-visible { outline-color: #F2B8A0; }
+:root[data-season-theme='christmas'] .snowword { position: relative; display: inline-block; line-height: 1; }
+:root[data-season-theme='christmas'] .snowcaps {
+  display: block; position: absolute; left: 0; top: 0; width: 100%; height: 1em; overflow: visible; pointer-events: none;
+  fill: #fff; stroke: currentColor; stroke-width: 20px; stroke-linejoin: round;
+}
+:root[data-season-theme='christmas'] :is(.brand, .mm__brand, .footer__logo) .lotus__snow { display: inline; fill: #fff; stroke-width: 1.1; }
+/* Uni's chat panel (public/chat/spa-chat.css) follows the theme through its own variables */
+:root[data-season-theme='christmas'] .usc-root { --usc-brown: #12351F; --usc-brown-2: #1B4A2E; --usc-muted: #415A4A; }

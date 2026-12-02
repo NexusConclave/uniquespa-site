@@ -7,6 +7,7 @@
  */
 import { TREATMENTS, offerLinks, OUR_SPAS_HREF, isCurrent } from '../lib/nav';
 import LotusMark from './LotusMark.astro';
+import SnowCaps from './SnowCaps.astro';
 import Icon from './Icon.astro';
 const path = Astro.url.pathname;
 const offers = offerLinks();
@@ -17,7 +18,7 @@ const inOffers = offers.some((l) => isCurrent(path, l.href));
   <div class="site-header__inner container--wide">
     <a class="brand" href="/" aria-label="Unique Spa House, home">
       <LotusMark size={30} />
-      <span class="brand__word" aria-hidden="true">Unique Spa House</span>
+      <span class="brand__word snowword" aria-hidden="true">Unique Spa House<SnowCaps /></span>
     </a>
 
     <nav class="nav" aria-label="Main">

@@ -64,6 +64,8 @@ Images: always go through `asset(id)` + `astro:assets` `<Picture formats={['avif
 ### Seasonal snow (`site.json` → `season.snow`)
 A soft snowfall over every page between `starts` and `ends` (Los Angeles dates, both inclusive). Set either date to `null` to switch it off. `BaseLayout` renders one `.snow` layer and a tiny head script that sets `html[data-season="snow"]` on those days; the styles are at the end of `styles/motion.css` (two pseudo-elements, transform only, no script and no images). It follows the motion rules: JS on only, off with reduced motion and with Pause motion, `pointer-events: none`, under the header and bottom bar. Add `?snow=1` to any URL to preview it on another day (remembered for that tab). `scripts/test-motion.py` checks all of this.
 
+**Christmas theme** (`season.snow.theme: "christmas"`, or `null` for snow only). On the same days the head script also sets `html[data-season-theme="christmas"]`, and the block at the end of `styles/global.css` swaps the colour tokens: pine green for the brown (`--text`, `--brown`), cranberry red for the buttons, focus ring and accent words (`--btn`, `--focus`). Contrast is measured in that block's comment and axe runs with the theme on in `test-motion.py`. The logo gets snow: `LotusMark` carries `.lotus__snow` (petal tips) and the wordmark spans carry `class="snowword"` + `<SnowCaps />`; both are hidden outside the theme. Uni's chat panel follows through its `--usc-*` variables. Without JS the site keeps its usual look.
+
 ## Layout
 
 ### `BaseLayout` (`src/layouts/BaseLayout.astro`)

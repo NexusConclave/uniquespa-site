@@ -1,5 +1,6 @@
 ---
 /** The lotus mark (logo and Uni's mark only — never inside an arch). Line art, currentColor. Interim drawing until the P0 SVG exists.
+    .lotus__snow: snow on the petal tips, shown only with the seasonal Christmas theme (styles/global.css, end).
     pathLength=1 on every path lets styles/motion.css draw it (header once per visit, footer on view). */
 interface Props { size?: number | string; class?: string; label?: string }
 const { size = 28, class: cls, label } = Astro.props;
@@ -11,4 +12,9 @@ const petal = 'M24 35C18.6 28.4 18.2 17.6 24 8c5.8 9.6 5.4 20.4 0 27z';
   <path d={petal} transform="rotate(34 24 35)" pathLength="1" />
   <path d="M24 35c-6-.2-13.5-3-17.5-8.5M24 35c6-.2 13.5-3 17.5-8.5" pathLength="1" />
   <path d="M15 39.5h18" pathLength="1" />
+  <g class="lotus__snow">
+    <path d="M24 6.4c2 3.1 3.3 6.3 3.9 9.4-1.2-1.1-2.5-.2-3.9-1.3-1.4 1.1-2.7.2-3.9 1.3.6-3.1 1.9-6.3 3.9-9.4z" pathLength="1" />
+    <path d="M24 6.4c2 3.1 3.3 6.3 3.9 9.4-1.2-1.1-2.5-.2-3.9-1.3-1.4 1.1-2.7.2-3.9 1.3.6-3.1 1.9-6.3 3.9-9.4z" transform="rotate(-34 24 35)" pathLength="1" />
+    <path d="M24 6.4c2 3.1 3.3 6.3 3.9 9.4-1.2-1.1-2.5-.2-3.9-1.3-1.4 1.1-2.7.2-3.9 1.3.6-3.1 1.9-6.3 3.9-9.4z" transform="rotate(34 24 35)" pathLength="1" />
+  </g>
 </svg>
