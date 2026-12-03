@@ -7,6 +7,7 @@
 - Same with scroll-driven animations unavailable (Safari < 26 / Firefox simulation): reveals and parallax still run.
 - Reduced motion, Pause motion and JS off: nothing armed, no word split, no load animation, ticker static, all visible.
 - Word-split headings keep their accessible name; the ticker lists live treatments only and has a working Pause.
+- Seasonal Christmas theme (season.snow.theme): pine and cranberry tokens, snow on the logo, axe 0 serious/critical with it on, usual look with JS off.
 - Seasonal snow (site.json season.snow): shows with ?snow=1, never takes a tap, off with reduced motion, Pause motion and JS off, follows its dates.
 - Header lotus draws on every full page load (owner, 29 Nov 2026), not on in-site page changes. Chip price cross-fade fires. Menu items cascade.
 - CLS < 0.1 on Home while scrolling (390, 1440); Home LCP < 2.5 s on throttled mobile (4x CPU, ~1.6 Mbps, 150 ms RTT).
@@ -211,6 +212,39 @@ def run():
             check(f"snow: without the preview flag it follows the dates ({snow_cfg['starts']} to {snow_cfg['ends']}; today {today})",
                   plain == ('block' if in_window else 'none'), plain)
             ctx.close()
+
+            # 3c · seasonal Christmas theme (site.json season.snow.theme): colours, logo snow and contrast, previewed with ?snow=1
+            if snow_cfg.get('theme') == 'christmas':
+                THEME = """() => { const cs = getComputedStyle(document.documentElement); const v = (n) => cs.getPropertyValue(n).trim().toUpperCase();
+                  const caps = document.querySelector('.brand .snowcaps'); const tip = document.querySelector('.brand .lotus__snow');
+                  return { attr: document.documentElement.getAttribute('data-season-theme'), text: v('--text'), btn: v('--btn'), band: v('--brown'),
+                    caps: caps ? getComputedStyle(caps).display : 'missing', tip: tip ? getComputedStyle(tip).display : 'missing',
+                    scrollW: document.documentElement.scrollWidth - innerWidth }; }"""
+                ctx = b.new_context(viewport={'width': 390, 'height': 664}); pg = ctx.new_page()
+                pg.goto(base + '/?snow=1', wait_until='load'); pg.wait_for_timeout(250)
+                th = pg.evaluate(THEME)
+                check('christmas theme: ?snow=1 turns the site pine and cranberry, with snow on the logo, and adds no sideways scroll',
+                      th['attr'] == 'christmas' and th['text'] == '#12351F' and th['btn'] == '#8E1B2A' and th['band'] == '#12351F'
+                      and th['caps'] == 'block' and th['tip'] == 'inline' and th['scrollW'] <= 0, th)
+                ctx.close()
+                AXE_JS = open(os.path.join(ROOT, 'node_modules', 'axe-core', 'axe.min.js')).read()
+                bad_axe = {}
+                for (w, h) in ((390, 664), (1440, 900)):
+                    ctx = b.new_context(viewport={'width': w, 'height': h}, reduced_motion='reduce'); pg = ctx.new_page()   # still: axe reads settled colours
+                    for path in ('/', '/menu/', '/massage/', '/facials/', '/specials/', '/gift-cards/', '/about/', '/contact/', '/policies/'):
+                        pg.goto(base + path + '?snow=1', wait_until='load'); pg.wait_for_timeout(200)
+                        pg.evaluate(AXE_JS)
+                        res = pg.evaluate("""async () => { const r = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'] } });
+                          return r.violations.filter(v => v.impact === 'serious' || v.impact === 'critical').map(v => v.id + ':' + v.nodes.length + ' ' + (v.nodes[0].target || []).join(' ')); }""")
+                        if res: bad_axe[f'{w} {path}'] = res
+                    ctx.close()
+                check('christmas theme: axe finds 0 serious or critical issues on 9 pages (390 + 1440), so the new colours keep their contrast', not bad_axe, bad_axe)
+                plain_theme = None
+                ctx = b.new_context(viewport={'width': 390, 'height': 664}, java_script_enabled=False); pg = ctx.new_page()
+                pg.goto(base + '/?snow=1', wait_until='load')
+                plain_theme = pg.evaluate("() => [document.documentElement.getAttribute('data-season-theme'), getComputedStyle(document.documentElement).getPropertyValue('--text').trim().toUpperCase(), getComputedStyle(document.querySelector('.brand .snowcaps')).display]")
+                check('christmas theme: JS off keeps the usual colours and logo', plain_theme == [None, '#341204', 'none'], plain_theme)
+                ctx.close()
 
         # 4 · CLS while scrolling Home
         for (w, h) in ((390, 664), (1440, 900)):

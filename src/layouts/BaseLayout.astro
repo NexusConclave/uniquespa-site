@@ -77,14 +77,17 @@ const og = ogImage ? new URL(ogImage, SITE_URL).href : undefined;
       document.documentElement.setAttribute('data-fx-intro', '');   /* every full page load (owner, 29 Nov 2026); never replayed on an in-site page change */
     </script>
     {SNOW && (
-      <script is:inline define:vars={{ snowStarts: SNOW.starts, snowEnds: SNOW.ends }}>
+      <script is:inline define:vars={{ snowStarts: SNOW.starts, snowEnds: SNOW.ends, snowTheme: SNOW.theme || '' }}>
         /* Seasonal snow (site.json season.snow; styles/motion.css): on between the two Los Angeles dates, both inclusive.
            ?snow=1 previews it on any day and is remembered for this tab only. Storage can throw in private mode. */
         try {
           var snowDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
           var snowPreview = /[?&]snow=1(&|$)/.test(location.search);
           try { if (snowPreview) sessionStorage.setItem('ush-snow', '1'); else snowPreview = sessionStorage.getItem('ush-snow') === '1'; } catch (e) {}
-          if (snowPreview || (snowDay >= snowStarts && snowDay <= snowEnds)) document.documentElement.setAttribute('data-season', 'snow');
+          if (snowPreview || (snowDay >= snowStarts && snowDay <= snowEnds)) {
+            document.documentElement.setAttribute('data-season', 'snow');
+            if (snowTheme) document.documentElement.setAttribute('data-season-theme', snowTheme);   /* seasonal colours and logo snow: styles/global.css, end */
+          }
         } catch (e) {}
       </script>
     )}

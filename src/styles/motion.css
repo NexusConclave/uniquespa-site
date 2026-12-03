@@ -340,21 +340,28 @@
     animation: fx-snow var(--snow-dur) linear infinite;
   }
   :root[data-fx][data-season='snow']:not([data-motion='paused']) .snow::before {
-    --snow-tile: 460px; --snow-dur: 17s;
-    background-size: 380px var(--snow-tile);
+    --snow-tile: 520px; --snow-dur: 19s;
+    background-size: 620px var(--snow-tile);
     background-image:
       radial-gradient(circle at 42px 60px, var(--snow-flake-lg)),
       radial-gradient(circle at 208px 148px, var(--snow-flake)),
       radial-gradient(circle at 318px 286px, var(--snow-flake-lg)),
-      radial-gradient(circle at 120px 392px, var(--snow-flake));
+      radial-gradient(circle at 120px 392px, var(--snow-flake)),
+      radial-gradient(circle at 471px 96px, var(--snow-flake)),
+      radial-gradient(circle at 566px 338px, var(--snow-flake)),
+      radial-gradient(circle at 402px 467px, var(--snow-flake-lg));
   }
   :root[data-fx][data-season='snow']:not([data-motion='paused']) .snow::after {
-    --snow-tile: 560px; --snow-dur: 27s;
-    background-size: 440px var(--snow-tile);
+    --snow-tile: 680px; --snow-dur: 31s;
+    background-size: 810px var(--snow-tile);
     background-image:
       radial-gradient(circle at 96px 110px, var(--snow-flake)),
       radial-gradient(circle at 344px 52px, var(--snow-flake)),
       radial-gradient(circle at 236px 318px, var(--snow-flake-lg)),
-      radial-gradient(circle at 30px 470px, var(--snow-flake));
+      radial-gradient(circle at 30px 470px, var(--snow-flake)),
+      radial-gradient(circle at 688px 204px, var(--snow-flake-lg)),
+      radial-gradient(circle at 524px 426px, var(--snow-flake)),
+      radial-gradient(circle at 752px 588px, var(--snow-flake)),
+      radial-gradient(circle at 162px 634px, var(--snow-flake-lg));
   }
 }

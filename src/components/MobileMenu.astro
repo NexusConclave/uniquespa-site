@@ -7,6 +7,7 @@
 import { TREATMENTS, SPAS_LINKS, offerLinks, isCurrent } from '../lib/nav';
 import { site } from '../lib/site';
 import LotusMark from './LotusMark.astro';
+import SnowCaps from './SnowCaps.astro';
 import Icon from './Icon.astro';
 import MotionToggle from './MotionToggle.astro';
 const path = Astro.url.pathname;
@@ -18,7 +19,7 @@ const groups = [
 ---
 <dialog id="mobile-menu" class="mm" aria-labelledby="mm-title">
   <div class="mm__top">
-    <a class="mm__brand" href="/"><LotusMark size={26} /><span>Unique Spa House</span></a>
+    <a class="mm__brand" href="/"><LotusMark size={26} /><span class="snowword">Unique Spa House<SnowCaps /></span></a>
     <button type="button" class="mm__close" data-close aria-label="Close menu"><Icon name="close" /></button>
   </div>
   <h2 id="mm-title" class="sr-only">Menu</h2>
