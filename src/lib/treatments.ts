@@ -10,9 +10,10 @@
  *
  * Paths live in src/data/treatment-paths.json (catalog.ts turns them into each service's `flagship` link).
  */
-import { getService, findLiveService, liveAddOns, formatMinutes, formatPrice, optionPriceText, type Group, type Service } from './catalog';
+import { getService, findLiveService, liveAddOns, spasFor, formatMinutes, formatPrice, optionPriceText, type Group, type Service } from './catalog';
 import { priceOf, priceList, lengthOf, whereText, offeredAt, displayName, inText } from './pageHelpers';
 import { giftCoversVerb } from './confirm';
+import { site } from './site';
 import treatmentPaths from '../data/treatment-paths.json';
 
 export interface Qa { q: string; a: string }
@@ -35,6 +36,8 @@ export interface Treatment {
   metaTitle: string;
   metaDescription: string;
   lede: string;
+  /** Optional booking clarification; trusted copy may link to another live treatment page. */
+  bookingNote?: string;
   /** asset-manifest id for the intro image. */
   image: string;
   imageRatio: string;
@@ -101,6 +104,9 @@ const FACIAL_PREP: Qa = { q: 'How should I prepare?', a: 'Skip harsh exfoliants 
 const BABOR: Qa = { q: 'What is BABOR?', a: 'BABOR is the professional skincare brand we use in our facials. Your esthetician chooses the products for your skin on the day.' };
 
 const where = (id: string) => whereText(getService(id));
+// Search titles and H1s must follow the same Square-backed locations as prices and booking buttons.
+const citiesFor = (id: string, separator = ' and ') => spasFor(getService(id)).map((sp) => site.spas[sp].city).join(separator);
+const placesFor = (id: string) => spasFor(getService(id)).map((sp) => site.spas[sp].long_name).join(' and ');
 const sdOnlyNote = (id: string) => (offeredAt(getService(id), 'DM') ? '' : ' It is booked at our San Diego (Mission Valley) spa.');
 const addOn = liveAddOns('massage')[0];
 const addOnAtDM = !!addOn && addOn.options.every((o) => o.locations.includes('DM'));
@@ -146,9 +152,9 @@ function build(): Treatment[] {
   if (findLiveService('swedish')) add({
     service: 'swedish', group: 'massage', short: 'Swedish massage',
     eyebrow: 'A great first massage',
-    title: 'Swedish massage in San Diego and Del Mar',
-    metaTitle: 'Swedish Massage in San Diego & Del Mar | Unique Spa House',
-    metaDescription: `Swedish massage in Mission Valley, San Diego and Del Mar. Long, flowing strokes with light to medium pressure. ${priceOf('swedish', 60)} for 60 min. Book online.`,
+    title: `Swedish massage in ${citiesFor('swedish')}`,
+    metaTitle: `Swedish Massage in ${citiesFor('swedish', ' & ')} | Unique Spa House`,
+    metaDescription: `Swedish massage in ${placesFor('swedish')}. Long, flowing strokes with light to medium pressure. ${priceOf('swedish', 60)} for 60 min. Book online.`,
     lede: 'Long, flowing strokes with light to medium pressure. A great first massage.',
     image: 'massage-1x1', imageRatio: '1 / 1',
     facts: [
@@ -218,14 +224,21 @@ function build(): Treatment[] {
   // ------------------------------------------------------------------ Deep tissue
   if (findLiveService('deep-tissue')) {
     const dt = getService('deep-tissue');
+    const both = spasFor(dt).length === 2;
     const sdOnly = dt.options.filter((o) => !o.locations.includes('DM')).map((o) => lengthOf(o));
+    const katy = findLiveService('katy');
+    const katyInDelMar = !offeredAt(dt, 'DM') && !!katy && offeredAt(katy, 'DM');
+    const delMarNote = katyInDelMar
+      ? 'For deep tissue in Del Mar, choose <a href="/massage/with-katy">Massage with Katy</a>, our owner. The standard deep tissue options on this page are booked at our San Diego spa.'
+      : undefined;
     add({
       service: 'deep-tissue', group: 'massage', short: 'Deep tissue massage',
       eyebrow: 'For tension and recovery',
-      title: 'Deep tissue massage in San Diego and Del Mar',
-      metaTitle: 'Deep Tissue Massage, San Diego & Del Mar | Unique Spa House',
-      metaDescription: `Deep tissue massage in Mission Valley, San Diego and Del Mar. Slow, firm pressure for deeper muscle layers and stubborn knots. ${priceOf('deep-tissue', 60)} for 60 min.`,
+      title: `Deep tissue massage in ${citiesFor('deep-tissue')}`,
+      metaTitle: `Deep Tissue Massage in ${citiesFor('deep-tissue', ' & ')} | Unique Spa House`,
+      metaDescription: `Deep tissue massage in ${placesFor('deep-tissue')}. Slow, firm pressure for deeper muscle layers. ${priceOf('deep-tissue', 60)} for 60 min. Book online.`,
       lede: 'Slow, firm pressure for deeper muscle layers and stubborn knots. It can feel intense, but never sharp.',
+      bookingNote: delMarNote,
       image: 'massage-1x1', imageRatio: '1 / 1',
       facts: [
         { label: 'Pressure', value: 'Firm, slow and focused. You set the limit.' },
@@ -260,7 +273,7 @@ function build(): Treatment[] {
         'After firm work, some people feel a little tender for a day, a bit like after a workout. Have some water and keep the rest of the day easy.',
         'Tell your therapist next time how you felt, and they can adjust.',
       ],
-      pricesIntro: `Bookable at both spas${sdOnly.length ? `; ${sdOnly.join(' and ')} is San Diego only` : ''}. 60 min suits a first visit or one main area.`,
+      pricesIntro: `Bookable at ${both ? 'both spas' : `our ${citiesFor('deep-tissue')} spa only`}${both && sdOnly.length ? `; ${sdOnly.join(' and ')} ${sdOnly.length === 1 ? 'is' : 'are'} San Diego only` : ''}. 60 min suits a first visit or one main area.`,
       lengthNotes: {
         '30 min': 'One area, such as neck and shoulders.',
         '60 min': 'A good first visit, or one or two main areas.',
@@ -277,6 +290,7 @@ function build(): Treatment[] {
       after: ['Get up slowly. You may feel a little dazed.', 'Some soreness for a day or two is common after deep tissue.', 'Have some water, and keep the rest of the day easy if you can.'],
       faqTitle: 'Deep tissue massage questions',
       faqs: [
+        ...(delMarNote ? [{ q: 'Can I book deep tissue massage in Del Mar?', a: delMarNote }] : []),
         { q: 'Will deep tissue hurt?', a: "Firm is fine; sharp pain isn't. Your therapist works with you on pressure and checks in, so say if it's too much or not enough at any point." },
         { q: 'Will I be sore the next day?', a: 'After firm work, some people feel a little tender for a day, a bit like after a workout. Have some water and keep the rest of the day easy. Tell your therapist next time, and they can adjust.' },
         { q: 'How long should I book?', a: '60 min suits a first visit or one main area. 90 min gives time for the whole body plus your tight spots. Longer sessions suit people who already know what they like.' },
@@ -302,9 +316,9 @@ function build(): Treatment[] {
     add({
       service: 'sports', group: 'massage', short: 'Sports massage',
       eyebrow: 'For people who train',
-      title: 'Sports massage in San Diego and Del Mar',
-      metaTitle: 'Sports Massage in San Diego & Del Mar | Unique Spa House',
-      metaDescription: `Sports massage in Mission Valley, San Diego and Del Mar. Firmer, focused work for people who train. ${priceOf('sports', 60)} for 60 min. Book online.`,
+      title: `Sports massage in ${citiesFor('sports')}`,
+      metaTitle: `Sports Massage in ${citiesFor('sports', ' & ')} | Unique Spa House`,
+      metaDescription: `Sports massage in ${placesFor('sports')}. Firmer, focused work for people who train. ${priceOf('sports', 60)} for 60 min. Book online.`,
       lede: 'Firmer, focused work for people who train. Popular after workouts and events.',
       image: 'massage-1x1', imageRatio: '1 / 1',
       facts: [
@@ -377,9 +391,9 @@ function build(): Treatment[] {
   if (findLiveService('hot-stone')) add({
     service: 'hot-stone', group: 'massage', short: 'Hot stone massage',
     eyebrow: `At our ${offeredAt(getService('hot-stone'), 'DM') ? 'two spas' : 'San Diego spa'}`,
-    title: `Hot stone massage in ${offeredAt(getService('hot-stone'), 'DM') ? 'San Diego and Del Mar' : 'San Diego'}`,
-    metaTitle: 'Hot Stone Massage in San Diego | Unique Spa House',
-    metaDescription: `Hot stone massage in Mission Valley, San Diego. Smooth, warm stones plus massage. ${priceOf('hot-stone')} for ${lengthOf(getService('hot-stone').options[0])}. Book online.`,
+    title: `Hot stone massage in ${citiesFor('hot-stone')}`,
+    metaTitle: `Hot Stone Massage in ${citiesFor('hot-stone', ' & ')} | Unique Spa House`,
+    metaDescription: `Hot stone massage in ${placesFor('hot-stone')}. Smooth, warm stones plus massage. ${priceOf('hot-stone')} for ${lengthOf(getService('hot-stone').options[0])}. Book online.`,
     lede: 'Smooth, warm stones plus massage. Deep warmth, even at gentle pressure.',
     image: 'hands-4x5', imageRatio: '4 / 5',
     facts: [
@@ -442,9 +456,9 @@ function build(): Treatment[] {
   if (findLiveService('prenatal')) add({
     service: 'prenatal', group: 'massage', short: 'Prenatal massage',
     eyebrow: 'For pregnancy',
-    title: 'Prenatal massage in San Diego and Del Mar',
-    metaTitle: 'Prenatal Massage in San Diego & Del Mar | Unique Spa House',
-    metaDescription: `Prenatal massage in Mission Valley, San Diego and Del Mar. Positioning and pressure adjusted for each stage of pregnancy. ${priceOf('prenatal')} for ${lengthOf(getService('prenatal').options[0])}.`,
+    title: `Prenatal massage in ${citiesFor('prenatal')}`,
+    metaTitle: `Prenatal Massage in ${citiesFor('prenatal', ' & ')} | Unique Spa House`,
+    metaDescription: `Prenatal massage in ${placesFor('prenatal')}. Positioning and pressure adjusted for each stage of pregnancy. ${priceOf('prenatal')} for ${lengthOf(getService('prenatal').options[0])}.`,
     lede: 'Designed for pregnancy. Positioning, pressure and technique are adjusted for each stage. Please check with your doctor or midwife first.',
     image: 'hands-4x5', imageRatio: '4 / 5',
     facts: [
@@ -516,9 +530,9 @@ function build(): Treatment[] {
     add({
       service: id, group: 'facials', short: n,
       eyebrow: both ? 'At both spas' : 'At our San Diego spa',
-      title: `${n} in ${both ? 'San Diego and Del Mar' : 'San Diego'}`,
-      metaTitle: 'BABOR Sculpt & Lift Ritual | Unique Spa House',
-      metaDescription: `The ${n}: a sculpting face massage, a BABOR lifting ampoule, an anti-wrinkle mask and LED light. ${len}, ${priceOf(id)}. Book online.`,
+      title: `${n} in ${citiesFor(id)}`,
+      metaTitle: `BABOR Sculpt & Lift, ${citiesFor(id, ' & ')} | Unique Spa House`,
+      metaDescription: `The ${n} in ${citiesFor(id)}: sculpting face massage, a BABOR ampoule, mask and LED light. ${len}, ${priceOf(id)}. Book online.`,
       lede: 'A sculpting face massage, a BABOR lifting ampoule (a sealed serum vial), an anti-wrinkle mask and LED light.',
       image: 'facial-1x1', imageRatio: '1 / 1',
       facts: [
@@ -588,9 +602,9 @@ function build(): Treatment[] {
     add({
       service: id, group: 'facials', short: n,
       eyebrow: both ? 'At both spas' : 'At our San Diego spa',
-      title: `${n} in ${both ? 'San Diego and Del Mar' : 'San Diego'}`,
-      metaTitle: 'BABOR Deep Cleanse & Glow Ritual | Unique Spa House',
-      metaDescription: `The ${n}: a deep cleanse with extractions, with ultrasound, high frequency or a peel added if your skin needs them. ${len}, ${priceOf(id)}.`,
+      title: `${n} in ${citiesFor(id)}`,
+      metaTitle: `BABOR Deep Cleanse, ${citiesFor(id, ' & ')} | Unique Spa House`,
+      metaDescription: `The ${n} in ${citiesFor(id)}: a deep cleanse with extractions and extra steps chosen for your skin. ${len}, ${priceOf(id)}. Book online.`,
       lede: 'A deep cleanse with extractions. Ultrasound, high frequency or a peel are added if your skin needs them.',
       image: 'facial-1x1', imageRatio: '1 / 1',
       facts: [
@@ -659,9 +673,9 @@ function build(): Treatment[] {
     add({
       service: id, group: 'facials', short: 'Hydro facial',
       eyebrow: both ? 'At both spas' : 'At our San Diego spa',
-      title: `Hydro facial in ${both ? 'San Diego and Del Mar' : 'San Diego'}`,
-      metaTitle: 'Hydro Facial (Glass Skin Glow) | Unique Spa House',
-      metaDescription: `Our hydro facial, Glass Skin Glow by Glacē: a cleanse and gentle exfoliation, serum, mask and LED light. ${priceList(id)}.`,
+      title: `Hydro facial in ${citiesFor(id)}`,
+      metaTitle: `Hydro Facial in ${citiesFor(id, ' & ')} | Unique Spa House`,
+      metaDescription: `Hydro facial, Glass Skin Glow by Glacē, in ${citiesFor(id)}: gentle exfoliation, serum, mask and LED light. ${priceList(id)}.`,
       lede: 'A cleanse and gentle exfoliation, then serum, a mask and LED light. Add a deep cleaning for the longer version.',
       image: 'facial-1x1', imageRatio: '1 / 1',
       facts: [
@@ -728,9 +742,9 @@ function build(): Treatment[] {
     add({
       service: id, group: 'facials', short: n,
       eyebrow: 'Not sure where to start? Start here',
-      title: `${n} in ${both ? 'San Diego and Del Mar' : 'San Diego'}`,
-      metaTitle: 'Signature Custom Facial in San Diego | Unique Spa House',
-      metaDescription: `Our ${n} starts with a skin check. Then cleansing, exfoliation, gentle extractions, a mask, massage and hydration, all chosen for your skin. ${len}.`,
+      title: `${n} in ${citiesFor(id)}`,
+      metaTitle: `Signature Custom Facial in ${citiesFor(id, ' & ')} | Unique Spa House`,
+      metaDescription: `${n} in ${citiesFor(id)}: cleansing, exfoliation, gentle extractions, a mask, massage and hydration, chosen after a skin check. ${len}.`,
       lede: 'Starts with a skin check. Then cleansing, exfoliation, gentle extractions, a mask, massage and hydration, all chosen for your skin.',
       image: 'facial-1x1', imageRatio: '1 / 1',
       facts: [
