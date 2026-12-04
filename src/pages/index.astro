@@ -354,8 +354,10 @@ const bandQuote = review('anna-k');   // null until approved (or PREVIEW)
   /* ---- 7 Doors + final ---- */
   .spas__title { font-size: clamp(2.5rem, 1.7rem + 3.2vw, 4.75rem); line-height: 1; text-align: center; margin-inline: auto; max-width: 14ch; }
   .spas__title .line { display: block; }
-  .spas__doors { display: grid; gap: clamp(3rem, 6vw, 4rem); margin: clamp(2.5rem, 6vw, 5rem) auto 0; max-width: 980px; }
-  @media (min-width: 760px) { .spas__doors { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); } }
+  /* minmax(0, 1fr): iPhone Safari sized the single column to the door's min-content and drew the arch wider than
+     the screen (owner report, 3 Dec 2026). */
+  .spas__doors { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(3rem, 6vw, 4rem); margin: clamp(2.5rem, 6vw, 5rem) auto 0; max-width: 980px; }
+  @media (min-width: 760px) { .spas__doors { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); } }
   @media (max-width: 759px) { .spas__doors { max-width: 400px; } }
   .final { margin-top: clamp(4rem, 9vw, 7rem); padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--hairline); text-align: center; display: grid; justify-items: center; gap: 0.75rem; }
   .final__title { font-size: var(--fs-h2); line-height: 1.05; }

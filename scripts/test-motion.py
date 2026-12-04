@@ -7,6 +7,7 @@
 - Same with scroll-driven animations unavailable (Safari < 26 / Firefox simulation): reveals and parallax still run.
 - Reduced motion, Pause motion and JS off: nothing armed, no word split, no load animation, ticker static, all visible.
 - Word-split headings keep their accessible name; the ticker lists live treatments only and has a working Pause.
+- Home intro survives the tiny scroll iPhone Safari fires on load; a real scroll still finishes it. Phone hero not pinned; spa doors fit the screen.
 - Seasonal Christmas theme (season.snow.theme): pine and cranberry tokens, snow on the logo, axe 0 serious/critical with it on, usual look with JS off.
 - Seasonal snow (site.json season.snow): shows with ?snow=1, never takes a tap, off with reduced motion, Pause motion and JS off, follows its dates.
 - Header lotus draws on every full page load (owner, 29 Nov 2026), not on in-site page changes. Chip price cross-fade fires. Menu items cascade.
@@ -173,6 +174,25 @@ def run():
         btn = pg.locator('.hero__actions .btn--outline').first; btn.hover(); pg.wait_for_timeout(600)
         sweep = pg.evaluate("() => { const b = document.querySelector('.hero__actions .btn--outline'); return [getComputedStyle(b, '::before').transform, getComputedStyle(b).color]; }")
         check('outline buttons: fill sweeps in on hover', sweep[0].startswith('matrix(1,') and sweep[1] == 'rgb(242, 232, 218)', sweep)
+        ctx.close()
+
+        # 3a · iPhone Safari fires a scroll on load as its toolbar settles (owner report, 3 Dec 2026): the home intro must still play
+        ctx = b.new_context(viewport={'width': 390, 'height': 664}); pg = ctx.new_page()
+        pg.goto(base + '/', wait_until='load')
+        pg.evaluate("window.scrollTo(0, 4); window.dispatchEvent(new Event('scroll'))"); pg.wait_for_timeout(150)
+        still = pg.evaluate("""() => { const el = document.querySelector('.hero__sub'); const a = el && el.getAnimations().find(x => x.animationName === 'fx-in-soft');
+          return a ? a.playState : 'none'; }""")
+        check('home intro: a tiny load-time scroll (iPhone Safari toolbar) does not skip the staged fade-in', still == 'running', still)
+        pg.evaluate("window.scrollTo(0, 400)"); pg.wait_for_timeout(150)
+        done = pg.evaluate("""() => { const el = document.querySelector('.hero__sub'); const a = el && el.getAnimations().find(x => x.animationName === 'fx-in-soft');
+          return a ? a.playState : 'none'; }""")
+        check('home intro: a real scroll still finishes it at once', done in ('finished', 'none'), done)
+        # phones: the hero photo scrolls with the page while its arch opens; no pinned (sticky) frame, which felt stuck on iPhone
+        hero = pg.evaluate("""() => ({ pos: getComputedStyle(document.querySelector('.door__frame')).position,
+          open: getComputedStyle(document.querySelector('.door__picture')).animationName,
+          doors: [...document.querySelectorAll('.door-card__arch')].map(a => Math.round(a.getBoundingClientRect().width)), vw: innerWidth })""")
+        check('home hero on phones: arch opens on scroll without pinning the photo', hero['pos'] != 'sticky' and hero['open'] == 'door-open-m', hero)
+        check('home spa doors on phones: never wider than the screen', all(w <= hero['vw'] - 16 for w in hero['doors']), hero)
         ctx.close()
 
         # 3b · seasonal snow (site.json season.snow; owner request, 1 Dec 2026): ?snow=1 previews it on any day

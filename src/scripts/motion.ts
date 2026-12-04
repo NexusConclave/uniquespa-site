@@ -115,7 +115,7 @@ function arm(el: HTMLElement, kind: Kind, fold: number): void {
   const r = el.getBoundingClientRect();
   const laidOut = r.width > 0 || r.height > 0;
   if (laidOut && r.top < fold) return;              // on the first screen (or above it): leave visible
-  if (kind === 'img' && !el.querySelector('img')) return;
+  if (kind === 'img' && !el.querySelector('img, .card__type')) return;   // the photo-less "for two" card wipes in like the photos (owner report, 3 Dec 2026)
   if (kind === 'words' && !split(el)) return;
   if (kind === 'door' && !buildDoor(el)) return;
   el.setAttribute('data-rv', kind);
@@ -183,11 +183,18 @@ function revealAtEnd(): void {
 const INTRO = '.brand__word, .bottom-bar, .door__frame, .hero__title .hw, .hero__sub, .hero__actions, .hero__rating';
 function finishIntroOnScroll(signal: AbortSignal): void {
   if (!document.querySelector('.door')) return;
+  // iPhone Safari (and in-app browsers such as Google Maps) fire a scroll event on load as the toolbar settles,
+  // with scrollY at 0 or a few pixels. Finish the intro only once the visitor has really scrolled
+  // (owner report, 3 Dec 2026: the home intro did not play on iPhone).
+  const ctrl = new AbortController();
+  signal.addEventListener('abort', () => ctrl.abort(), { once: true });
   window.addEventListener('scroll', () => {
+    if (window.scrollY < 48) return;
+    ctrl.abort();
     document.querySelectorAll(INTRO).forEach((el) => el.getAnimations().forEach((a) => {
       if (a instanceof CSSAnimation && a.animationName === 'fx-in-soft') a.finish();
     }));
-  }, { passive: true, once: true, signal });
+  }, { passive: true, signal: ctrl.signal });
 }
 
 function init(): void {
