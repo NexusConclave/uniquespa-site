@@ -443,3 +443,8 @@ html[data-motion='paused']::view-transition-new(*) { animation: none !important;
   content: ''; display: inline-block; width: 1.5em; height: 1.05em; margin-right: 0.45em; vertical-align: -0.15em;
   background: var(--xmas-holly) no-repeat center / contain;
 }
+
+/* Client agreement (owner plan, 3 Dec 2026): once signed on this device, the "please sign" prompts hide and /agreement says thanks. */
+[data-agree-done] { display: none; }
+:root[data-agreed] [data-agree-prompt] { display: none; }
+:root[data-agreed] [data-agree-done] { display: block; }
