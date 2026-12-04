@@ -76,6 +76,9 @@ const firstVisit = site.flags.first_visit_live;
       </div>
     ))}
 
+    <p class="sheet__foot meta sheet__agree" data-agree-prompt>
+      First visit? <a href="/agreement" data-close-on-nav>Sign your client agreement</a> before you come. It takes about a minute.
+    </p>
     <p class="sheet__foot meta">
       Not sure? <a href={site.phone.tel} data-track="call_click" data-track-props='{"placement":"sheet"}'
         data-call-label={`Call ${site.phone.display}`} data-afterhours-label={`Call and leave a message: ${site.phone.display}`}>Call {site.phone.display}</a>

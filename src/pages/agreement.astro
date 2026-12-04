@@ -1,0 +1,38 @@
+---
+/**
+ * /agreement — the one stable link for the client agreement (owner request, 3 Dec 2026). Used by the website,
+ * Square booking messages and the reminder email. The form itself runs on site.json agreement_url (Cloudflare
+ * Worker ush-intake, signing on Documenso); change that URL there when the agreement moves to Katy's own Documenso.
+ * Lawyer-approved agreement (28 Nov 2026).
+ */
+import DocPage from '../components/DocPage.astro';
+import Button from '../components/Button.astro';
+import { site } from '../lib/site';
+const url = (site as { agreement_url?: string }).agreement_url ?? '';
+---
+<DocPage
+  title="Client agreement | Unique Spa House"
+  description="Sign your Unique Spa House client agreement online before your first visit. It takes about a minute on your phone."
+  eyebrow="Before your visit"
+  h1="Sign your client agreement"
+  lede="Do it once, online, before your first visit. Then you can walk straight in, with no paperwork."
+>
+  <section data-agree-done aria-labelledby="agree-done-h">
+    <h2 id="agree-done-h">Thank you, you've signed</h2>
+    <p>Your agreement is with us. There's nothing more to do before your visit. To sign again for someone else, use the button below.</p>
+  </section>
+  <section aria-labelledby="agree-how-h">
+    <h2 id="agree-how-h">How it works</h2>
+    <ol>
+      <li>Tell us about you: name, email and date of birth.</li>
+      <li>Tick anything about your health your therapist should know.</li>
+      <li>Choose your comfort settings, then add your initials and signature.</li>
+    </ol>
+    <p><Button href={url} external icon="arrow-right">Sign your agreement</Button></p>
+    <p>About one minute. Guests aged 14 to 17 need a parent or guardian. Questions? Call or text us on <a href={site.phone.tel} data-track="call_click" data-track-props='{"placement":"agreement"}'>{site.phone.display}</a>.</p>
+  </section>
+  <section aria-labelledby="agree-private-h">
+    <h2 id="agree-private-h">Your answers stay private</h2>
+    <p>Only your therapist and the spa manager see your health answers. Read our <a href="/privacy">privacy policy</a>.</p>
+  </section>
+</DocPage>
