@@ -17,6 +17,10 @@ const url = (site as { agreement_url?: string }).agreement_url ?? '';
   h1="Sign your client agreement"
   lede="Do it once, online, before your first visit. Then you can walk straight in, with no paperwork."
 >
+  <section data-agree-done aria-labelledby="agree-done-h">
+    <h2 id="agree-done-h">Thank you, you've signed</h2>
+    <p>Your agreement is with us. There's nothing more to do before your visit. To sign again for someone else, use the button below.</p>
+  </section>
   <section aria-labelledby="agree-how-h">
     <h2 id="agree-how-h">How it works</h2>
     <ol>

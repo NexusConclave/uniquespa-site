@@ -175,6 +175,17 @@ def run():
         check('outline buttons: fill sweeps in on hover', sweep[0].startswith('matrix(1,') and sweep[1] == 'rgb(242, 232, 218)', sweep)
         ctx.close()
 
+        # 3a2 · client agreement: once signed on this device (Documenso returns to /agreement/?signed=1) the prompts hide
+        ctx = b.new_context(viewport={'width': 390, 'height': 664}); pg = ctx.new_page()
+        pg.goto(base + '/', wait_until='load')
+        before = pg.evaluate("getComputedStyle(document.querySelector('.site-footer [data-agree-prompt]')).display")
+        pg.goto(base + '/agreement/?signed=1', wait_until='load')
+        thanks = pg.evaluate("getComputedStyle(document.querySelector('[data-agree-done]')).display")
+        pg.goto(base + '/', wait_until='load')
+        after = pg.evaluate("[getComputedStyle(document.querySelector('.site-footer [data-agree-prompt]')).display, getComputedStyle(document.querySelector('.sheet__agree')).display]")
+        check('agreement: prompts show until signed, then hide on this device; /agreement says thanks', before != 'none' and thanks == 'block' and after == ['none', 'none'], [before, thanks, after])
+        ctx.close()
+
         # 3b · seasonal snow (site.json season.snow; owner request, 1 Dec 2026): ?snow=1 previews it on any day
         snow_cfg = (json.load(open(os.path.join(ROOT, 'src/data/site.json'))).get('season') or {}).get('snow') or {}
         if snow_cfg.get('starts') and snow_cfg.get('ends'):

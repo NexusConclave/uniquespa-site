@@ -58,7 +58,7 @@ const year = new Date().getFullYear();
       <ul role="list" class="footer__links">
         {offerLinks().map((l) => <li><a href={l.href}>{l.label}</a></li>)}
         <li><a href="/policies#canceling">Change or cancel a booking</a></li>
-        <li><a href="/agreement">Sign your client agreement</a></li>
+        <li data-agree-prompt><a href="/agreement">Sign your client agreement</a></li>
       </ul>
     </div>
   </div>

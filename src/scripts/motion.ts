@@ -228,6 +228,7 @@ document.addEventListener('astro:before-swap', (e) => {
   const doc = (e as Event & { newDocument?: Document }).newDocument;
   if (doc && root.hasAttribute('data-fx')) doc.documentElement.setAttribute('data-fx', '');   // keep motion on; never replay the lotus intro
   if (doc && root.hasAttribute('data-season')) doc.documentElement.setAttribute('data-season', root.getAttribute('data-season') || '');   // seasonal snow stays on across in-site page changes
+  if (doc && root.hasAttribute('data-agreed')) doc.documentElement.setAttribute('data-agreed', '');   // agreement signed on this device: prompts stay hidden
   if (doc && root.hasAttribute('data-season-theme')) doc.documentElement.setAttribute('data-season-theme', root.getAttribute('data-season-theme') || '');
 });
 document.addEventListener('astro:page-load', init);
