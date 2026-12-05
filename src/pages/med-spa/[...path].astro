@@ -13,6 +13,7 @@ import Section from '../../components/Section.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import ConfirmNote from '../../components/ConfirmNote.astro';
 import Icon from '../../components/Icon.astro';
+import VagaroBook from '../../components/VagaroBook.astro';
 import { site } from '../../lib/site';
 import { claimVisible } from '../../lib/confirm';
 import { MED_SPA_VAGARO_URL } from '../../lib/nav';
@@ -41,7 +42,7 @@ const jsonLd = graph(orgNode(), breadcrumbNode([{ name: 'Home', path: '/' }, { n
     <p class="provider">Medical and aesthetic treatments are provided by Unique Med Spa Aesthetics Inc under the direction of its medical director, Dr. Steven Groke. Unique Med Spa is a separate business from Unique Spa House; bookings and payments are handled on Vagaro.</p>
     <ConfirmNote id="med-spa-wording" />
     <div class="b-actions">
-      <a class="btn btn--outline" href={MED_SPA_VAGARO_URL} target="_blank" rel="noopener" data-track="book_click" data-track-props='{"placement":"med-spa"}'>Book on Vagaro<span class="sr-only"> (opens in a new tab)</span><Icon name="arrow-up-right" /></a>
+      <a class="btn btn--outline" href={MED_SPA_VAGARO_URL} data-vagaro target="_blank" rel="noopener" data-track="book_click" data-track-props='{"placement":"med-spa"}'>Book on Vagaro<span class="sr-only"> (opens in a new tab)</span><Icon name="arrow-up-right" /></a>
       <a class="btn btn--outline" href={site.phone.tel} data-track="call_click" data-track-props='{"placement":"med-spa"}'><Icon name="phone" />Call {site.phone.display}</a>
     </div>
   </PageIntro>
@@ -78,7 +79,7 @@ const jsonLd = graph(orgNode(), breadcrumbNode([{ name: 'Home', path: '/' }, { n
     </ul>
     <p class="b-note">Treatment names and machines are trademarks of their makers (Candela, Classys and TermoSalud). Results vary from person to person.</p>
     <div class="b-actions">
-      <a class="btn btn--outline" href={MED_SPA_VAGARO_URL} target="_blank" rel="noopener" data-track="book_click" data-track-props='{"placement":"med-spa-treatments"}'>Book a consultation on Vagaro<span class="sr-only"> (opens in a new tab)</span><Icon name="arrow-up-right" /></a>
+      <a class="btn btn--outline" href={MED_SPA_VAGARO_URL} data-vagaro target="_blank" rel="noopener" data-track="book_click" data-track-props='{"placement":"med-spa-treatments"}'>Book a consultation on Vagaro<span class="sr-only"> (opens in a new tab)</span><Icon name="arrow-up-right" /></a>
     </div>
   </Section>
 
@@ -91,6 +92,7 @@ const jsonLd = graph(orgNode(), breadcrumbNode([{ name: 'Home', path: '/' }, { n
       </div>
     </div>
   </Section>
+  <VagaroBook />
 </BaseLayout>
 
 <style>
