@@ -59,10 +59,29 @@ const MED_SPA_ALLOW = {
   navLink: /(<a href="\/med-spa\/"[^>]*>)Med Spa(<\/a>)/g,
   pageOnly: [[/Unique Med Spa Aesthetics Inc\b/g, ''], [/Unique Med Spa\b/g, ''], [/(<span aria-current="page"[^>]*>)Med Spa(<\/span>)/g, '$1$2'], [/("name":")Med Spa(")/g, '$1$2']],
 };
+// Update (owner decision 4 Dec 2026, Ian; lawyer approved the med spa details 30 Nov 2026; CLAUDE.md rule 13):
+// on /med-spa/ and pages under it, Unique Med Spa's treatment and machine names may be used. ONLY the terms named
+// here are lifted there; result claims, offer words, injectables, prices and every other banned term stay banned.
+const MED_SPA_TREATMENT_TERMS = new Set(['laser', 'Nordlys/Candela', 'RF', 'radiofrequency', 'med spa']);
+const onMedSpaPage = (rel) => rel.startsWith(MED_SPA_ALLOW.page);
+const medSpaTermLifted = (name, rel) => onMedSpaPage(rel) && MED_SPA_TREATMENT_TERMS.has(name);
 function allowMedSpa(text, rel) {
   let t = text.replace(MED_SPA_ALLOW.vagaro, '').replace(MED_SPA_ALLOW.navLink, '$1$2');
-  if (rel === MED_SPA_ALLOW.page) for (const [re, keep] of MED_SPA_ALLOW.pageOnly) t = t.replace(re, keep);
+  if (onMedSpaPage(rel)) for (const [re, keep] of MED_SPA_ALLOW.pageOnly) t = t.replace(re, keep);
   return t;
+}
+// Self-test: treatment terms are lifted on /med-spa/ pages only; nothing else is ever lifted.
+{
+  const cases = [
+    ['laser', '/med-spa/', true], ['Nordlys/Candela', '/med-spa/hair-removal/', true], ['RF', '/med-spa/skin-tightening/', true],
+    ['laser', '/facials/', false], ['Nordlys/Candela', '/menu/', false], ['radiofrequency', '/', false], ['med spa', '/about/', false],
+    ['laser', '/med-spa-deals/', false], ['result claim: smoother', '/med-spa/', false], ['"free"', '/med-spa/', false],
+    ['injectables', '/med-spa/', false], ['weight-loss medicine', '/med-spa/', false],
+  ];
+  let bad = 0;
+  for (const [name, rel, want] of cases) if (medSpaTermLifted(name, rel) !== want) { console.log(`SELF-TEST: med spa terms: ${name} on ${rel} should be ${want ? 'lifted' : 'banned'}`); bad++; }
+  if (bad) { console.log(`\n✗ med spa treatment-terms self-test failed (${bad})`); process.exit(1); }
+  console.log(`med spa treatment-terms self-test: ${cases.length} cases OK`);
 }
 // Self-test: the allowance must not let any other "med spa" through.
 {
@@ -107,6 +126,7 @@ for (const f of files) {
     const m = text.match(re);
     if (!m) continue;
     if (name.startsWith('Liposuction') && ALLOW_IN[name].some((p) => rel.startsWith(p))) continue;
+    if (medSpaTermLifted(name, rel)) continue;
     if (/brazilian/i.test(m[0]) && BB_ALLOWED.some((p) => rel.startsWith(p))) continue;
     const i = m.index ?? 0;
     console.log(`${name.padEnd(28)} ${rel}  …${text.slice(Math.max(0, i - 50), i + 50).replace(/\s+/g, ' ')}…`);
