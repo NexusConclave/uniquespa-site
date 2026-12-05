@@ -1,0 +1,69 @@
+{
+  "note": "Unique Med Spa treatments shown on /med-spa/ only (CLAUDE.md rule 13 update, 4 Dec 2026). Source: the makers' patient leaflets Katy keeps at the spa (photographed 4 Dec 2026). Describe the treatment and the visit only: no prices, no result claims, no session counts to a result. Katy to confirm the list.",
+  "treatments": [
+    {
+      "id": "laser-hair-removal",
+      "name": "Laser hair removal",
+      "machines": "Candela Gentle Pro laser or Candela Nordlys",
+      "what": "Short pulses of light target the hair follicle. A cooling spray or gel keeps the skin comfortable.",
+      "visit": "Your provider picks the right machine for your skin and hair at your consultation. A small area takes a few minutes; a back or both legs takes longer. Many people describe it as a quick snap, like an elastic band.",
+      "aftercare": "Avoid plucking, waxing and tanning before your visit. Afterwards, avoid the sun and harsh cleansers for a few days."
+    },
+    {
+      "id": "veins-redness",
+      "name": "Facial and leg veins, rosacea and redness",
+      "machines": "Candela Gentle Pro laser or Candela Nordlys",
+      "what": "Light pulses target small blood vessels close to the skin's surface, such as spider veins, broken capillaries and redness.",
+      "visit": "Your provider chooses the settings at your consultation. Cooling protects the skin around each pulse.",
+      "aftercare": "Avoid the sun before and after your visit. Some redness or swelling for a few days is normal."
+    },
+    {
+      "id": "sun-spots",
+      "name": "Sun spots, age spots and freckles",
+      "machines": "Candela Gentle Pro laser or Candela Nordlys",
+      "what": "Light energy targets the extra pigment in brown spots. Any new or changing spot is checked by a physician first.",
+      "visit": "Sessions usually take 15 to 30 minutes.",
+      "aftercare": "Spots can look darker for a few days before they fade. Avoid the sun and harsh cleansers for a few days."
+    },
+    {
+      "id": "wrinkles",
+      "name": "Laser treatment for fine lines",
+      "machines": "Candela Gentle Pro laser",
+      "what": "Short pulses of laser light gently warm the skin. No needles or injections.",
+      "visit": "Sessions usually take 15 to 30 minutes.",
+      "aftercare": "You can go back to your day afterwards. Avoid the sun and harsh cleansers on the treated skin for a few days."
+    },
+    {
+      "id": "acne",
+      "name": "Light treatment for acne",
+      "machines": "Candela Nordlys",
+      "what": "Short bursts of narrow-band light are delivered to the skin. No numbing cream is needed.",
+      "visit": "Plan on about half an hour, including your consultation. Treatments are usually 3 to 4 weeks apart. Many people say it feels like a light flick, then gentle warmth.",
+      "aftercare": "Some redness is normal. Please don't come with a recent suntan."
+    },
+    {
+      "id": "light-and-bright",
+      "name": "Light & Bright",
+      "machines": "Candela Nordlys",
+      "what": "Combines narrow-band light with a gentle fractional laser that works below the skin's surface.",
+      "visit": "Plan on 30 to 45 minutes. Your provider may use a numbing cream.",
+      "aftercare": "A cool damp cloth or a recommended ointment helps afterwards. Some spots can darken or flake for a few days. Avoid the sun, tanning beds and self-tan before and during your course."
+    },
+    {
+      "id": "radiofrequency",
+      "name": "Everesse radiofrequency",
+      "machines": "Everesse by Classys",
+      "what": "Radiofrequency energy warms the deeper layers of the skin while water cooling keeps the surface comfortable. It is used on the face, neck, jawline and body.",
+      "visit": "Treatments are usually spaced about three months apart.",
+      "aftercare": "Most people go straight back to their day. Some redness or swelling can happen and settles on its own."
+    },
+    {
+      "id": "deep2-facial",
+      "name": "deep2 facial",
+      "machines": "TermoSalud deep2 with met2morph serums",
+      "what": "A personalised facial in four steps: a gentle cleanse and exfoliation, a draining facial massage, serums chosen for your skin, then LED light and a soothing mask.",
+      "visit": "Your therapist picks the serum for your skin on the day.",
+      "aftercare": "No downtime."
+    }
+  ]
+}
