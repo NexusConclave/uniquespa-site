@@ -1,0 +1,59 @@
+---
+/**
+ * VagaroBook — books Unique Med Spa on Vagaro without leaving the site (owner request, Ian, 5 Dec 2026).
+ * Every link with data-vagaro is a normal link to the Vagaro booking page (new tab), so it still works without JS.
+ * With JS, the click opens this dialog with Vagaro's public booking page in an iframe instead
+ * (Vagaro allows framing: frame-ancestors *; our CSP allows https://www.vagaro.com in frame-src, public/_headers).
+ * The iframe loads only on first open. Some browsers block Vagaro's sign-in inside a frame, so the dialog always
+ * offers "Open Vagaro in a new tab". Bookings and payments stay with Unique Med Spa (a separate business) on Vagaro.
+ */
+import Icon from './Icon.astro';
+import { MED_SPA_VAGARO_URL } from '../lib/nav';
+---
+<dialog id="vagaro-book" class="vb" aria-labelledby="vb-title">
+  <div class="vb__bar">
+    <h2 id="vb-title" class="vb__title" tabindex="-1">Book your consultation</h2>
+    <a class="vb__out" href={MED_SPA_VAGARO_URL} target="_blank" rel="noopener" data-track="book_click" data-track-props='{"placement":"med-spa-dialog-newtab"}'>Open in a new tab<span class="sr-only"> (opens Vagaro)</span><Icon name="arrow-up-right" /></a>
+    <button type="button" class="vb__close" data-vb-close aria-label="Close"><Icon name="close" /></button>
+  </div>
+  <p class="vb__note">Bookings and payments are handled securely on Vagaro.</p>
+  <div class="vb__frame"><iframe title="Med spa booking on Vagaro" data-src={MED_SPA_VAGARO_URL} loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+</dialog>
+
+<script>
+  function setup() {
+    const d = document.getElementById('vagaro-book') as HTMLDialogElement | null;
+    if (!d || d.dataset.ready) return;
+    d.dataset.ready = '1';
+    const frame = d.querySelector('iframe') as HTMLIFrameElement;
+    let opener: HTMLElement | null = null;
+    document.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest('a[data-vagaro]') as HTMLAnchorElement | null;
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || typeof d.showModal !== 'function') return;
+      e.preventDefault();
+      opener = a;
+      if (!frame.src) frame.src = frame.dataset.src || a.href;
+      d.showModal();
+      (d.querySelector('.vb__title') as HTMLElement)?.focus();
+    });
+    d.querySelector('[data-vb-close]')?.addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => opener?.focus());
+  }
+  setup();
+  document.addEventListener('astro:page-load', setup);
+</script>
+
+<style>
+  .vb { width: min(960px, 100vw); height: min(90vh, 900px); max-width: 100vw; max-height: 100dvh; padding: 0; border: 0; border-radius: var(--radius-card, 12px); background: var(--paper); color: var(--text); }
+  .vb::backdrop { background: rgb(0 0 0 / 0.5); }
+  .vb[open] { display: flex; flex-direction: column; }
+  .vb__bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem 0.5rem 1rem; border-bottom: 1px solid var(--hairline); }
+  .vb__title { flex: 1; margin: 0; font-size: 1.15rem; outline: none; }
+  .vb__out { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; font-size: 0.9rem; }
+  .vb__close { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; cursor: pointer; }
+  .vb__note { margin: 0; padding: 0.4rem 1rem; font-size: 0.85rem; color: var(--muted, #694E40); }
+  .vb__frame { flex: 1; min-height: 0; }
+  .vb__frame iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+  @media (max-width: 600px) { .vb { width: 100vw; height: 100dvh; border-radius: 0; } }
+</style>

@@ -9,6 +9,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../../components/Section.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import Icon from '../../components/Icon.astro';
+import VagaroBook from '../../components/VagaroBook.astro';
 import { site } from '../../lib/site';
 import { claimVisible } from '../../lib/confirm';
 import { MED_SPA_VAGARO_URL } from '../../lib/nav';
@@ -40,7 +41,7 @@ const jsonLd = graph(
   >
     <p class="tp__machine"><strong>Machine:</strong> {t.machines}</p>
     <div class="b-actions">
-      <a class="btn btn--outline" href={MED_SPA_VAGARO_URL} target="_blank" rel="noopener" data-track="book_click" data-track-props={JSON.stringify({ placement: 'med-spa-treatment' })}>Book a consultation<span class="sr-only"> on Vagaro (opens in a new tab)</span><Icon name="arrow-up-right" /></a>
+      <a class="btn btn--outline" href={MED_SPA_VAGARO_URL} data-vagaro target="_blank" rel="noopener" data-track="book_click" data-track-props={JSON.stringify({ placement: 'med-spa-treatment' })}>Book a consultation<span class="sr-only"> on Vagaro (opens in a new tab)</span><Icon name="arrow-up-right" /></a>
       <a class="btn btn--outline" href={site.phone.tel} data-track="call_click" data-track-props={JSON.stringify({ placement: 'med-spa-treatment' })}><Icon name="phone" />Call {site.phone.display}</a>
     </div>
   </PageIntro>
@@ -84,6 +85,7 @@ const jsonLd = graph(
       </div>
     </div>
   </Section>
+  <VagaroBook />
 </BaseLayout>
 
 <style>
