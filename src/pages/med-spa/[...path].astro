@@ -2,7 +2,8 @@
 /**
  * /med-spa — Unique Med Spa (a separate business: Unique Med Spa Aesthetics Inc, medical director Dr. Steven Groke).
  * Owner decision 7 Nov 2026 (Ian and Katy): one website, two checkouts. Spa services book on Square (unchanged);
- * medical/aesthetic treatments book on Vagaro. NO treatment names, no prices, no result or health claims.
+ * medical/aesthetic treatments book on Vagaro. Treatments and machines are listed from src/data/medspa.json
+ * (owner decision 4 Dec 2026, CLAUDE.md rule 13). No prices, no result or health claims.
  * GENERATED only while confirm.json "med-spa-wording" is visible (resolved, or PREVIEW=1): until the lawyer approves
  * the wording, production builds have no /med-spa at all and the nav link is hidden (lib/nav.ts). The allowed
  * strings are listed in scripts/check-leaks.mjs (MED_SPA_ALLOW).
@@ -16,6 +17,7 @@ import { site } from '../../lib/site';
 import { claimVisible } from '../../lib/confirm';
 import { MED_SPA_VAGARO_URL } from '../../lib/nav';
 import { graph, orgNode, breadcrumbNode } from '../../lib/schema';
+import medspa from '../../data/medspa.json';
 import '../../styles/pages-b.css';
 
 export function getStaticPaths() {
@@ -57,6 +59,29 @@ const jsonLd = graph(orgNode(), breadcrumbNode([{ name: 'Home', path: '/' }, { n
     </div>
   </Section>
 
+  <Section labelledby="treatments-title">
+    <div class="b-head">
+      <h2 id="treatments-title">Our <em>treatments</em></h2>
+      <p>Every treatment starts with a consultation, where your provider checks that it's right for you and picks the settings.</p>
+    </div>
+    <ul class="b-cards b-cards--3" role="list">
+      {medspa.treatments.map((t) => (
+        <li id={t.slug}>
+          <article class="b-card treat">
+            <h3><a href={`/med-spa/${t.slug}`}>{t.name}</a></h3>
+            <p class="treat__machine">{t.machines}</p>
+            <p>{t.short}</p>
+            <p><a class="treat__more" href={`/med-spa/${t.slug}`}>How it works, your visit and aftercare<span class="sr-only">: {t.name}</span></a></p>
+          </article>
+        </li>
+      ))}
+    </ul>
+    <p class="b-note">Treatment names and machines are trademarks of their makers (Candela, Classys and TermoSalud). Results vary from person to person.</p>
+    <div class="b-actions">
+      <a class="btn btn--outline" href={MED_SPA_VAGARO_URL} target="_blank" rel="noopener" data-track="book_click" data-track-props='{"placement":"med-spa-treatments"}'>Book a consultation on Vagaro<span class="sr-only"> (opens in a new tab)</span><Icon name="arrow-up-right" /></a>
+    </div>
+  </Section>
+
   <Section labelledby="spa-title" pad="tight">
     <div class="b-end">
       <h2 id="spa-title" class="b-end__title">Looking for a massage or facial?</h2>
@@ -70,4 +95,9 @@ const jsonLd = graph(orgNode(), breadcrumbNode([{ name: 'Home', path: '/' }, { n
 
 <style>
   .provider { max-width: 62ch; }
+  .treat h3 { margin-bottom: 0.25rem; }
+  .treat h3 a { color: inherit; text-decoration: none; }
+  .treat h3 a:hover { text-decoration: underline; }
+  .treat__machine { color: var(--muted, #694E40); font-size: 0.95rem; }
+  .treat__more { display: inline-block; min-height: 44px; padding-top: 0.6rem; }
 </style>

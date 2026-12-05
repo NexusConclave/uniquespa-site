@@ -1,0 +1,200 @@
+{
+  "note": "Unique Med Spa treatments: /med-spa/ list + one page each at /med-spa/{slug}/ (CLAUDE.md rule 13 update, 4 Dec 2026). Sources: the makers' patient leaflets at the spa (photographed 4 Dec 2026) and the makers' patient pages (candelamedical.com/patient, cartessaaesthetics.com/patient). Describe the treatment and the visit only: no prices, no result claims, no session counts promised to a result. Katy to confirm the list and wording.",
+  "treatments": [
+    {
+      "slug": "hair-removal",
+      "name": "Laser hair removal",
+      "title": "Laser hair removal in San Diego | Unique Spa House",
+      "description": "Laser hair removal with the Candela Gentle Pro and Nordlys. How a visit goes, how to prepare and aftercare. Starts with a consultation.",
+      "machines": "Candela Gentle Pro laser or Candela Nordlys",
+      "short": "Short pulses of light target the hair follicle, with cooling to keep the skin comfortable.",
+      "intro": "Laser hair removal uses short pulses of light that are absorbed by the pigment in the hair. The light turns to heat at the follicle, while a cooling spray or gel protects the skin around it. We use two Candela systems, and your provider picks the right one for your skin and hair at your consultation.",
+      "areas": "Face, upper lip and chin, underarms, arms, back, shoulders, legs and bikini line.",
+      "who": "Most skin types can be treated. It works best on darker hair: light blonde, red, grey or white hair may not respond. Your provider checks this at your consultation.",
+      "before": [
+        "Don't pluck, wax or use hair-removal creams for about 4 to 6 weeks before. Shaving is fine.",
+        "Shave the area the day before or on the day.",
+        "Come with clean skin: no make-up, creams, oils or self-tan on the area.",
+        "Avoid the sun and tanning beds before your visit."
+      ],
+      "visit": "A small area like the upper lip takes a few minutes. A back or both legs takes up to about 30 minutes. Many people describe each pulse as a quick snap, like an elastic band. A numbing cream can be used if you'd like one.",
+      "after": [
+        "A cool compress or gel pack may be used for comfort.",
+        "Some redness or swelling usually settles within a few hours.",
+        "You can go back to your day. Avoid the sun and harsh cleansers on the area for a few days, and use SPF 30 or higher."
+      ],
+      "faq": [
+        { "q": "How many laser hair removal sessions will I need?", "a": "It depends on the area, your hair and your skin. Hair grows in cycles, so treatments are spaced over a few months. Your provider gives you a plan at your consultation." },
+        { "q": "Does laser hair removal hurt?", "a": "Most people describe it as a quick snap, like an elastic band. Both machines cool the skin, and a numbing cream can be used if you'd like one." },
+        { "q": "Can I shave between laser sessions?", "a": "Yes. Shaving is fine. Avoid plucking, waxing and hair-removal creams, because the laser needs the hair root in place." }
+      ]
+    },
+    {
+      "slug": "veins-and-redness",
+      "name": "Spider veins, rosacea and redness",
+      "title": "Spider vein and redness laser in San Diego | Unique Spa House",
+      "description": "Laser and light treatment for facial and leg spider veins, broken capillaries, rosacea and redness, with the Candela Gentle Pro and Nordlys.",
+      "machines": "Candela Gentle Pro laser or Candela Nordlys",
+      "short": "Light pulses target small blood vessels close to the skin's surface.",
+      "intro": "Small blood vessels close to the surface can show as spider veins, thread veins, broken capillaries or general redness, on the face or the legs. Laser and light pulses target those vessels, while cooling protects the skin around them. We use two Candela systems, and your provider chooses the one that suits your skin and the vessels being treated.",
+      "areas": "Face, nose and cheeks, chest and legs. Treats spider veins, thread veins, broken capillaries, rosacea and redness, cherry angiomas and port wine stains.",
+      "who": "Your provider looks at the vessels and your skin type at your consultation to choose the right machine and settings.",
+      "before": [
+        "Avoid the sun and tanning, including self-tan, for about 4 weeks before.",
+        "Come with clean skin on the area."
+      ],
+      "visit": "The time depends on the area and the number of vessels. Many people describe each pulse as a quick snap, like an elastic band, and cooling is used throughout.",
+      "after": [
+        "Smaller vessels can fade straight away. Larger ones fade over the following weeks.",
+        "Some redness or swelling for a few days is normal.",
+        "Avoid the sun for about 30 days and use SPF 30 or higher."
+      ],
+      "faq": [
+        { "q": "Can you treat spider veins on the legs and the face?", "a": "Yes. Both machines treat small surface vessels on the face and legs. Your provider checks which vessels can be treated at your consultation." },
+        { "q": "Is there downtime after vein treatment?", "a": "Most people go back to their day. Some redness or swelling for a few days is normal, and you'll need to keep the area out of the sun." }
+      ]
+    },
+    {
+      "slug": "sun-spots",
+      "name": "Sun spots, age spots and freckles",
+      "title": "Sun spot and age spot laser in San Diego | Unique Spa House",
+      "description": "Laser treatment for sun spots, age spots and freckles with the Candela Gentle Pro and Nordlys. Starts with a consultation and a skin check.",
+      "machines": "Candela Gentle Pro laser or Candela Nordlys",
+      "short": "Light energy targets the extra pigment in brown spots.",
+      "intro": "Brown marks like sun spots, age spots and freckles are clusters of pigment, often from years of sun. The laser targets that extra pigment and leaves the skin around it alone. Any new or changing spot is checked by a physician before it is treated, because some need medical attention.",
+      "areas": "Face, chest, hands, arms and back.",
+      "who": "Your provider checks every spot at your consultation. New or changing spots are referred to a physician first.",
+      "before": [
+        "Avoid the sun and tanning before your visit.",
+        "Come with clean skin, with no make-up or self-tan on the area."
+      ],
+      "visit": "Sessions usually take 15 to 30 minutes. Many people describe each pulse as a quick snap, like an elastic band.",
+      "after": [
+        "Treated spots often look darker for a few days before they fade.",
+        "Avoid the sun and harsh cleansers for a few days, and use SPF 30 or higher."
+      ],
+      "faq": [
+        { "q": "Will my sun spots go darker after laser?", "a": "Often, yes. Treated spots can look darker for a few days before they fade. That's a normal part of the process." },
+        { "q": "Do you check spots before treating them?", "a": "Yes. Every spot is looked at during your consultation, and any new or changing spot is checked by a physician before treatment." }
+      ]
+    },
+    {
+      "slug": "fine-lines",
+      "name": "Laser treatment for fine lines",
+      "title": "Laser for fine lines in San Diego | Unique Spa House",
+      "description": "Gentle Pro laser treatment for fine lines, with no needles or injections. How a visit goes and aftercare. Starts with a consultation.",
+      "machines": "Candela Gentle Pro laser",
+      "short": "Short pulses of laser light gently warm the skin. No needles or injections.",
+      "intro": "The Gentle Pro delivers short pulses of laser light that gently warm the deeper layers of the skin until a set temperature is reached. It uses no needles or injections.",
+      "areas": "Face and neck.",
+      "who": "Suitable for most skin types. Your provider checks your skin and goals at your consultation.",
+      "before": [
+        "Avoid the sun and tanning before your visit.",
+        "Come with clean skin, with no make-up on the area."
+      ],
+      "visit": "Sessions usually take 15 to 30 minutes. Cooling is used throughout.",
+      "after": [
+        "A cool compress or gel pack may be used for comfort.",
+        "Some redness or swelling usually settles within a few hours.",
+        "Avoid the sun and harsh cleansers for a few days."
+      ],
+      "faq": [
+        { "q": "Does laser for fine lines use needles?", "a": "No. It uses short pulses of laser light only, with no needles or injections." },
+        { "q": "How long is a fine lines laser session?", "a": "Usually 15 to 30 minutes, depending on the area." }
+      ]
+    },
+    {
+      "slug": "acne",
+      "name": "Light treatment for acne",
+      "title": "Acne light treatment in San Diego | Unique Spa House",
+      "description": "Nordlys light treatment for acne. No numbing cream needed. How a visit goes, how to prepare and aftercare. Starts with a consultation.",
+      "machines": "Candela Nordlys",
+      "short": "Short bursts of narrow-band light, with no numbing cream needed.",
+      "intro": "The Nordlys uses narrow bands of light (Selective Waveband Technology, or SWT) delivered in short bursts. For acne, the light targets the blood supply to the oil glands. The narrow band filters out wavelengths that can overheat the skin.",
+      "areas": "Face, and other areas where breakouts appear.",
+      "who": "It suits red, raised breakouts best. Your skin shouldn't have a recent suntan. Your provider checks whether it's right for you at your consultation.",
+      "before": [
+        "Avoid the sun and tanning before your visit.",
+        "Plan on about half an hour for your first visit, including your consultation."
+      ],
+      "visit": "No numbing cream is needed. Many people describe it as a light flick, like a rubber band, then a gentle warmth like a day at the beach. Treatments are usually 3 to 4 weeks apart.",
+      "after": [
+        "Some general redness on the face is normal.",
+        "Dark spots from sun damage can look darker for a few days before they fade.",
+        "Your provider may suggest carrying on with your skincare products for a while after your sessions."
+      ],
+      "faq": [
+        { "q": "Does acne light treatment hurt?", "a": "No numbing cream is needed. Many people describe it as a light flick, then a gentle warmth." },
+        { "q": "How far apart are acne light treatments?", "a": "Usually 3 to 4 weeks apart. Your provider sets the plan at your consultation." }
+      ]
+    },
+    {
+      "slug": "light-and-bright",
+      "name": "Light & Bright",
+      "title": "Light & Bright skin treatment in San Diego | Unique Spa House",
+      "description": "Light & Bright on the Candela Nordlys: light and a gentle fractional laser for dark spots, redness and texture. Starts with a consultation.",
+      "machines": "Candela Nordlys",
+      "short": "Narrow-band light plus a gentle fractional laser, for dark spots, redness and texture.",
+      "intro": "Light & Bright combines two Nordlys technologies in one course. Narrow-band light targets visible blood vessels and extra pigment. A gentle fractional laser then works below the surface on texture, without breaking the skin.",
+      "areas": "Face and chest.",
+      "who": "People bothered by redness, sun spots or uneven texture. Your provider checks your skin at your consultation.",
+      "before": [
+        "Avoid the sun, tanning beds and self-tan before and during your course."
+      ],
+      "visit": "Plan on 30 to 45 minutes. Your provider may use a numbing cream first. A course is usually three sessions.",
+      "after": [
+        "A cool damp cloth, or an ointment your provider recommends, helps afterwards.",
+        "For a few days, the skin may flake and some spots may look darker before they fade.",
+        "Downtime is usually minimal."
+      ],
+      "faq": [
+        { "q": "What is Light & Bright?", "a": "A skin treatment on the Candela Nordlys that combines narrow-band light with a gentle fractional laser, for dark spots, redness and texture on the face and chest." },
+        { "q": "How long is a Light & Bright session?", "a": "Usually 30 to 45 minutes. Your provider may use a numbing cream first." }
+      ]
+    },
+    {
+      "slug": "everesse",
+      "name": "Everesse radiofrequency",
+      "title": "Everesse radiofrequency in San Diego | Unique Spa House",
+      "description": "Everesse radiofrequency for the face, neck, jawline and body, with water cooling and no numbing. Starts with a consultation.",
+      "machines": "Everesse by Classys (Cartessa in the US)",
+      "short": "Radiofrequency warms the deeper layers of the skin, with water cooling on the surface.",
+      "intro": "Everesse is a non-invasive, FDA-cleared radiofrequency treatment. It warms the deeper layers of the skin, where collagen and elastin are made, while continuous water cooling keeps the surface comfortable. No numbing cream is needed.",
+      "areas": "Face, neck, jawline and around the eyes. Body: arms, abdomen, thighs, knees and buttocks.",
+      "who": "Suitable for all skin types and a wide range of ages, including skin that has loosened after weight changes. Your provider checks your skin and goals at your consultation.",
+      "before": [
+        "No special preparation. Come with clean skin on the area."
+      ],
+      "visit": "No numbing is needed. Treatments are usually spaced about three months apart.",
+      "after": [
+        "There's no downtime. Most people go straight back to their day.",
+        "Some redness or swelling can happen and settles on its own."
+      ],
+      "faq": [
+        { "q": "Is there downtime after Everesse?", "a": "No. Most people go straight back to their day. Some redness or swelling can happen and settles on its own." },
+        { "q": "Which areas can Everesse treat?", "a": "The face, neck, jawline and around the eyes, and the body, including the arms, abdomen, thighs, knees and buttocks." }
+      ]
+    },
+    {
+      "slug": "deep2-facial",
+      "name": "deep2 facial",
+      "title": "deep2 facial in San Diego | Unique Spa House",
+      "description": "The deep2 facial by TermoSalud: cleanse, facial massage, met2morph serums chosen for your skin, then LED light and a mask.",
+      "machines": "TermoSalud deep2 with met2morph serums",
+      "short": "A personalised four-step facial with serums chosen for your skin.",
+      "intro": "deep2 is a personalised facial by TermoSalud. It combines a deep cleanse with the met2morph line of serums, chosen for your skin on the day, and finishes with LED light and a soothing mask.",
+      "areas": "Face.",
+      "who": "All skin types. Your therapist picks the serum for your skin.",
+      "before": [
+        "No special preparation."
+      ],
+      "visit": "Four steps: a gentle cleanse and exfoliation, a draining facial massage, serums chosen for your skin, then LED light and a soothing mask. The six serums cover oily skin, dullness, dark spots, sensitive skin, signs of ageing and tired skin.",
+      "after": [
+        "No downtime."
+      ],
+      "faq": [
+        { "q": "What happens in a deep2 facial?", "a": "A gentle cleanse and exfoliation, a draining facial massage, serums chosen for your skin, then LED light and a soothing mask." }
+      ]
+    }
+  ]
+}
