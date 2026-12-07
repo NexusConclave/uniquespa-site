@@ -17,6 +17,7 @@
 import { swapPulse } from './motion';
 import { EVENTS_ENDPOINT } from '../lib/analytics';
 import { sanitizeEvent, cleanRef, cleanUtm, browserOptedOut } from '../lib/event-schema.mjs';
+import { flags as siteFlags } from '../data/site.json';
 
 type Props = Record<string, unknown>;
 declare global {
@@ -59,7 +60,29 @@ function send(event: string, props?: Props) {
   } catch { /* fall through */ }
   try { fetch(EVENTS_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true, credentials: 'omit' }).catch(() => {}); } catch { /* never break the page */ }
 }
-window.track = window.track || send;
+
+/* ---------------- visitor journey (src/lib/journey.mjs, functions/api/journey.js) ---------------- */
+// Off unless site.json flags.journey_live is true (Katy and the lawyer approve the privacy wording first), and off
+// under Do Not Track / Global Privacy Control. Sends the page path and taps to /api/journey; the server sets the
+// first-party ush_v cookie. A ?c= token from our own email/text links is passed once, then removed from the address bar.
+const JOURNEY_ON = !!(siteFlags as Record<string, unknown>).journey_live && !browserOptedOut(navigator, window as unknown as Record<string, unknown>);
+const JOURNEY_EVENTS = ['view', 'book_click', 'call_click', 'text_click', 'gift_card_click', 'chat_open', 'offer_view', 'lead_submitted'];
+function journey(event: string, props?: Props, extra?: Record<string, string>) {
+  if (!JOURNEY_ON || !JOURNEY_EVENTS.includes(event)) return;
+  const p = (props || {}) as Record<string, unknown>;
+  const body = JSON.stringify({ e: event, path: pagePath(), service: typeof p.service === 'string' ? p.service : undefined,
+    placement: typeof p.placement === 'string' ? p.placement : undefined, ref: visitSrc.ref, ...(visitSrc.utm || {}), ...(extra || {}) });
+  try { if (navigator.sendBeacon && navigator.sendBeacon('/api/journey', new Blob([body], { type: 'application/json' }))) return; } catch { /* fall through */ }
+  try { fetch('/api/journey', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true, credentials: 'same-origin' }).catch(() => {}); } catch { /* never break the page */ }
+}
+if (JOURNEY_ON) {
+  if (!TRACK_ON) { try { const utm = cleanUtm(location.search); const ref = cleanRef(document.referrer, location.hostname); visitSrc = { ...(ref ? { ref } : {}), ...(Object.keys(utm).length ? { utm } : {}) }; } catch { /* ignore */ } }
+  const u = new URL(location.href);
+  const c = u.searchParams.get('c');
+  if (c) { u.searchParams.delete('c'); try { history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch { /* ignore */ } }
+  journey('view', undefined, c && /^[A-Za-z0-9_-]{16,64}$/.test(c) ? { c } : undefined);
+}
+window.track = window.track || ((event: string, props?: Props) => { send(event, props); journey(event, props); });
 captureSource();
 
 // Links built at run time (Uni's link cards and chat replies) may lack data-track: infer the event from the href.

@@ -24,6 +24,9 @@ import { site, addressLine } from '../lib/site';
 import { ANALYTICS_ON } from '../lib/analytics';
 import { LAUNCH } from '../lib/site';
 
+/** Visitor journey (site.json flags.journey_live): wording drafted 7 Dec 2026 for Katy and the lawyer to approve (journey-notes/APPROVE.md). */
+const JOURNEY = !!(site.flags as Record<string, unknown>).journey_live;
+
 /** Launch = the post-migration setup on Katy's Cloudflare, Anthropic and ElevenLabs accounts (review #5). */
 const NEW_STACK = LAUNCH;
 
@@ -75,6 +78,9 @@ const toc = [
         <li><strong>Visit statistics:</strong> we count visits and booking clicks without cookies, advertising trackers or any id that follows you. Cloudflare Web Analytics counts page views and which site or campaign sent the visit. Our own counter records only the type of click (for example "Book in Del Mar", a gift card link, a phone tap, opening Uni, or that a form or Uni request was sent), the spa, the service, the page, the referring website's name and any campaign tag in the link. It never records your name, phone number, email, what you type or say, your IP address or your device. If your browser sends a Do Not Track or Global Privacy Control signal, we don't count your visit at all.</li>
       ) : (
         <li><strong>Visit statistics:</strong> none at the moment. We don't use an analytics provider. If we add one, it will count visits without cookies or advertising trackers, and we'll list it here first.</li>
+      )}
+      {JOURNEY && (
+        <li><strong>Your visit history with us:</strong> we record the pages you visit and the buttons you tap on our site, with a random id kept in one cookie of our own (ush_v) on your device. If you send us an enquiry, or open a link in an email or text we sent you, we connect that history to your client record. Our team uses it to see which treatments you've looked at, so they can answer your questions and suggest what suits you. We don't record your screen or what you type, and we don't sell or share this history. Visits to our pages about medical aesthetic treatments are never connected to you.</li>
       )}
       <li><strong>On your device only:</strong> the site remembers the spa you chose and your Pause motion setting in your browser's local storage. These never leave your device.{ANALYTICS_ON && ' While a tab is open, it also remembers which website or campaign brought you, so a booking click can be counted against it; this is cleared when you close the tab.'}</li>
     </ul>
@@ -144,6 +150,7 @@ const toc = [
       )}
       <li>Telegram alerts delete themselves after 1 month.</li>
       {ANALYTICS_ON && <li>Booking-click counts hold no personal information and are deleted after about 13 months.</li>}
+      {JOURNEY && <li>Your visit history is deleted after about 13 months.</li>}
       <li>We set our providers to keep data for 90 days or less where they allow it. Some keep data for a minimum period of their own.</li>
       <li>Square keeps booking and payment records as part of our business records, under Square's own policy.</li>
     </ul>
@@ -156,6 +163,9 @@ const toc = [
       <p><strong>Do Not Track and Global Privacy Control:</strong> if your browser sends either signal, the site doesn't load Cloudflare's visit statistics and doesn't send any booking-click counts for your visit.</p>
     ) : (
       <p><strong>Do Not Track:</strong> because we don't track you across other sites, we treat every visit the same way, whether or not your browser sends a Do Not Track signal.</p>
+    )}
+    {JOURNEY && (
+      <p><strong>Our one cookie:</strong> ush_v holds a random id so we can keep your visit history with us (see "What we collect"). It lasts about 13 months. It isn't used for advertising and isn't shared with other companies. To stop it, turn on Global Privacy Control or Do Not Track in your browser (we then remove the cookie and record nothing), or clear your cookies. You can also ask us to delete your visit history.</p>
     )}
     <p>Square's pages, and Uni's voice service when you start a call, may set their own cookies under their own policies.</p>
   </section>

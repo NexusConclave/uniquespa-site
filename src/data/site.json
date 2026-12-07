@@ -94,6 +94,8 @@
   },
   "flags": {
     "refer_live": false,
+    "journey_live": false,
+    "_journey": "Visitor journey (owner request, Ian, 7 Dec 2026): first-party ush_v cookie, page views and taps linked to a client once they identify themselves (our own email/text links, enquiry forms), shown on the staff dashboard. false = no cookie, nothing stored, privacy page unchanged. Set true only after Katy and the lawyer approve the privacy wording (journey-notes/APPROVE.md).",
     "rewards_live": false,
     "first_visit_live": false,
     "_note": "Refer, Rewards and First-visit prices render only once the owner says yes (P0 question 5) / Square Loyalty is on. google_booking_live: Reserve with Google is on (G-RwG) — only then do /policies and /locations/del-mar mention Google bookings.",
