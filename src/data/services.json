@@ -1185,6 +1185,50 @@
    "summary": null,
    "flagship": null,
    "notes": "O-P3 validity"
+  },
+  {
+   "id": "laser-consult",
+   "name": "Laser and light consultation",
+   "group": "medspa",
+   "status": "live",
+   "medical": "no",
+   "options": [
+    {
+     "label": "30 min",
+     "square_id": "JUEQGWCG6K3TPKD5NEVDJZME",
+     "price": 0,
+     "minutes": 30,
+     "locations": [
+      "SD"
+     ],
+     "square_name": "Laser Consultation"
+    }
+   ],
+   "summary": "A 30-minute consultation before a med spa treatment.",
+   "flagship": null,
+   "notes": "Owner request (Katy, 7 Dec 2026): booked on Square with Katy at San Diego (Mission Valley); linked only from /med-spa pages (group medspa is not on any menu). The treatments themselves book on Vagaro. No price shown."
+  },
+  {
+   "id": "skin-tightening-consult",
+   "name": "Skin tightening consultation",
+   "group": "medspa",
+   "status": "live",
+   "medical": "no",
+   "options": [
+    {
+     "label": "30 min",
+     "square_id": "FZXD2XOKC75YTRBE56BJXIBB",
+     "price": 0,
+     "minutes": 30,
+     "locations": [
+      "SD"
+     ],
+     "square_name": "Skin Tightening Consultation"
+    }
+   ],
+   "summary": "A 30-minute consultation before a med spa treatment.",
+   "flagship": null,
+   "notes": "Owner request (Katy, 7 Dec 2026): booked on Square with Katy at San Diego (Mission Valley); linked only from /med-spa pages (group medspa is not on any menu). The treatments themselves book on Vagaro. No price shown."
   }
  ],
  "addons": [

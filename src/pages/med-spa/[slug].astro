@@ -3,7 +3,10 @@
  * /med-spa/{slug} — one page per Unique Med Spa treatment (owner decision 4 Dec 2026, CLAUDE.md rule 13 update).
  * Copy lives in src/data/medspa.json. Treatment and machine names, the visit and aftercare only:
  * no prices, no result or health claims, no before/after photos (rule 16). Built only while confirm.json
- * "med-spa-wording" is visible, like /med-spa itself. Bookings are on Vagaro (a separate business).
+ * "med-spa-wording" is visible, like /med-spa itself.
+ * Booking (owner request, Katy, 7 Dec 2026): "Book a consultation" goes to the free 30-minute consultation on Square
+ * with Katy at San Diego (Mission Valley): t.consult -> services.json (Laser Consultation, or Skin Tightening
+ * Consultation for Everesse). "Book a treatment" goes to Vagaro (Unique Med Spa, a separate business).
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../../components/Section.astro';
@@ -11,6 +14,7 @@ import PageIntro from '../../components/PageIntro.astro';
 import Icon from '../../components/Icon.astro';
 import VagaroBook from '../../components/VagaroBook.astro';
 import { site } from '../../lib/site';
+import { findLiveService, bookUrl } from '../../lib/catalog';
 import { claimVisible } from '../../lib/confirm';
 import { MED_SPA_VAGARO_URL } from '../../lib/nav';
 import { graph, orgNode, websiteNode, breadcrumbNode, webPageNode, faqNode } from '../../lib/schema';
@@ -25,6 +29,8 @@ export function getStaticPaths() {
 const { t } = Astro.props as { t: T };
 const PATH = `/med-spa/${t.slug}`;
 const others = medspa.treatments.filter((o) => o.slug !== t.slug);
+const consult = findLiveService(t.consult);
+const consultUrl = consult ? bookUrl(consult.options[0].square_id, 'SD') : null;
 const jsonLd = graph(
   orgNode(),
   websiteNode(),
@@ -41,7 +47,8 @@ const jsonLd = graph(
   >
     <p class="tp__machine"><strong>Machine:</strong> {t.machines}</p>
     <div class="b-actions">
-      <a class="btn btn--outline" href={MED_SPA_VAGARO_URL} data-vagaro target="_blank" rel="noopener" data-track="book_click" data-track-props={JSON.stringify({ placement: 'med-spa-treatment' })}>Book a consultation<span class="sr-only"> on Vagaro (opens in a new tab)</span><Icon name="arrow-up-right" /></a>
+      {consultUrl && <a class="btn btn--outline" href={consultUrl} target="_blank" rel="noopener" data-track="book_click" data-track-props={JSON.stringify({ spa: 'SD', service: consult!.id, placement: 'med-spa-consult' })}>Book a consultation<span class="sr-only"> in Mission Valley (opens in a new tab)</span><Icon name="arrow-up-right" /></a>}
+      <a class="btn btn--outline" href={MED_SPA_VAGARO_URL} data-vagaro target="_blank" rel="noopener" data-track="book_click" data-track-props={JSON.stringify({ placement: 'med-spa-treatment' })}>Book a treatment<span class="sr-only"> on Vagaro (opens in a new tab)</span><Icon name="arrow-up-right" /></a>
       <a class="btn btn--outline" href={site.phone.tel} data-track="call_click" data-track-props={JSON.stringify({ placement: 'med-spa-treatment' })}><Icon name="phone" />Call {site.phone.display}</a>
     </div>
   </PageIntro>
@@ -60,7 +67,7 @@ const jsonLd = graph(
   <Section labelledby="visit-title">
     <ul class="b-cards b-cards--3" role="list">
       <li><article class="b-card"><h2 id="visit-title" class="tp__h">Before your visit</h2><ul class="tp__list">{t.before.map((b) => <li>{b}</li>)}</ul></article></li>
-      <li><article class="b-card"><h2 class="tp__h">Your visit</h2><p>Every treatment starts with a consultation, where your provider checks that it's right for you and picks the settings.</p><p>{t.visit}</p></article></li>
+      <li><article class="b-card"><h2 class="tp__h">Your visit</h2><p>Every treatment starts with a 30-minute consultation in Mission Valley, where your provider checks that it's right for you and picks the settings.</p><p>{t.visit}</p></article></li>
       <li><article class="b-card"><h2 class="tp__h">Aftercare</h2><ul class="tp__list">{t.after.map((a) => <li>{a}</li>)}</ul></article></li>
     </ul>
   </Section>
@@ -71,7 +78,7 @@ const jsonLd = graph(
       <div class="b-split__body">
         {t.faq.map((f) => (<><h3 class="tp__q">{f.q}</h3><p>{f.a}</p></>))}
         <p class="b-note">Results vary from person to person. Your provider explains what to expect for you at your consultation. Product names are trademarks of their makers.</p>
-        <p class="b-note">Medical and aesthetic treatments are provided under the direction of the medical director, Dr. Steven Groke, by a separate business from Unique Spa House. Bookings and payments are on Vagaro. Please don't share medical details in chat or forms; they're asked at your consultation.</p>
+        <p class="b-note">Medical and aesthetic treatments are provided under the direction of the medical director, Dr. Steven Groke, by a separate business from Unique Spa House. Consultations book online with us; treatments are booked and paid on Vagaro. Please don't share medical details in chat or forms; they're asked at your consultation.</p>
       </div>
     </div>
   </Section>
