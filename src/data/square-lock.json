@@ -3,6 +3,14 @@
  "source": "Square booking widget (public), both locations",
  "amended": [
   {
+   "date": "2026-12-07",
+   "source": "Square API catalog read by the Builder (7 Dec 2026), owner request (Katy, 7 Dec 2026): consultations for the med spa pages, online booking with Katy",
+   "changes": [
+    "added JUEQGWCG6K3TPKD5NEVDJZME Laser Consultation 30 min, $0 (variation HQ6HIY66U2XYZXF6TMB3FEBJ); site links it at San Diego (Mission Valley) only, per Katy",
+    "added FZXD2XOKC75YTRBE56BJXIBB Skin Tightening Consultation 30 min, $0 (variation OOUWTYTRVLRAEN2CZAKNK2LN); San Diego only in Square"
+   ]
+  },
+  {
    "date": "2026-11-25",
    "source": "Owner answer (Katy via Ian, 25 Nov 2026): at Del Mar, deep tissue is only with Katy",
    "changes": [
@@ -1187,6 +1195,35 @@
    "locations": [
     "SD",
     "DM"
+   ],
+   "variations": 1
+  },
+  {
+   "id": "JUEQGWCG6K3TPKD5NEVDJZME",
+   "name": "Laser Consultation",
+   "price_cents": 0,
+   "price_type": "fixed",
+   "price_description": null,
+   "duration_min": 30,
+   "category": "",
+   "taxable": false,
+   "locations": [
+    "SD",
+    "DM"
+   ],
+   "variations": 1
+  },
+  {
+   "id": "FZXD2XOKC75YTRBE56BJXIBB",
+   "name": "Skin Tightening Consultation",
+   "price_cents": 0,
+   "price_type": "fixed",
+   "price_description": null,
+   "duration_min": 30,
+   "category": "",
+   "taxable": false,
+   "locations": [
+    "SD"
    ],
    "variations": 1
   }

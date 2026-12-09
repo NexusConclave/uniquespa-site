@@ -3,6 +3,7 @@
   "treatments": [
     {
       "slug": "hair-removal",
+      "consult": "laser-consult",
       "name": "Laser hair removal",
       "title": "Laser hair removal in San Diego | Unique Spa House",
       "description": "Laser hair removal with the Candela Gentle Pro and Nordlys. How a visit goes, how to prepare and aftercare. Starts with a consultation.",
@@ -31,6 +32,7 @@
     },
     {
       "slug": "veins-and-redness",
+      "consult": "laser-consult",
       "name": "Spider veins, rosacea and redness",
       "title": "Spider vein and redness laser in San Diego | Unique Spa House",
       "description": "Laser and light treatment for facial and leg spider veins, broken capillaries, rosacea and redness, with the Candela Gentle Pro and Nordlys.",
@@ -56,6 +58,7 @@
     },
     {
       "slug": "sun-spots",
+      "consult": "laser-consult",
       "name": "Sun spots, age spots and freckles",
       "title": "Sun spot and age spot laser in San Diego | Unique Spa House",
       "description": "Laser treatment for sun spots, age spots and freckles with the Candela Gentle Pro and Nordlys. Starts with a consultation and a skin check.",
@@ -80,6 +83,7 @@
     },
     {
       "slug": "fine-lines",
+      "consult": "laser-consult",
       "name": "Laser treatment for fine lines",
       "title": "Laser for fine lines in San Diego | Unique Spa House",
       "description": "Gentle Pro laser treatment for fine lines, with no needles or injections. How a visit goes and aftercare. Starts with a consultation.",
@@ -105,6 +109,7 @@
     },
     {
       "slug": "acne",
+      "consult": "laser-consult",
       "name": "Light treatment for acne",
       "title": "Acne light treatment in San Diego | Unique Spa House",
       "description": "Nordlys light treatment for acne. No numbing cream needed. How a visit goes, how to prepare and aftercare. Starts with a consultation.",
@@ -130,6 +135,7 @@
     },
     {
       "slug": "light-and-bright",
+      "consult": "laser-consult",
       "name": "Light & Bright",
       "title": "Light & Bright skin treatment in San Diego | Unique Spa House",
       "description": "Light & Bright on the Candela Nordlys: light and a gentle fractional laser for dark spots, redness and texture. Starts with a consultation.",
@@ -154,6 +160,7 @@
     },
     {
       "slug": "everesse",
+      "consult": "skin-tightening-consult",
       "name": "Everesse radiofrequency",
       "title": "Everesse radiofrequency in San Diego | Unique Spa House",
       "description": "Everesse radiofrequency for the face, neck, jawline and body, with water cooling and no numbing. Starts with a consultation.",
@@ -177,6 +184,7 @@
     },
     {
       "slug": "deep2-facial",
+      "consult": "laser-consult",
       "name": "deep2 facial",
       "title": "deep2 facial in San Diego | Unique Spa House",
       "description": "The deep2 facial by TermoSalud: cleanse, facial massage, met2morph serums chosen for your skin, then LED light and a mask.",

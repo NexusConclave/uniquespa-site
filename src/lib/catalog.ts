@@ -13,7 +13,7 @@ import treatmentPaths from '../data/treatment-paths.json';
 
 export type Spa = 'SD' | 'DM';
 export const SPAS: Spa[] = ['SD', 'DM'];
-export type Group = 'massage' | 'facials' | 'body';
+export type Group = 'massage' | 'facials' | 'body' | 'medspa'; // medspa: consultations linked only from /med-spa pages, never on a menu
 
 export interface ServiceOption {
   label: string;
@@ -106,9 +106,10 @@ export function liveAddOns(group: Group): AddOn[] {
     .filter((a) => a.options.length);
 }
 
-/** Live services in a group (massage | facials | body), menu order. Excludes dated offer items. */
+/** Live services in a group (massage | facials | body), menu order. Excludes dated offer items.
+ *  With no group, the medspa consultations are left out too: they're linked only from /med-spa pages (Katy, 7 Dec 2026). */
 export function liveServices(group?: Group): Service[] {
-  return ALL.filter((s) => isLive(s) && !OFFER_ITEM_IDS.has(s.id) && (!group || s.group === group)).map(withLock);
+  return ALL.filter((s) => isLive(s) && !OFFER_ITEM_IDS.has(s.id) && (group ? s.group === group : s.group !== 'medspa')).map(withLock);
 }
 
 /** One live service by id. Throws at build time for an unknown or gated id, so a hold/consult item can never render. */
