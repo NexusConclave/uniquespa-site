@@ -47,11 +47,15 @@ const facialsHere = servicesAt(SPA, 'facials');
 const wrap = findLiveService('wrap-me-up');
 const wrapPlus = wrap?.options.find((x) => /massage/i.test(x.label));
 const couples = findLiveService('couples');
+const katy = findLiveService('katy');
+const deepTissue = findLiveService('deep-tissue');
+const deepTissueWithKaty = !!katy && offeredAt(katy, SPA) && !!deepTissue && !offeredAt(deepTissue, SPA);
 
 const faqs = [
   { q: 'Can I get a facial in Del Mar?', a: facialsHere.length ? `Yes. Del Mar offers ${listJoin(facialsHere.map((x) => inText(displayName(x))))}. The full facial menu is at our <a href="${o.page}">San Diego spa</a>.` : `Facials are booked at our <a href="${o.page}">San Diego spa</a>.` },
   wrap && offeredAt(wrap, SPA) && { q: 'Can I book a body wrap here?', a: `Yes. Wrap Me Up is ${onlyHere.some((x) => x.id === 'wrap-me-up') ? 'only at Del Mar' : 'bookable here'}: ${priceOf('wrap-me-up', wrap.options[0].minutes)} for ${wrap.options[0].label}.${wrapPlus ? ` You can add a 60 min massage: ${priceOf('wrap-me-up', wrapPlus.minutes)}.` : ''}` },
   { q: 'Can I book a massage with the owner here?', a: `Yes. Book any 60, 90 or 120 min massage with Katy at either spa: ${priceList('katy', SPA)}.` },
+  deepTissueWithKaty && { q: 'How do I book deep tissue massage in Del Mar?', a: 'Choose <a href="/massage/with-katy">Massage with Katy</a>, our owner, for deep tissue in Del Mar. The standard deep tissue service is booked at our San Diego spa.' },
   couples && !offeredAt(couples, SPA) && { q: 'Can I book couples massage in Del Mar?', a: `Couples massage is booked at our <a href="${o.page}">San Diego spa</a>.` },
   { q: 'What are your Del Mar hours?', a: `We're open Monday to Sunday, 9 AM to 7 PM, holidays included. Call ${site.phone.display} with any questions.` },
   // [CONFIRM] O-B1: owner approves this wording, and that the setting is permanent (a Google review says clients weren't told before they arrived).
@@ -81,7 +85,7 @@ const jsonLd = graph(
 ---
 <BaseLayout
   title="Massage & Facials in Del Mar, CA | Unique Spa House"
-  description={`Our Del Mar spa at ${s.street}: sports, deep tissue and lymphatic massage, facials, and Wrap Me Up. Book online or call ${site.phone.display}.`}
+  description={`Massage and facials at our Del Mar spa, ${s.street}.${deepTissueWithKaty ? ' For deep tissue, book Massage with Katy.' : ''} Call ${site.phone.display} or book online.`}
   path={PATH}
   jsonLd={jsonLd}
 >
@@ -147,6 +151,7 @@ const jsonLd = graph(
       <a class="link-arrow" href="/menu">Full menu and prices<Icon name="arrow-right" /></a>
     </div>
     <SpaServices spa={SPA} />
+    {deepTissueWithKaty && <p class="b-note">For deep tissue in Del Mar, choose <a href="/massage/with-katy">Massage with Katy</a>, our owner.</p>}
     <p class="b-note price-note">Prices as currently listed on our online booking menu. The booking page always shows the latest price. Booking opens in a new tab.</p>
     {site.flags.google_booking_live && (
       <aside class="google" aria-label="Booking through Google">

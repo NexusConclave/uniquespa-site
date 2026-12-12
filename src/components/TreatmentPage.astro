@@ -87,6 +87,7 @@ const jsonLd = graph(
     title={amp(t.title)}
     lede={t.lede}
   >
+    {t.bookingNote && <p class="b-note tp-booking-note" set:html={amp(t.bookingNote)} />}
     <div class="b-box">
       <h2 class="b-box__label">{svc.options.length > 1 ? 'Choose your length' : 'Book this treatment'}</h2>
       <ServiceCard service={t.service} variant="feature" showTitle={false} summary={null} defaultMinutes={defaultMinutes} placement="treatment-page" />

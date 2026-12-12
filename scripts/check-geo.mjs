@@ -81,6 +81,35 @@ const SPECIALS = facts?.special?.items ?? [];
 SPECIALS.forEach((i) => FACT_PRICES.add(i.price));
 const OTHER_AMOUNTS = new Set([facts?.policies?.cancellation_fee ?? 50, ...(facts?.gift_cards?.amounts ?? [100])]);
 
+// Treatment search snippets and H1s must agree with the owner's location facts, not just the booking buttons.
+// A bespoke alternative (such as deep tissue with Katy in Del Mar) belongs in a clear linked note/FAQ.
+const treatmentPaths = JSON.parse(read(join(root, 'src/data/treatment-paths.json'))).paths;
+for (const [id, path] of Object.entries(treatmentPaths)) {
+  const svc = services.find((s) => s.id === id && s.status === 'live' && s.medical === 'no');
+  if (!svc) continue;
+  const file = pageFor(path);
+  check(`treatment SEO page exists: ${path}`, !!file);
+  if (!file) continue;
+  const h = read(file);
+  const fids = NAME_TO_FACTS[svc.name] || [];
+  const locations = new Set(FOPTS.filter((o) => fids.includes(o.fid)).flatMap((o) => [...o.locs]));
+  check(`treatment SEO has owner location facts: ${id}`, locations.size > 0);
+  const fields = {
+    title: visibleText((h.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || ''),
+    description: decode((h.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || ''),
+    h1: visibleText((h.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || ''),
+  };
+  for (const [field, text] of Object.entries(fields)) {
+    for (const [sp, city] of Object.entries(SPA_NAME)) {
+      check(`${id} ${field}: ${city} matches owner location facts`, text.includes(city) === locations.has(sp), text);
+    }
+  }
+  if (id === 'deep-tissue' && !locations.has('DM')) {
+    check('deep tissue does not promise standard bookings at both spas', !h.includes('Bookable at both spas'));
+    check('deep tissue links its Del Mar alternative to Katy', /class="[^"]*tp-booking-note[^\"]*"[\s\S]*?href="\/massage\/with-katy\/"/.test(h));
+  }
+}
+
 /** Minutes a label means: "60 min", "60 min, for two" → 60; "2 hr, with 60 min massage" → 120; "90 min with stretching" → 90. */
 function labelMinutes(label) {
   const hr = label.match(/^(\d+)\s*hr(?:\s*(\d+)\s*min)?/);
