@@ -4,9 +4,9 @@
 // which pages a client looked at. Only hashes are stored here; the enquiry itself is stored by Uni as before.
 import { proxyToUni } from '../../src/lib/uni-proxy.mjs';
 import { readVid, optedOut, contactsIn, sha256 } from '../../src/lib/journey.mjs';
-import site from '../../src/data/site.json' with { type: 'json' };
+import { FLAGS } from '../../src/lib/site-flags.mjs';   // generated from site.json (the deploy bundle has no src/data)
 
-const LIVE = !!(site.flags && site.flags.journey_live);
+const LIVE = !!FLAGS.journey_live;
 
 export async function onRequest(context) {
   const { request, env } = context;
