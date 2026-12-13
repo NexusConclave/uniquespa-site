@@ -4,7 +4,9 @@
 //      off      — no analytics env (what staging ships)
 //      off-prev — no analytics env, PREVIEW=1 (draft pages such as /refer included)
 //      on       — PUBLIC_CF_ANALYTICS_TOKEN=<fake 32-hex> and PUBLIC_EVENTS_ENDPOINT=/api/event, PREVIEW=1
-//    then rebuilds dist/ exactly as the caller's environment would (analytics vars removed), so other tests are unaffected.
+//    then rebuilds dist/ exactly as the caller built it (same env, analytics vars included), so the build that CI
+//    uploads and publishes is the caller's build. (Until 13 Dec 2026 this restore dropped the analytics vars, so the
+//    production bundle never carried the counter even with PUBLIC_EVENTS_ENDPOINT set.)
 // 2. Static checks on every build: every Square booking link, the gift card link, every tel: and sms: link carries
 //    data-track with the right event; its props survive the allowlist unchanged; booking links name the right spa;
 //    deep links name the service. Uni's link cards carry the same attributes.
@@ -32,6 +34,7 @@ let pass = 0, fail = 0;
 const check = (name, ok, detail = '') => { if (ok) pass++; else { fail++; console.log(`✗ ${name}${detail ? ' — ' + detail : ''}`); } };
 
 // ---------------------------------------------------------------- 1. builds
+const callerEnv = { ...process.env }; delete callerEnv.ASTRO_OUT_DIR;   // the caller's own build settings
 const baseEnv = { ...process.env };
 delete baseEnv.PUBLIC_CF_ANALYTICS_TOKEN; delete baseEnv.PUBLIC_EVENTS_ENDPOINT; delete baseEnv.ASTRO_OUT_DIR;
 function build(name, extra) {
@@ -48,10 +51,17 @@ if (!process.env.SKIP_BUILD) {
   build('off', { PREVIEW: '' });
   build('off-prev', { PREVIEW: '1' });
   build('on', { PREVIEW: '1', PUBLIC_CF_ANALYTICS_TOKEN: FAKE_TOKEN, PUBLIC_EVENTS_ENDPOINT: '/api/event' });
-  // Restore dist/ as the caller built it (their PREVIEW setting), with analytics off.
-  execFileSync('npx', ['astro', 'build', '--silent'], { cwd: root, env: baseEnv, stdio: ['ignore', 'ignore', 'inherit'] });
+  // Restore dist/ exactly as the caller built it (their PREVIEW and analytics settings): CI uploads this dist/.
+  execFileSync('npx', ['astro', 'build', '--silent'], { cwd: root, env: callerEnv, stdio: ['ignore', 'ignore', 'inherit'] });
 }
 const BUILDS = ['off', 'off-prev', 'on'].map((n) => ({ name: n, dir: join(outRoot, n) }));
+if (!process.env.SKIP_BUILD) {
+  // dist/ must carry the counter exactly when the caller set PUBLIC_EVENTS_ENDPOINT (this is what gets published).
+  const wants = /^\/[a-z0-9/_-]{1,40}$/i.test(String(process.env.PUBLIC_EVENTS_ENDPOINT || '').trim());
+  const astroDir = join(root, 'dist', '_astro');
+  const has = existsSync(astroDir) && readdirSync(astroDir).some((f) => f.endsWith('.js') && readFileSync(join(astroDir, f), 'utf8').includes(String(process.env.PUBLIC_EVENTS_ENDPOINT || '/api/event').trim()));
+  check(`dist/ restored with the caller's analytics setting (counter ${wants ? 'on' : 'off'})`, has === wants, `counter in dist: ${has}`);
+}
 for (const b of BUILDS) check(`build ${b.name} exists`, existsSync(join(b.dir, 'index.html')));
 
 // ---------------------------------------------------------------- helpers
