@@ -48,5 +48,13 @@ for (const f of ['functions/api/journey.js', 'src/lib/journey.mjs']) {
   const src = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').replace(/^\s*\/\/.*$/gm, '');
   check(`${f}: never reads IP or user agent`, !/CF-Connecting-IP|X-Forwarded-For|User-Agent|request\.cf/i.test(src));
 }
+// Deploy bundle: functions may import only from src/lib (production.yml uploads dist, functions, src/lib, wrangler.toml).
+for (const f of ['functions/api/journey.js', 'functions/api/lead.js', 'functions/api/event.js']) {
+  const src = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+  const bad = [...src.matchAll(/from\s+'(\.\.\/\.\.\/[^']+)'/g)].map((m) => m[1]).filter((p) => !p.startsWith('../../src/lib/'));
+  check(`${f}: imports only from src/lib (what the deploy bundle carries)`, bad.length === 0);
+}
+{ const { FLAGS } = await import('../src/lib/site-flags.mjs');
+  check('src/lib/site-flags.mjs matches site.json flags (run npm run build)', FLAGS.journey_live === site.flags.journey_live); }
 console.log(fails ? `\n${fails} journey test(s) failed` : '\nAll journey tests passed');
 process.exit(fails ? 1 : 0);

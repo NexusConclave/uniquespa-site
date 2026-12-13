@@ -4,9 +4,9 @@
   "type": "module",
   "version": "0.1.0",
   "scripts": {
-    "predev": "node scripts/copy-fonts.mjs && node scripts/gen-event-vocab.mjs",
+    "predev": "node scripts/copy-fonts.mjs && node scripts/gen-event-vocab.mjs && node scripts/gen-site-flags.mjs",
     "dev": "astro dev",
-    "prebuild": "node scripts/copy-fonts.mjs && node scripts/gen-event-vocab.mjs",
+    "prebuild": "node scripts/copy-fonts.mjs && node scripts/gen-event-vocab.mjs && node scripts/gen-site-flags.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "test:leak": "node scripts/check-leaks.mjs",

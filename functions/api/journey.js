@@ -7,9 +7,9 @@
 // /med-spa pages are stored without the id. A ?c= token from our own email or text links ties the id to that
 // Square client (link_tokens table, written by the reminder service).
 import { readVid, newVid, optedOut, cleanJourney, isMedSpa, setCookie, clearCookie, RETAIN_DAYS } from '../../src/lib/journey.mjs';
-import site from '../../src/data/site.json' with { type: 'json' };
+import { FLAGS } from '../../src/lib/site-flags.mjs';   // generated from site.json (the deploy bundle has no src/data)
 
-const LIVE = !!(site.flags && site.flags.journey_live);
+const LIVE = !!FLAGS.journey_live;
 const res = (status, extra = {}) => new Response(null, { status, headers: { 'Cache-Control': 'no-store', ...extra } });
 const dayLA = (ms) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
 
