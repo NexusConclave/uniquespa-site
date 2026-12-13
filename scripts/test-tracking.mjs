@@ -4,9 +4,9 @@
 //      off      — no analytics env (what staging ships)
 //      off-prev — no analytics env, PREVIEW=1 (draft pages such as /refer included)
 //      on       — PUBLIC_CF_ANALYTICS_TOKEN=<fake 32-hex> and PUBLIC_EVENTS_ENDPOINT=/api/event, PREVIEW=1
-//    then rebuilds dist/ exactly as the caller built it (same env, analytics vars included), so the build that CI
-//    uploads and publishes is the caller's build. (Until 13 Dec 2026 this restore dropped the analytics vars, so the
-//    production bundle never carried the counter even with PUBLIC_EVENTS_ENDPOINT set.)
+//    and never rebuilds dist/: it snapshots the caller's dist/ first and puts that exact copy back, then checks every
+//    file is byte-identical. CI uploads and publishes this dist/. (Until 13 Dec 2026 dist/ was rebuilt here from
+//    the test step's env, which has no analytics vars, so the live bundle never carried the counter.)
 // 2. Static checks on every build: every Square booking link, the gift card link, every tel: and sms: link carries
 //    data-track with the right event; its props survive the allowlist unchanged; booking links name the right spa;
 //    deep links name the service. Uni's link cards carry the same attributes.
@@ -16,7 +16,8 @@
 // 5. Browser (scripts/test-tracking.py, Playwright, all non-local requests blocked): nothing is requested when off;
 //    clicks send clean events when on; Global Privacy Control / Do Not Track send nothing.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { readFileSync, readdirSync, statSync, existsSync, rmSync, mkdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, existsSync, rmSync, mkdirSync, cpSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, relative } from 'node:path';
 import {
   EVENTS, PROP_KEYS, sanitizeEvent, cleanProps, cleanPath, cleanRef, cleanUtm, browserOptedOut, makeVocab,
@@ -34,7 +35,11 @@ let pass = 0, fail = 0;
 const check = (name, ok, detail = '') => { if (ok) pass++; else { fail++; console.log(`✗ ${name}${detail ? ' — ' + detail : ''}`); } };
 
 // ---------------------------------------------------------------- 1. builds
-const callerEnv = { ...process.env }; delete callerEnv.ASTRO_OUT_DIR;   // the caller's own build settings
+const distDir = join(root, 'dist');
+const snapDir = join(outRoot, '_caller-dist');
+const fingerprint = (d) => { if (!existsSync(d)) return null; const h = createHash('sha256');
+  const files = (function w(x) { return readdirSync(x).sort().flatMap((f) => { const p = join(x, f); return statSync(p).isDirectory() ? w(p) : [p]; }); })(d);
+  for (const f of files) { h.update(relative(d, f)); h.update('\0'); h.update(readFileSync(f)); h.update('\0'); } return `${files.length}:${h.digest('hex')}`; };
 const baseEnv = { ...process.env };
 delete baseEnv.PUBLIC_CF_ANALYTICS_TOKEN; delete baseEnv.PUBLIC_EVENTS_ENDPOINT; delete baseEnv.ASTRO_OUT_DIR;
 function build(name, extra) {
@@ -46,21 +51,25 @@ function build(name, extra) {
 }
 if (!process.env.SKIP_BUILD) {
   mkdirSync(outRoot, { recursive: true });
+  // Snapshot the caller's dist/ (the build CI publishes) before building anything else.
+  rmSync(snapDir, { recursive: true, force: true });
+  if (existsSync(distDir)) cpSync(distDir, snapDir, { recursive: true });
   execFileSync('node', ['scripts/copy-fonts.mjs'], { cwd: root, stdio: 'ignore' });
   execFileSync('node', ['scripts/gen-event-vocab.mjs'], { cwd: root, stdio: 'ignore' });
   build('off', { PREVIEW: '' });
   build('off-prev', { PREVIEW: '1' });
   build('on', { PREVIEW: '1', PUBLIC_CF_ANALYTICS_TOKEN: FAKE_TOKEN, PUBLIC_EVENTS_ENDPOINT: '/api/event' });
-  // Restore dist/ exactly as the caller built it (their PREVIEW and analytics settings): CI uploads this dist/.
-  execFileSync('npx', ['astro', 'build', '--silent'], { cwd: root, env: callerEnv, stdio: ['ignore', 'ignore', 'inherit'] });
+  // Put the caller's own dist/ back, untouched (never rebuilt here: the test step's env differs from the build step's).
+  if (existsSync(snapDir)) { rmSync(distDir, { recursive: true, force: true }); cpSync(snapDir, distDir, { recursive: true }); }
 }
 const BUILDS = ['off', 'off-prev', 'on'].map((n) => ({ name: n, dir: join(outRoot, n) }));
 if (!process.env.SKIP_BUILD) {
-  // dist/ must carry the counter exactly when the caller set PUBLIC_EVENTS_ENDPOINT (this is what gets published).
-  const wants = /^\/[a-z0-9/_-]{1,40}$/i.test(String(process.env.PUBLIC_EVENTS_ENDPOINT || '').trim());
-  const astroDir = join(root, 'dist', '_astro');
-  const has = existsSync(astroDir) && readdirSync(astroDir).some((f) => f.endsWith('.js') && readFileSync(join(astroDir, f), 'utf8').includes(String(process.env.PUBLIC_EVENTS_ENDPOINT || '/api/event').trim()));
-  check(`dist/ restored with the caller's analytics setting (counter ${wants ? 'on' : 'off'})`, has === wants, `counter in dist: ${has}`);
+  // dist/ must be byte-for-byte the caller's build (this is what gets published), counter included if they built it.
+  const before = fingerprint(snapDir), after = fingerprint(distDir);
+  check('dist/ is exactly the caller\'s build (not rebuilt by this test)', before === after, `before ${before} after ${after}`);
+  const astroDir = join(distDir, '_astro');
+  const has = existsSync(astroDir) && readdirSync(astroDir).some((f) => f.endsWith('.js') && readFileSync(join(astroDir, f), 'utf8').includes('/api/event'));
+  console.log(`  dist/ counter: ${has ? 'on' : 'off'}`);
 }
 for (const b of BUILDS) check(`build ${b.name} exists`, existsSync(join(b.dir, 'index.html')));
 
