@@ -1,0 +1,44 @@
+{
+ "main_module": "index.js",
+ "compatibility_date": "2026-11-01",
+ "bindings": [
+  {
+   "type": "service",
+   "name": "SPA",
+   "service": "ush-agree-reminder",
+   "entrypoint": "SpaApi"
+  },
+  {
+   "type": "d1",
+   "name": "LEADS",
+   "id": "acf1a2dd-5146-4698-afc6-562db9546ce3"
+  },
+  {
+   "type": "d1",
+   "name": "EVENTS",
+   "id": "7217f259-0b02-44b8-8f02-8c9e6c57b105"
+  },
+  {
+   "type": "kv_namespace",
+   "name": "AGREE",
+   "namespace_id": "c1f47fca58044464b49264821966badf"
+  },
+  {
+   "type": "kv_namespace",
+   "name": "STAFF",
+   "namespace_id": "6bf8b3d0d07841b6adb52a977c3e1d83"
+  },
+  {
+   "type": "plain_text",
+   "name": "ALLOW",
+   "text": "<set in Cloudflare: owner emails, comma-separated>"
+  },
+  {
+   "type": "ai",
+   "name": "AI"
+  }
+ ],
+ "observability": {
+  "enabled": false
+ }
+}
