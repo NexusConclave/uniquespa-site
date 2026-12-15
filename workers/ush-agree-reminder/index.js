@@ -67,12 +67,14 @@ function plan(start, now) {
 
 async function readBooking(env, id) {
   const r = await fetch(`${SQ}/bookings/${id}`, { headers: sqHeaders(env) });
-  if (!r.ok) return null;
+  if (r.status === 404) return null;                                          // really gone
+  if (!r.ok) throw new Error(`square ${r.status}`);                           // Square busy or down: not a cancellation (Codex review, 15 Dec 2026)
   return (await r.json()).booking || null;
 }
 
 async function schedule(env, bookingId, preloaded) {
-  const booking = preloaded && preloaded.id === bookingId ? preloaded : await readBooking(env, bookingId);
+  let booking;
+  try { booking = preloaded && preloaded.id === bookingId ? preloaded : await readBooking(env, bookingId); } catch { return 'skip'; }
   if (cancelled(booking) || !booking.customer_id || !booking.start_at) return 'skip';
   const c = await fetch(`${SQ}/customers/${booking.customer_id}`, { headers: sqHeaders(env) });
   if (!c.ok) return 'skip';
@@ -232,7 +234,9 @@ async function sendDue(env) {
     if (!rec || rec.start !== queuedStart) continue;                          // moved: the new times are already queued
     if ((rec.eh && await env.AGREE.get(`signed:${rec.eh}`)) || (rec.ph && await env.AGREE.get(`signed:${rec.ph}`))) continue;
     if (await env.AGREE.get(`sent:${bookingId}:${step}`)) continue;
-    const booking = await readBooking(env, bookingId);                        // still on, still at that time?
+    let booking;
+    try { booking = await readBooking(env, bookingId); }                      // still on, still at that time?
+    catch { await env.AGREE.put(k.name, String(queuedStart)); continue; }     // Square hiccup: keep it queued, retry in 5 min
     if (cancelled(booking)) { await env.AGREE.delete(`booking:${bookingId}`); continue; }
     if (Date.parse(booking.start_at) !== rec.start) { await schedule(env, bookingId); continue; }
     if (rec.start <= now) continue;

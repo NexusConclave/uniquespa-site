@@ -651,8 +651,14 @@ async function session(env, request) {
   if (!/^[a-f0-9]{64}$/.test(s)) return null;
   const v = await env.STAFF.get(`sess:${await sha(s)}`);
   if (!v) return null;
-  try { const o = JSON.parse(v); if (o && o.name) return o; } catch {}
-  return { name: v.split('@')[0], email: v, role: 'owner', uid: `email:${v}`, kind: 'email' };   // email-link sign-in (owners)
+  // Re-check access on every request (Codex review, 15 Dec 2026): a removed member loses access at once, and a
+  // changed role takes effect at once, instead of lasting until the session ends.
+  let o = null; try { o = JSON.parse(v); } catch {}
+  if (!o || !o.name) o = { name: v.split('@')[0], email: v, role: 'owner', uid: `email:${v}`, kind: 'email' };   // email-link sign-in (owners)
+  if (String(o.uid || '').startsWith('email:')) return allowed(env, o.email || String(o.uid).slice(6)) ? o : null;
+  const m = (await teamList(env)).find((x) => x.id === o.uid);
+  if (!m || !m.pin) return null;
+  return { ...o, name: m.name, role: m.role };
 }
 
 // ---------- team logins: tap your name + 4-digit PIN, on a device an owner has set up (Ian, 12 Dec 2026) ----------
@@ -1101,7 +1107,7 @@ function renderClient(c){const p=c.customer,a=AG[c.agreement.status]||AG.none,no
  const sent=(c.agreement.sent||[]).map(s=>(s.via==='sms'?'Text':'Email')+' sent '+dt(s.at)+' '+tm(s.at)+' by '+e(s.by)+(s.dry?' (test mode)':'')).join('<br>');
  let h='<button class="x" aria-label="Close">×</button><h2 style="font-size:26px">'+e(p.name)+'</h2><div class="muted" id="visits">'+(p.since?'Client since '+dt(p.since):'')+'</div>';
  h+='<div class="acts">'+(p.phone?'<a href="tel:'+e(p.phone)+'">Call</a><a href="sms:'+e(p.phone)+'">Message</a>':'')+(p.email?'<a href="mailto:'+e(p.email)+'" style="grid-column:1/-1">'+e(p.email)+'</a>':'')+'</div>';
- h+='<div class="sec" id="sales"><h3>How to help this client</h3><p class="muted">Loading…</p></div>';
+ h+='<div class="sec" id="sales" data-cid="'+e(p.id)+'"><h3>How to help this client</h3><p class="muted">Loading…</p></div>';
  h+='<div class="sec"><h3>Documents on file</h3><div class="badges"><span class="b '+a[0]+'">'+a[1]+(c.agreement.at?' · '+dt(c.agreement.at):'')+'</span>'+(c.card===true?'<span class="b ok">Card on file</span>':c.card===false?'<span class="b warn">No card on file</span>':'')+'</div>';
  if(c.agreement.status!=='signed'){h+='<p class="muted" style="margin:10px 0 0">Send them the agreement link (1 minute on their phone).</p><div class="acts"><button class="pri" data-send="email" '+(p.email?'':'disabled')+'>Email agreement</button><button data-send="sms" '+(p.phone&&c.texting?'':'disabled')+'>Text agreement</button></div>'+(!c.texting?'<p class="muted">Texting switches on once the Quo key is added.</p>':'')}
  if(sent)h+='<p class="muted" style="margin:10px 0 0">'+sent+'</p>';
@@ -1111,7 +1117,7 @@ function renderClient(c){const p=c.customer,a=AG[c.agreement.status]||AG.none,no
  if(up.length)h+='<div class="sec"><h3>Coming up</h3><ul class="hist">'+up.map(b=>'<li><b>'+svcList(b)+'</b> · '+b.minutes+' min<div class="d">'+dt(b.start)+' '+tm(b.start)+' · '+e(b.teamNames.join(', '))+(b.location?' · '+e(b.location):'')+'</div></li>').join('')+'</ul></div>';
  h+='<div class="sec"><h3>Treatment history (all time)</h3><ul class="hist" id="histlist"></ul><p class="muted" id="histmore"></p></div>';
  if(c.leads.length)h+='<div class="sec"><h3>Website enquiries</h3><ul class="hist">'+c.leads.map(l=>'<li><b>'+e(l.interest)+'</b><div class="d">'+e(l.at.slice(0,10))+' · '+e(l.source)+(l.notes?' · '+e(l.notes):'')+'</div></li>').join('')+'</ul></div>';
- h+='<div class="sec" id="comms"><h3>Texts, calls and emails</h3><p class="muted">Loading…</p></div>';
+ h+='<div class="sec" id="comms" data-cid="'+e(p.id)+'"><h3>Texts, calls and emails</h3><p class="muted">Loading…</p></div>';
  h+='<p class="muted">Med spa (Vagaro) visits are not shown here.</p>';
  $('#sheetin').innerHTML=h;$('#sheetin .x').onclick=close;
  loadHistory(c,p);loadSales(p);loadComms(p);
@@ -1128,17 +1134,17 @@ async function loadHistory(c,p){const now=Date.now(),token=Symbol();openClient.t
   try{const r=await api('/api/history?id='+encodeURIComponent(p.id)+'&year='+y);all=all.concat(r.history)}catch(x){if(!x)return;break}
   if(!draw(false))return}
  draw(true)}
-async function loadSales(p){try{const d=await api('/api/sales?id='+encodeURIComponent(p.id));const el=$('#sales');if(!el)return;const f=d.facts||{};
+async function loadSales(p){try{const d=await api('/api/sales?id='+encodeURIComponent(p.id));const el=$('#sales');if(!el||el.dataset.cid!==p.id)return;const f=d.facts||{};
  let h='<h3>How to help this client</h3>';
  if(f.spend)h+='<div class="badges" style="margin-bottom:8px"><span class="b ok">Spent '+e(f.spend)+'</span><span class="b">'+f.orders+' card payment'+(f.orders===1?'':'s')+' linked</span>'+(f.avg?'<span class="b">Avg '+e(f.avg)+'</span>':'')+(f.every?'<span class="b">Every ~'+f.every+' days</span>':'')+'</div>';
  h+=d.tips.length?'<ul style="margin:0;padding-left:20px">'+d.tips.map(t=>'<li style="margin-bottom:6px">'+e(t)+'</li>').join('')+'</ul>':'<p class="muted">Nothing special to flag.</p>';
  const w=d.web||{};if(w.visits)h+='<p class="muted" style="margin:10px 0 4px">On the website: '+w.visits+' visit'+(w.visits>1?'s':'')+', last '+dt(w.last)+(w.book?' · tapped Book '+w.book+'×':'')+'</p><div class="badges">'+w.pages.map(x=>'<span class="b">'+e(pg(x.path))+' ×'+x.n+'</span>').join('')+'</div>';
  if(f.top&&f.top.length)h+='<p class="muted" style="margin:10px 0 4px">Buys most</p><div class="badges">'+f.top.map(t=>'<span class="b">'+e(t.name)+' ×'+t.qty+'</span>').join('')+'</div>';
- el.innerHTML=h}catch(x){const el=$('#sales');if(x&&el)el.innerHTML='<h3>How to help this client</h3><p class="muted">'+e(x.message)+'</p>'}}
-async function loadComms(p){try{const d=await api('/api/comms?id='+encodeURIComponent(p.id));const el=$('#comms');if(!el)return;
+ el.innerHTML=h}catch(x){const el=$('#sales');if(x&&el&&el.dataset.cid===p.id)el.innerHTML='<h3>How to help this client</h3><p class="muted">'+e(x.message)+'</p>'}}
+async function loadComms(p){try{const d=await api('/api/comms?id='+encodeURIComponent(p.id));const el=$('#comms');if(!el||el.dataset.cid!==p.id)return;
  const lab={text:'Text',call:'Call',email:'Email'};
  el.innerHTML='<h3>Texts, calls and emails</h3>'+(d.items.length?'<ul class="hist">'+d.items.map(x=>'<li><b>'+lab[x.kind]+(x.dir==='incoming'?' from them':' to them')+'</b>'+(x.kind==='call'?' · '+(x.secs?Math.round(x.secs/60)+' min':e(x.status||'')):'')+'<div class="d">'+dt(x.at)+' '+tm(x.at)+'</div>'+(x.text?'<div style="white-space:pre-wrap;font-size:14px">'+e(x.text)+'</div>':'')+'</li>').join('')+'</ul>':'<p class="muted">'+e(d.note||'No texts or calls on the spa line yet.')+'</p>')}
- catch(x){const el=$('#comms');if(x&&el)el.innerHTML='<h3>Texts, calls and emails</h3><p class="muted">'+e(x.message)+'</p>'}}
+ catch(x){const el=$('#comms');if(x&&el&&el.dataset.cid===p.id)el.innerHTML='<h3>Texts, calls and emails</h3><p class="muted">'+e(x.message)+'</p>'}}
 // enquiries
 let enqData=null;async function loadEnq(){if(enqData)renderEnq(enqData);else $('#enqbox').innerHTML='<div class="empty">Loading…</div>';try{const d=await api('/api/enquiries');enqData=d;renderEnq(d)}catch(x){if(x)$('#enqbox').innerHTML='<div class="err">'+e(x.message)+'</div>'}}
 function renderEnq(d){const H2=t=>'<h2 style="font-size:22px;margin:18px 2px 8px">'+t+'</h2>';let h='';
