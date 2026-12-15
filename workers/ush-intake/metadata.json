@@ -1,0 +1,35 @@
+{
+ "bindings": [
+  {
+   "name": "AGREEMENT_DATA_ID",
+   "text": "cmxa5c9mv00y6l027mznmt9sf",
+   "type": "plain_text"
+  },
+  {
+   "name": "DOCUMENSO_BASE",
+   "text": "https://sign.securit.pro",
+   "type": "plain_text"
+  },
+  {
+   "name": "DOCUMENSO_TOKEN",
+   "type": "secret_text"
+  },
+  {
+   "name": "RECIPIENT_ID",
+   "text": "113",
+   "type": "plain_text"
+  },
+  {
+   "name": "TEMPLATE_ID",
+   "text": "3",
+   "type": "plain_text"
+  },
+  {
+   "name": "TEMPLATE_ITEM_ID",
+   "text": "envelope_item_thmslcualewiuyrd",
+   "type": "plain_text"
+  }
+ ],
+ "compatibility_date": "2026-11-01",
+ "compatibility_flags": []
+}

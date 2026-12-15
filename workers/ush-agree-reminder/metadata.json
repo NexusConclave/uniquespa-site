@@ -1,0 +1,49 @@
+{
+ "main_module": "index.js",
+ "compatibility_date": "2025-11-01",
+ "bindings": [
+  {
+   "name": "AGREE",
+   "namespace_id": "c1f47fca58044464b49264821966badf",
+   "type": "kv_namespace"
+  },
+  {
+   "name": "AGREEMENT_URL",
+   "text": "https://sign.uniquespahouse.com/",
+   "type": "plain_text"
+  },
+  {
+   "name": "DOCUMENSO_BASE",
+   "text": "https://sign.securit.pro",
+   "type": "plain_text"
+  },
+  {
+   "name": "FROM",
+   "text": "Unique Spa House <hello@uniquespahouse.com>",
+   "type": "plain_text"
+  },
+  {
+   "name": "LIVE",
+   "text": "1",
+   "type": "plain_text"
+  },
+  {
+   "name": "QUO_FROM",
+   "text": "+18582938900",
+   "type": "plain_text"
+  },
+  {
+   "name": "REPLY_TO",
+   "text": "ushouse2022@gmail.com",
+   "type": "plain_text"
+  },
+  {
+   "type": "d1",
+   "name": "EVENTS",
+   "id": "7217f259-0b02-44b8-8f02-8c9e6c57b105"
+  }
+ ],
+ "keep_bindings": [
+  "secret_text"
+ ]
+}

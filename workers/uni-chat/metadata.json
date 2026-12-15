@@ -1,0 +1,95 @@
+{
+ "bindings": [
+  {
+   "name": "ANTHROPIC_API_KEY",
+   "type": "secret_text"
+  },
+  {
+   "name": "BOOKING_ENABLED",
+   "type": "secret_text"
+  },
+  {
+   "name": "BOOKING_INTENT_KEY",
+   "type": "secret_text"
+  },
+  {
+   "name": "BOOKING_LIVE_WRITES",
+   "type": "secret_text"
+  },
+  {
+   "name": "BOT_MODEL",
+   "text": "claude-haiku-5-5",
+   "type": "plain_text"
+  },
+  {
+   "name": "DAILY_LIMIT",
+   "text": "600",
+   "type": "plain_text"
+  },
+  {
+   "database_id": "acf1a2dd-5146-4698-afc6-562db9546ce3",
+   "id": "acf1a2dd-5146-4698-afc6-562db9546ce3",
+   "name": "DB",
+   "type": "d1"
+  },
+  {
+   "name": "IP_BURST_N",
+   "text": "12",
+   "type": "plain_text"
+  },
+  {
+   "name": "IP_BURST_SECS",
+   "text": "300",
+   "type": "plain_text"
+  },
+  {
+   "name": "IP_DAY",
+   "text": "80",
+   "type": "plain_text"
+  },
+  {
+   "name": "LEAD_GLOBAL_DAY",
+   "text": "60",
+   "type": "plain_text"
+  },
+  {
+   "name": "LEAD_GLOBAL_HOUR",
+   "text": "20",
+   "type": "plain_text"
+  },
+  {
+   "name": "LEAD_RETENTION_DAYS",
+   "text": "90",
+   "type": "plain_text"
+  },
+  {
+   "class_name": "RateLimiter",
+   "name": "RATE_LIMITER",
+   "namespace_id": "4f9841f54d8348038bb7789d9fe4e735",
+   "type": "durable_object_namespace"
+  },
+  {
+   "name": "SQUARE_TOKEN",
+   "type": "secret_text"
+  },
+  {
+   "name": "TELEGRAM_BOT_TOKEN",
+   "type": "secret_text"
+  },
+  {
+   "name": "TELEGRAM_CHAT_ID",
+   "type": "secret_text"
+  },
+  {
+   "name": "TELEGRAM_DRY_RUN",
+   "text": "0",
+   "type": "plain_text"
+  },
+  {
+   "name": "VOICE_TOOL_SECRET",
+   "type": "secret_text"
+  }
+ ],
+ "compatibility_date": "2026-07-01",
+ "compatibility_flags": []
+}
