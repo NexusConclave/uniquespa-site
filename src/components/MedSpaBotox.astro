@@ -26,7 +26,7 @@ const jsonLd = graph(
   faqNode(b.faq),
 );
 ---
-<BaseLayout title={`${b.title} | Unique Spa House`} description={b.description} path={PATH} jsonLd={jsonLd}>
+<BaseLayout title={`${b.title} | Unique Spa House`} description={specialOn ? b.description_special : b.description} path={PATH} jsonLd={jsonLd}>
   <PageIntro crumbs={[{ name: 'Home', href: '/' }, { name: 'Med Spa', href: '/med-spa' }, { name: b.name }]} title={b.name} lede={b.lede}>
     <div class="b-actions">
       <a class="btn btn--outline" href={site.phone.tel} data-track="call_click" data-track-props='{"placement":"med-spa-bx"}'><Icon name="phone" />Call {site.phone.display}</a>

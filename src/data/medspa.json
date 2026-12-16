@@ -681,7 +681,7 @@
     "slug": "botox",
     "name": "BOTOX® Cosmetic in Mission Valley",
     "title": "BOTOX® Cosmetic in Mission Valley",
-    "description": "BOTOX® Cosmetic by Allergan at our Mission Valley med spa in San Diego. Given by a licensed nurse. $11 per unit, $8 through January 31. Call (858) 293-8900.",
+    "description": "BOTOX® Cosmetic by Allergan at our Mission Valley med spa in San Diego. Given by a licensed nurse. $11 per unit. Call (858) 293-8900.",
     "lede": "BOTOX® Cosmetic by Allergan, at our Mission Valley med spa in San Diego, for frown lines, crow's feet and forehead lines. A licensed nurse gives every treatment, under the oversight of our medical director, Dr. Steven Groke. We start with a short assessment to make sure it is right for you.",
     "what": "BOTOX® Cosmetic is a prescription treatment made by Allergan. It is FDA approved to temporarily improve the look of moderate to severe frown lines, crow's feet and forehead lines, and the vertical bands between the neck and jaw, in adults. It works by relaxing the muscles that cause these lines when you frown, squint or raise your brows.",
     "why": [
@@ -761,6 +761,7 @@
     "pi": "https://www.rxabbvie.com/pdf/botox-cosmetic_pi.pdf",
     "medguide": "https://www.rxabbvie.com/pdf/botox_medguide.pdf",
     "small": "BOTOX® Cosmetic is a prescription medicine. Treatment only after an assessment shows it is right for you. Results vary. BOTOX® Cosmetic and Allē are trademarks of Allergan, an AbbVie company.",
-    "address": "Mission Valley: 2650 Camino del Rio N, Suite 108, San Diego, CA 92108."
+    "address": "Mission Valley: 2650 Camino del Rio N, Suite 108, San Diego, CA 92108.",
+    "description_special": "BOTOX® Cosmetic by Allergan at our Mission Valley med spa in San Diego. Given by a licensed nurse. $11 per unit, $8 through January 31. Call (858) 293-8900."
   }
 }
