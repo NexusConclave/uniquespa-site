@@ -20,14 +20,14 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
  * The business entity (GEO): the same name, phone, email and profiles on every page, linked to both spas.
  * No alternateName: the old listing names ("Unique Med Spa", the LLC) must not be reinforced.
  */
-export function orgNode() {
+export function orgNode(opts: { description?: string } = {}) {
   return {
     '@type': 'Organization',
     '@id': ORG_ID,
     name: NAME,
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/favicon.svg`,
-    description: site.description,
+    description: opts.description ?? site.description,
     telephone: PHONE_SCHEMA,
     email: EMAIL,
     foundingDate: OPENED,
@@ -137,4 +137,25 @@ export function faqNode(items: Array<{ q: string; a: string }>) {
 
 export function graph(...nodes: Array<Record<string, unknown> | null | undefined | false>) {
   return { '@context': 'https://schema.org', '@graph': nodes.filter(Boolean) };
+}
+
+/**
+ * Unique Med Spa (separate business, Unique Med Spa Aesthetics Inc) as a MedicalClinic, on /med-spa/ pages only
+ * (Katy, 15 Dec 2026). Mission Valley only. Its own @id: never merged into the spa Organization (no alternateName there).
+ */
+export const MED_SPA_CLINIC_ID = `${SITE_URL}/med-spa/#clinic`;
+export const MED_SPA_ORG_DESCRIPTION = 'Massage, facials and body treatments in San Diego (Mission Valley).';
+export function medSpaClinicNode() {
+  const s = site.spas.SD;
+  return {
+    '@type': 'MedicalClinic',
+    '@id': MED_SPA_CLINIC_ID,
+    name: 'Unique Med Spa',
+    legalName: 'Unique Med Spa Aesthetics Inc',
+    url: `${SITE_URL}/med-spa/`,
+    telephone: PHONE_SCHEMA,
+    address: { '@type': 'PostalAddress', streetAddress: s.street, addressLocality: s.city, addressRegion: s.region, postalCode: s.postal, addressCountry: 'US' },
+    hasMap: s.directions_url,
+    areaServed: { '@type': 'City', name: 'San Diego' },
+  };
 }

@@ -6,10 +6,11 @@
  * Dialog: focus goes to the heading, Esc closes, focus returns to the opener (site.ts).
  * Rows read in full, e.g. "Swedish massage, 60 minutes, $150, San Diego".
  */
-import { SPAS } from '../lib/catalog';
+import { pageSpas } from '../lib/nav';
 import { sheetRows } from '../lib/booksheet';
 import { site, spa as spaInfo } from '../lib/site';
 import Icon from './Icon.astro';
+const SPAS = pageSpas(Astro.url.pathname); // Mission Valley only on /med-spa/ pages
 const rowsBySpa = Object.fromEntries(SPAS.map((sp) => [sp, sheetRows(sp)]));
 const firstVisit = site.flags.first_visit_live;
 ---
@@ -39,7 +40,7 @@ const firstVisit = site.flags.first_visit_live;
           <span class="spa-opt__dot" aria-hidden="true"></span>
         </label>
       ))}
-      <p class="meta sheet__hint">Not every treatment is offered at both spas. The list below changes with your choice.</p>
+      {SPAS.length > 1 && <p class="meta sheet__hint">Not every treatment is offered at both spas. The list below changes with your choice.</p>}
     </fieldset>
 
     {SPAS.map((sp) => (

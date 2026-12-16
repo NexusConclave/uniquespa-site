@@ -1,15 +1,15 @@
 {
-  "note": "Unique Med Spa treatments: /med-spa/ list + one page each at /med-spa/{slug}/ (CLAUDE.md rule 13 update, 4 Dec 2026). Sources: the makers' patient leaflets at the spa (photographed 4 Dec 2026) and the makers' patient pages (candelamedical.com/patient, cartessaaesthetics.com/patient). Describe the treatment and the visit only: no prices, no result claims, no session counts promised to a result. Katy to confirm the list and wording.",
+  "note": "Unique Med Spa treatments: /med-spa/ list + one page each at /med-spa/{slug}/ (CLAUDE.md rule 13 update, 4 Dec 2026). Sources: the makers' patient leaflets at the spa (photographed 4 Dec 2026) and the makers' patient pages (candelamedical.com/patient, cartessaaesthetics.com/patient). Describe the treatment and the visit only: no prices, no result claims, no session counts promised to a result. Katy to confirm the list and wording. Hubs (Katy, 15 Dec 2026, \"Med spa page copy\"): /med-spa/{hub}/ concern pages from d.hubs, Katy's copy minus prices, \"free\", injectables and result wording (CLAUDE.md rules 13-15).",
   "treatments": [
     {
       "slug": "hair-removal",
       "consult": "laser-consult",
       "name": "Laser hair removal",
-      "title": "Laser hair removal in San Diego | Unique Spa House",
+      "title": "Laser hair removal in Mission Valley | Unique Spa House",
       "description": "Laser hair removal with the Candela Gentle Pro and Nordlys. How a visit goes, how to prepare and aftercare. Starts with a consultation.",
       "machines": "Candela Gentle Pro laser or Candela Nordlys",
       "short": "Short pulses of light target the hair follicle, with cooling to keep the skin comfortable.",
-      "intro": "Laser hair removal uses short pulses of light that are absorbed by the pigment in the hair. The light turns to heat at the follicle, while a cooling spray or gel protects the skin around it. We use two Candela systems, and your provider picks the right one for your skin and hair at your consultation.",
+      "intro": "We offer laser hair removal in San Diego at our Mission Valley med spa, with the Candela Gentle Pro and Nordlys. Laser hair removal uses short pulses of light that are absorbed by the pigment in the hair. The light turns to heat at the follicle, while a cooling spray or gel protects the skin around it. We use two Candela systems, and your provider picks the right one for your skin and hair at your consultation.",
       "areas": "Face, upper lip and chin, underarms, arms, back, shoulders, legs and bikini line.",
       "who": "Most skin types can be treated. It works best on darker hair: light blonde, red, grey or white hair may not respond. Your provider checks this at your consultation.",
       "before": [
@@ -25,16 +25,34 @@
         "You can go back to your day. Avoid the sun and harsh cleansers on the area for a few days, and use SPF 30 or higher."
       ],
       "faq": [
-        { "q": "How many laser hair removal sessions will I need?", "a": "It depends on the area, your hair and your skin. Hair grows in cycles, so treatments are spaced over a few months. Your provider gives you a plan at your consultation." },
-        { "q": "Does laser hair removal hurt?", "a": "Most people describe it as a quick snap, like an elastic band. Both machines cool the skin, and a numbing cream can be used if you'd like one." },
-        { "q": "Can I shave between laser sessions?", "a": "Yes. Shaving is fine. Avoid plucking, waxing and hair-removal creams, because the laser needs the hair root in place." }
-      ]
+        {
+          "q": "How many laser hair removal sessions will I need?",
+          "a": "It depends on the area, your hair and your skin. Hair grows in cycles, so treatments are spaced over a few months. Your provider gives you a plan at your consultation."
+        },
+        {
+          "q": "Does laser hair removal hurt?",
+          "a": "Most people describe it as a quick snap, like an elastic band. Both machines cool the skin, and a numbing cream can be used if you'd like one."
+        },
+        {
+          "q": "Can I shave between laser sessions?",
+          "a": "Yes. Shaving is fine. Avoid plucking, waxing and hair-removal creams, because the laser needs the hair root in place."
+        },
+        {
+          "q": "Which areas can be treated?",
+          "a": "Most areas of the face and body, such as the upper lip, chin, underarms, arms, legs, bikini line and back. Your provider confirms at the consultation."
+        }
+      ],
+      "more": {
+        "text": "All laser treatments",
+        "href": "/med-spa/light-based-treatments"
+      },
+      "intro2": ""
     },
     {
       "slug": "veins-and-redness",
       "consult": "laser-consult",
       "name": "Spider veins, rosacea and redness",
-      "title": "Spider vein and redness laser in San Diego | Unique Spa House",
+      "title": "Spider vein and redness laser, San Diego | Unique Spa House",
       "description": "Laser and light treatment for facial and leg spider veins, broken capillaries, rosacea and redness, with the Candela Gentle Pro and Nordlys.",
       "machines": "Candela Gentle Pro laser or Candela Nordlys",
       "short": "Light pulses target small blood vessels close to the skin's surface.",
@@ -52,15 +70,26 @@
         "Avoid the sun for about 30 days and use SPF 30 or higher."
       ],
       "faq": [
-        { "q": "Can you treat spider veins on the legs and the face?", "a": "Yes. Both machines treat small surface vessels on the face and legs. Your provider checks which vessels can be treated at your consultation." },
-        { "q": "Is there downtime after vein treatment?", "a": "Most people go back to their day. Some redness or swelling for a few days is normal, and you'll need to keep the area out of the sun." }
-      ]
+        {
+          "q": "Can you treat spider veins on the legs and the face?",
+          "a": "Yes. Both machines treat small surface vessels on the face and legs. Your provider checks which vessels can be treated at your consultation."
+        },
+        {
+          "q": "Is there downtime after vein treatment?",
+          "a": "Most people go back to their day. Some redness or swelling for a few days is normal, and you'll need to keep the area out of the sun."
+        }
+      ],
+      "more": {
+        "text": "All laser treatments",
+        "href": "/med-spa/light-based-treatments"
+      },
+      "intro2": ""
     },
     {
       "slug": "sun-spots",
       "consult": "laser-consult",
       "name": "Sun spots, age spots and freckles",
-      "title": "Sun spot and age spot laser in San Diego | Unique Spa House",
+      "title": "Sun spot and sun damage laser, San Diego | Unique Spa House",
       "description": "Laser treatment for sun spots, age spots and freckles with the Candela Gentle Pro and Nordlys. Starts with a consultation and a skin check.",
       "machines": "Candela Gentle Pro laser or Candela Nordlys",
       "short": "Light energy targets the extra pigment in brown spots.",
@@ -77,9 +106,24 @@
         "Avoid the sun and harsh cleansers for a few days, and use SPF 30 or higher."
       ],
       "faq": [
-        { "q": "Will my sun spots go darker after laser?", "a": "Often, yes. Treated spots can look darker for a few days before they fade. That's a normal part of the process." },
-        { "q": "Do you check spots before treating them?", "a": "Yes. Every spot is looked at during your consultation, and any new or changing spot is checked by a physician before treatment." }
-      ]
+        {
+          "q": "Will my sun spots go darker after laser?",
+          "a": "Often, yes. Treated spots can look darker for a few days before they fade. That's a normal part of the process."
+        },
+        {
+          "q": "Do you check spots before treating them?",
+          "a": "Yes. Every spot is looked at during your consultation, and any new or changing spot is checked by a physician before treatment."
+        },
+        {
+          "q": "Can laser treat uneven skin tone?",
+          "a": "Laser targets the extra pigment behind uneven tone. Treated spots often look darker for a few days afterwards. Results vary; your provider explains what to expect at your consultation."
+        }
+      ],
+      "intro2": "Sun spots are a common sign of sun damage. The laser targets this extra pigment (hyperpigmentation) in the skin.",
+      "more": {
+        "text": "All sun damage and pigmentation treatments",
+        "href": "/med-spa/sun-damage"
+      }
     },
     {
       "slug": "fine-lines",
@@ -103,9 +147,20 @@
         "Avoid the sun and harsh cleansers for a few days."
       ],
       "faq": [
-        { "q": "Does laser for fine lines use needles?", "a": "No. It uses short pulses of laser light only, with no needles or injections." },
-        { "q": "How long is a fine lines laser session?", "a": "Usually 15 to 30 minutes, depending on the area." }
-      ]
+        {
+          "q": "Does laser for fine lines use needles?",
+          "a": "No. It uses short pulses of laser light only, with no needles or injections."
+        },
+        {
+          "q": "How long is a fine lines laser session?",
+          "a": "Usually 15 to 30 minutes, depending on the area."
+        }
+      ],
+      "more": {
+        "text": "All skin rejuvenation treatments",
+        "href": "/med-spa/skin-rejuvenation"
+      },
+      "intro2": ""
     },
     {
       "slug": "acne",
@@ -129,15 +184,26 @@
         "Your provider may suggest carrying on with your skincare products for a while after your sessions."
       ],
       "faq": [
-        { "q": "Does acne light treatment hurt?", "a": "No numbing cream is needed. Many people describe it as a light flick, then a gentle warmth." },
-        { "q": "How far apart are acne light treatments?", "a": "Usually 3 to 4 weeks apart. Your provider sets the plan at your consultation." }
-      ]
+        {
+          "q": "Does acne light treatment hurt?",
+          "a": "No numbing cream is needed. Many people describe it as a light flick, then a gentle warmth."
+        },
+        {
+          "q": "How far apart are acne light treatments?",
+          "a": "Usually 3 to 4 weeks apart. Your provider sets the plan at your consultation."
+        }
+      ],
+      "more": {
+        "text": "All laser treatments",
+        "href": "/med-spa/light-based-treatments"
+      },
+      "intro2": ""
     },
     {
       "slug": "light-and-bright",
       "consult": "laser-consult",
       "name": "Light & Bright",
-      "title": "Light & Bright skin treatment in San Diego | Unique Spa House",
+      "title": "Light & Bright skin rejuvenation | Unique Spa House",
       "description": "Light & Bright on the Candela Nordlys: light and a gentle fractional laser for dark spots, redness and texture. Starts with a consultation.",
       "machines": "Candela Nordlys",
       "short": "Narrow-band light plus a gentle fractional laser, for dark spots, redness and texture.",
@@ -154,15 +220,30 @@
         "Downtime is usually minimal."
       ],
       "faq": [
-        { "q": "What is Light & Bright?", "a": "A skin treatment on the Candela Nordlys that combines narrow-band light with a gentle fractional laser, for dark spots, redness and texture on the face and chest." },
-        { "q": "How long is a Light & Bright session?", "a": "Usually 30 to 45 minutes. Your provider may use a numbing cream first." }
-      ]
+        {
+          "q": "What is Light & Bright?",
+          "a": "A skin treatment on the Candela Nordlys that combines narrow-band light with a gentle fractional laser, for dark spots, redness and texture on the face and chest."
+        },
+        {
+          "q": "How long is a Light & Bright session?",
+          "a": "Usually 30 to 45 minutes. Your provider may use a numbing cream first."
+        },
+        {
+          "q": "How many sessions do I need?",
+          "a": "It depends on your skin. Your provider suggests a plan at your consultation. Each session takes 30 to 45 minutes."
+        }
+      ],
+      "intro2": "Light & Bright is a skin rejuvenation treatment for sun damage, pigmentation, redness and rough texture, sometimes called a photofacial.",
+      "more": {
+        "text": "All skin rejuvenation treatments",
+        "href": "/med-spa/skin-rejuvenation"
+      }
     },
     {
       "slug": "everesse",
       "consult": "skin-tightening-consult",
       "name": "Everesse radiofrequency",
-      "title": "Everesse radiofrequency in San Diego | Unique Spa House",
+      "title": "Everesse RF skin tightening, San Diego | Unique Spa House",
       "description": "Everesse radiofrequency for the face, neck, jawline and body, with water cooling and no numbing. Starts with a consultation.",
       "machines": "Everesse by Classys (Cartessa in the US)",
       "short": "Radiofrequency warms the deeper layers of the skin, with water cooling on the surface.",
@@ -178,9 +259,24 @@
         "Some redness or swelling can happen and settles on its own."
       ],
       "faq": [
-        { "q": "Is there downtime after Everesse?", "a": "No. Most people go straight back to their day. Some redness or swelling can happen and settles on its own." },
-        { "q": "Which areas can Everesse treat?", "a": "The face, neck, jawline and around the eyes, and the body, including the arms, abdomen, thighs, knees and buttocks." }
-      ]
+        {
+          "q": "Is there downtime after Everesse?",
+          "a": "No. Most people go straight back to their day. Some redness or swelling can happen and settles on its own."
+        },
+        {
+          "q": "Which areas can Everesse treat?",
+          "a": "The face, neck, jawline and around the eyes, and the body, including the arms, abdomen, thighs, knees and buttocks."
+        },
+        {
+          "q": "Who is a good candidate for skin tightening?",
+          "a": "Adults with mild to moderate loose skin who want a non-surgical option with little downtime. Your provider checks your health history first."
+        }
+      ],
+      "intro2": "Everesse is a non-surgical radiofrequency (RF) skin tightening treatment. It is offered at our Mission Valley spa for the face, neck and body.",
+      "more": {
+        "text": "See all skin tightening options",
+        "href": "/med-spa/skin-tightening"
+      }
     },
     {
       "slug": "deep2-facial",
@@ -201,8 +297,358 @@
         "No downtime."
       ],
       "faq": [
-        { "q": "What happens in a deep2 facial?", "a": "A gentle cleanse and exfoliation, a draining facial massage, serums chosen for your skin, then LED light and a soothing mask." }
-      ]
+        {
+          "q": "What happens in a deep2 facial?",
+          "a": "A gentle cleanse and exfoliation, a draining facial massage, serums chosen for your skin, then LED light and a soothing mask."
+        }
+      ],
+      "more": {
+        "text": "All skin rejuvenation treatments",
+        "href": "/med-spa/skin-rejuvenation"
+      },
+      "intro2": ""
+    }
+  ],
+  "hubs": [
+    {
+      "slug": "skin-tightening",
+      "name": "Skin tightening in San Diego",
+      "title": "Skin tightening in San Diego | Unique Spa House",
+      "description": "Non-surgical radiofrequency skin tightening for the face, neck and body at our Mission Valley med spa in San Diego. Starts with a consultation.",
+      "consult": "skin-tightening-consult",
+      "lede": "Skin loses firmness with age and after years of sun. At our Mission Valley med spa we offer non-surgical skin tightening with Everesse radiofrequency, for the face, neck and body. Every plan starts with a 30-minute consultation.",
+      "sections": [
+        {
+          "h": "What radiofrequency skin tightening is",
+          "p": [
+            "Radiofrequency (also written radio frequency, or RF) gently warms the deeper layers of the skin while the surface stays comfortable. There is no cutting and no needles."
+          ]
+        },
+        {
+          "h": "Our skin tightening treatment",
+          "p": [
+            "Everesse radiofrequency: a monopolar radiofrequency treatment by Classys for the face, neck and body, with water cooling on the surface. Your provider suggests a plan at your consultation."
+          ],
+          "link": {
+            "text": "Read more about Everesse",
+            "href": "/med-spa/everesse"
+          }
+        },
+        {
+          "h": "Areas we treat",
+          "list": [
+            "Face and jawline",
+            "Neck",
+            "Body areas your provider recommends at the consultation"
+          ]
+        },
+        {
+          "h": "Who it suits",
+          "p": [
+            "Adults with mild to moderate loose skin who want a non-surgical option with little or no downtime. It is not right for everyone; your provider checks your health history at the consultation."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does radiofrequency skin tightening hurt?",
+          "a": "Most people feel warmth during treatment. Your provider adjusts the settings to keep you comfortable."
+        },
+        {
+          "q": "Is there downtime?",
+          "a": "Usually none. Some people have mild redness for a short time afterwards."
+        },
+        {
+          "q": "How many sessions will I need?",
+          "a": "It depends on your skin and the area. Your provider suggests a plan at your consultation."
+        },
+        {
+          "q": "Where do you offer skin tightening?",
+          "a": "At our Mission Valley spa in San Diego."
+        }
+      ],
+      "others": [
+        [
+          "Everesse radiofrequency",
+          "/med-spa/everesse"
+        ],
+        [
+          "Skin rejuvenation",
+          "/med-spa/skin-rejuvenation"
+        ],
+        [
+          "Laser treatments",
+          "/med-spa/light-based-treatments"
+        ]
+      ],
+      "small": "Results vary. A consultation decides whether a treatment is right for you. Everesse is a trademark of Classys.",
+      "address": "Mission Valley: 2650 Camino del Rio N, Suite 108, San Diego, CA 92108."
+    },
+    {
+      "slug": "sun-damage",
+      "name": "Sun damage and pigmentation treatment in San Diego",
+      "title": "Sun damage and pigmentation, San Diego | Unique Spa House",
+      "description": "Laser and light treatments for sun spots, uneven skin tone, pigmentation and redness at our Mission Valley med spa in San Diego. Starts with a consultation.",
+      "consult": "laser-consult",
+      "lede": "Years of San Diego sun can leave brown spots, uneven skin tone and redness on the face, chest and hands. At our Mission Valley med spa we treat these with Candela laser and light treatments. It starts with a consultation, where your provider looks at your skin and checks every spot before treatment.",
+      "sections": [
+        {
+          "h": "Signs of sun damage we treat",
+          "list": [
+            "Sun spots, age spots and freckles",
+            "Uneven skin tone and areas of extra pigment (hyperpigmentation)",
+            "Redness, broken capillaries and spider veins on the face",
+            "Dull, rough texture"
+          ]
+        },
+        {
+          "h": "Our treatments",
+          "rows": [
+            {
+              "concern": "Brown spots and freckles",
+              "treatment": "Laser for sun spots (Candela Gentle Pro or Nordlys)",
+              "href": "/med-spa/sun-spots"
+            },
+            {
+              "concern": "Uneven tone, spots, redness and texture together",
+              "treatment": "Light & Bright (Candela Nordlys light plus a gentle fractional laser)",
+              "href": "/med-spa/light-and-bright"
+            },
+            {
+              "concern": "Redness, rosacea and spider veins",
+              "treatment": "Vascular laser or light (Candela Gentle Pro or Nordlys)",
+              "href": "/med-spa/veins-and-redness"
+            }
+          ]
+        },
+        {
+          "h": "Before and after your treatment",
+          "p": [
+            "Sun and laser do not mix. Avoid tanning and strong sun for about four weeks before and after treatment, and wear a broad-spectrum sunscreen every day. Your provider gives you exact instructions for your treatment."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can laser treat uneven skin tone?",
+          "a": "Laser and light treatments target extra pigment in the skin. Treated spots often look darker for a few days afterwards. Results vary."
+        },
+        {
+          "q": "Can you treat melasma?",
+          "a": "Melasma behaves differently from sun spots and can get worse with heat. We look at it at a consultation first and tell you honestly whether a treatment is right for you."
+        },
+        {
+          "q": "How many sessions will I need?",
+          "a": "It depends on the treatment and your skin. Your provider suggests a plan at your consultation."
+        },
+        {
+          "q": "Do you check spots before treatment?",
+          "a": "Yes. Your provider checks spots first. Any spot that looks unusual should be seen by a dermatologist before any laser treatment."
+        },
+        {
+          "q": "Where do you offer it?",
+          "a": "At our Mission Valley spa in San Diego."
+        }
+      ],
+      "others": [
+        [
+          "Skin rejuvenation",
+          "/med-spa/skin-rejuvenation"
+        ],
+        [
+          "Laser treatments",
+          "/med-spa/light-based-treatments"
+        ]
+      ],
+      "small": "Results vary. A consultation decides whether a treatment is right for you. Candela, Gentle Pro and Nordlys are trademarks of Candela Corporation.",
+      "address": "Mission Valley: 2650 Camino del Rio N, Suite 108, San Diego, CA 92108."
+    },
+    {
+      "slug": "skin-rejuvenation",
+      "name": "Skin rejuvenation in San Diego",
+      "title": "Skin rejuvenation in San Diego | Unique Spa House",
+      "description": "Skin rejuvenation in Mission Valley, San Diego: laser and light treatments and radiofrequency for tone, texture, fine lines and firmness. Starts with a consultation.",
+      "consult": "laser-consult",
+      "lede": "Skin rejuvenation is a group of treatments for tone, texture, fine lines and firmness. At our Mission Valley med spa we choose the treatment by what bothers you most. Many clients combine two treatments over a few months. Start with a consultation and we plan it with you.",
+      "sections": [
+        {
+          "h": "Choose by concern",
+          "rows": [
+            {
+              "concern": "Brown spots, uneven tone, redness",
+              "treatment": "Light & Bright (Candela Nordlys)",
+              "href": "/med-spa/light-and-bright"
+            },
+            {
+              "concern": "Sun spots and freckles",
+              "treatment": "Laser for sun spots",
+              "href": "/med-spa/sun-spots"
+            },
+            {
+              "concern": "Fine lines and texture",
+              "treatment": "Laser for fine lines (Candela Gentle Pro)",
+              "href": "/med-spa/fine-lines"
+            },
+            {
+              "concern": "Loss of firmness",
+              "treatment": "Everesse radiofrequency skin tightening",
+              "href": "/med-spa/skin-tightening"
+            },
+            {
+              "concern": "Dull, congested skin",
+              "treatment": "deep2 facial",
+              "href": "/med-spa/deep2-facial"
+            }
+          ]
+        },
+        {
+          "h": "How we plan your treatment",
+          "list": [
+            "A 30-minute consultation with Katy in Mission Valley.",
+            "A written plan: which treatments, in what order, and roughly how many sessions.",
+            "Treatments with your provider, booked on Vagaro.",
+            "Aftercare: sunscreen every day and simple home care between sessions."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the best skin rejuvenation treatment?",
+          "a": "It depends on your main concern. Spots and redness are treated with light and laser, and loose skin with radiofrequency. Your provider suggests the right one at your consultation."
+        },
+        {
+          "q": "Can I combine treatments?",
+          "a": "Often, yes, spaced out over a few weeks. Your provider tells you the safe order and gaps."
+        },
+        {
+          "q": "Is there downtime?",
+          "a": "Most of our treatments have little or none. Some cause redness or darker spots for a few days."
+        },
+        {
+          "q": "Where do you offer it?",
+          "a": "At our Mission Valley spa in San Diego."
+        }
+      ],
+      "others": [
+        [
+          "Skin tightening",
+          "/med-spa/skin-tightening"
+        ],
+        [
+          "Sun damage and pigmentation",
+          "/med-spa/sun-damage"
+        ],
+        [
+          "Laser treatments",
+          "/med-spa/light-based-treatments"
+        ]
+      ],
+      "small": "Results vary. A consultation decides whether a treatment is right for you. Brand names belong to their owners.",
+      "address": "Mission Valley: 2650 Camino del Rio N, Suite 108, San Diego, CA 92108."
+    },
+    {
+      "slug": "light-based-treatments",
+      "name": "Laser treatments in San Diego",
+      "title": "Laser treatments in San Diego | Unique Spa House",
+      "description": "Laser hair removal, sun spot and pigmentation laser, vascular laser and skin rejuvenation with Candela Gentle Pro and Nordlys in Mission Valley, San Diego.",
+      "consult": "laser-consult",
+      "lede": "Our Mission Valley med spa uses two Candela systems, the Gentle Pro laser and the Nordlys light and laser platform, for hair removal, sun spots, redness, fine lines, acne and skin rejuvenation. Your provider chooses the device and settings for your skin type at a consultation.",
+      "sections": [
+        {
+          "h": "Laser hair removal",
+          "p": [
+            "Laser hair removal on the face and body with the Candela Gentle Pro or Nordlys. Sessions take about 20 minutes for most areas. Hair grows in cycles, so treatments are spaced over a few months."
+          ],
+          "link": {
+            "text": "Laser hair removal",
+            "href": "/med-spa/hair-removal"
+          }
+        },
+        {
+          "h": "Sun spots, age spots and freckles",
+          "p": [
+            "Laser targets the extra pigment in brown spots. Treated spots often look darker for a few days afterwards."
+          ],
+          "link": {
+            "text": "Sun spots",
+            "href": "/med-spa/sun-spots"
+          }
+        },
+        {
+          "h": "Redness, rosacea and spider veins",
+          "p": [
+            "Laser and light treatments for redness, broken capillaries and small facial veins. Keep out of strong sun for about four weeks before and 30 days after."
+          ],
+          "link": {
+            "text": "Veins and redness",
+            "href": "/med-spa/veins-and-redness"
+          }
+        },
+        {
+          "h": "Laser for fine lines",
+          "p": [
+            "A gentle laser treatment with the Gentle Pro for fine lines and texture. Sessions take 15 to 30 minutes, with no needles or injections."
+          ],
+          "link": {
+            "text": "Laser for fine lines",
+            "href": "/med-spa/fine-lines"
+          }
+        },
+        {
+          "h": "Light & Bright skin rejuvenation",
+          "p": [
+            "Narrow-band light plus a gentle fractional laser on the Nordlys, for dark spots, redness and texture on the face and chest. Sessions take 30 to 45 minutes."
+          ],
+          "link": {
+            "text": "Light & Bright",
+            "href": "/med-spa/light-and-bright"
+          }
+        },
+        {
+          "h": "Light treatment for acne",
+          "p": [
+            "A light treatment on the Nordlys for inflamed acne."
+          ],
+          "link": {
+            "text": "Acne light treatment",
+            "href": "/med-spa/acne"
+          }
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is laser safe for my skin type?",
+          "a": "Your provider checks your skin type and history at the consultation and chooses the device and settings to match. Some treatments are not right for every skin type."
+        },
+        {
+          "q": "Does laser hurt?",
+          "a": "Most people feel a quick snap or warmth. Your provider uses cooling to keep you comfortable."
+        },
+        {
+          "q": "Can I have laser if I have a tan?",
+          "a": "No. Come in with no recent tan or sunburn, and avoid strong sun before and after treatment."
+        },
+        {
+          "q": "Where do you offer laser treatments?",
+          "a": "At our Mission Valley spa in San Diego."
+        }
+      ],
+      "others": [
+        [
+          "Sun damage and pigmentation",
+          "/med-spa/sun-damage"
+        ],
+        [
+          "Skin rejuvenation",
+          "/med-spa/skin-rejuvenation"
+        ],
+        [
+          "Skin tightening",
+          "/med-spa/skin-tightening"
+        ]
+      ],
+      "small": "Results vary. A consultation decides whether a treatment is right for you. Candela, Gentle Pro and Nordlys are trademarks of Candela Corporation.",
+      "address": "Mission Valley: 2650 Camino del Rio N, Suite 108, San Diego, CA 92108."
     }
   ]
 }
