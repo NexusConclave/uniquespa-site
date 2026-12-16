@@ -1,0 +1,101 @@
+---
+/**
+ * /med-spa/botox — BOTOX® Cosmetic (owner decision 15 Dec 2026, Katy; CLAUDE.md rule 13). Copy and prices: medspa.json "botox".
+ * Booked by phone only. The Botox Bar Days lines hide after the special ends (data-ends, client-side) and drop
+ * out of the next build. No result claims (rule 14); ISI, Prescribing Information and Medication Guide linked.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from './Section.astro';
+import PageIntro from './PageIntro.astro';
+import Icon from './Icon.astro';
+import { site } from '../lib/site';
+import { todayLA, longDate } from '../lib/dates';
+import { graph, orgNode, websiteNode, breadcrumbNode, webPageNode, faqNode, MED_SPA_ORG_DESCRIPTION } from '../lib/schema';
+import medspa from '../data/medspa.json';
+import '../styles/pages-b.css';
+
+const b = medspa.botox;
+const PATH = `/med-spa/${b.slug}`;
+const sp = b.special;
+const specialOn = todayLA() <= sp.ends;
+const jsonLd = graph(
+  orgNode({ description: MED_SPA_ORG_DESCRIPTION }),
+  websiteNode(),
+  webPageNode(PATH, b.name),
+  breadcrumbNode([{ name: 'Home', path: '/' }, { name: 'Med Spa', path: '/med-spa' }, { name: b.name, path: PATH }]),
+  faqNode(b.faq),
+);
+---
+<BaseLayout title={`${b.title} | Unique Spa House`} description={b.description} path={PATH} jsonLd={jsonLd}>
+  <PageIntro crumbs={[{ name: 'Home', href: '/' }, { name: 'Med Spa', href: '/med-spa' }, { name: b.name }]} title={b.name} lede={b.lede}>
+    <div class="b-actions">
+      <a class="btn btn--outline" href={site.phone.tel} data-track="call_click" data-track-props='{"placement":"med-spa-bx"}'><Icon name="phone" />Call {site.phone.display}</a>
+      <a class="btn btn--outline" href={site.sms} data-track="text_click" data-track-props='{"placement":"med-spa-bx"}'><Icon name="message" />Text us</a>
+      {specialOn && <a class="btn btn--outline" href="/specials" data-ends={sp.ends}>See the {sp.name} special</a>}
+    </div>
+  </PageIntro>
+
+  <Section labelledby="bx-what" tone="paper">
+    <div class="b-split">
+      <div class="b-split__head"><h2 id="bx-what">What it <em>is</em></h2></div>
+      <div class="b-split__body"><p>{b.what}</p></div>
+    </div>
+  </Section>
+
+  <Section labelledby="bx-why">
+    <div class="b-split">
+      <div class="b-split__head"><h2 id="bx-why">Why us</h2></div>
+      <div class="b-split__body"><ul class="bx__list">{b.why.map((w) => <li>{w}</li>)}</ul></div>
+    </div>
+  </Section>
+
+  <Section labelledby="bx-visit" tone="paper">
+    <div class="b-head"><h2 id="bx-visit">Your <em>visit</em></h2></div>
+    <ol class="b-cards b-cards--3 bx__steps" role="list">
+      {b.visit.map(([h, p]) => <li><article class="b-card"><h3 class="bx__h">{h}</h3><p>{p}</p></article></li>)}
+    </ol>
+  </Section>
+
+  <Section labelledby="bx-price">
+    <div class="b-split">
+      <div class="b-split__head"><h2 id="bx-price">Price</h2></div>
+      <div class="b-split__body">
+        <ul class="bx__list">
+          <li>${b.price_unit} per unit.</li>
+          {specialOn && <li data-ends={sp.ends}>{sp.name}, through {longDate(sp.ends)}: ${sp.unit} per unit, or the Full Face Special for ${sp.full_face} (regularly ${sp.full_face_regular}). The Full Face Special covers the face only; the neck and masseters are not included.</li>}
+        </ul>
+        <p>Your nurse tells you the number of units and the price before treatment.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section labelledby="faq-title" tone="paper">
+    <div class="b-split">
+      <div class="b-split__head"><h2 id="faq-title">Common <em>questions</em></h2></div>
+      <div class="b-split__body">{b.faq.map((f) => (<><h3 class="bx__q">{f.q}</h3><p>{f.a}</p></>))}</div>
+    </div>
+  </Section>
+
+  <Section labelledby="bx-book" pad="tight">
+    <div class="b-end">
+      <h2 id="bx-book" class="b-end__title">Book your BOTOX® Cosmetic</h2>
+      <p>Call <a href={site.phone.tel} data-track="call_click" data-track-props='{"placement":"med-spa-bx-end"}'>{site.phone.display}</a>. {b.address}</p>
+      <h3 class="bx__q">Other treatments</h3>
+      <ul class="bx__more" role="list">
+        {b.others.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+        <li><a href="/med-spa">All med spa treatments</a></li>
+      </ul>
+      <p class="b-note">{b.small} Please see the <a href={b.isi} target="_blank" rel="noopener">Important Safety Information<span class="sr-only"> (opens in a new tab)</span></a>, <a href={b.pi} target="_blank" rel="noopener">Prescribing Information<span class="sr-only"> (PDF, opens in a new tab)</span></a> and <a href={b.medguide} target="_blank" rel="noopener">Medication Guide<span class="sr-only"> (PDF, opens in a new tab)</span></a>.</p>
+      <p class="b-note">Medical and aesthetic treatments are provided under the direction of the medical director, Dr. Steven Groke, by a separate business from Unique Spa House. Please don't share medical details in chat or forms; they're asked at your assessment.</p>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .bx__list { padding-left: 1.1rem; margin: 0; }
+  .bx__list li { margin-bottom: 0.4rem; }
+  .bx__h { font-size: 1.2rem; margin-bottom: 0.25rem; }
+  .bx__q { font-size: 1.1rem; margin: 1.25rem 0 0.25rem; font-family: inherit; font-weight: 600; }
+  .bx__more { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  .bx__more a, .b-note a { display: inline-block; min-height: 44px; padding-top: 0.6rem; }
+</style>

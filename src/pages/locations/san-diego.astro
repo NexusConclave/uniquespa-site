@@ -23,6 +23,7 @@ import { activeOffers } from '../../lib/offers';
 import { site, spa as spaInfo, addressLine } from '../../lib/site';
 import { priceOf, priceList, onlyAt, servicesAt, offeredAt, displayName, listJoin, inText } from '../../lib/pageHelpers';
 import { graph, orgNode, spaNode, breadcrumbNode, faqNode, offersFor } from '../../lib/schema';
+import { claimVisible } from '../../lib/confirm';
 import '../../styles/pages-b.css';
 
 const SPA = 'SD' as const;
@@ -149,6 +150,17 @@ const jsonLd = graph(
     </div>
     {/* [CONFIRM] Getting here: parking (where, cost, validation), the entrance and a landmark. Hidden until confirmed. */}
   </Section>
+
+  {claimVisible('med-spa-wording') && (
+    /* Owner decision 15 Dec 2026 (Katy): med spa section on the Mission Valley page; allowed by check-leaks BOTOX_ALLOW. */
+    <Section labelledby="medspa-title">
+      <div class="b-tail">
+        <h2 id="medspa-title">Med spa in Mission <em>Valley</em></h2>
+        <p>Our Mission Valley spa is also home to our med spa, where we offer BOTOX® Cosmetic, laser hair removal, sun damage and pigmentation laser, skin rejuvenation and radiofrequency skin tightening. Medical treatments are provided under the direction of the medical director, Dr. Steven Groke, by a separate business.</p>
+        <a class="link-arrow" href="/med-spa">See med spa treatments<Icon name="arrow-right" /></a>
+      </div>
+    </Section>
+  )}
 
   <Section labelledby="faq-title">
     <Faq items={faqs} title="San Diego spa questions">

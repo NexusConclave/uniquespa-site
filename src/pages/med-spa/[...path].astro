@@ -21,6 +21,7 @@ import { claimVisible } from '../../lib/confirm';
 import { MED_SPA_VAGARO_URL } from '../../lib/nav';
 import { graph, orgNode, breadcrumbNode, medSpaClinicNode, MED_SPA_ORG_DESCRIPTION } from '../../lib/schema';
 import medspa from '../../data/medspa.json';
+import { todayLA, longDate } from '../../lib/dates';
 import '../../styles/pages-b.css';
 
 export function getStaticPaths() {
@@ -35,8 +36,8 @@ const consults = [
 const jsonLd = graph(orgNode({ description: MED_SPA_ORG_DESCRIPTION }), medSpaClinicNode(), breadcrumbNode([{ name: 'Home', path: '/' }, { name: 'Med Spa', path: PATH }]));
 ---
 <BaseLayout
-  title="Med spa in Mission Valley, San Diego | Unique Med Spa"
-  description="Unique Med Spa in Mission Valley, San Diego: laser hair removal, sun damage and pigmentation laser, skin rejuvenation and radiofrequency skin tightening."
+  title="Med spa in Mission Valley: Botox, laser | Unique Med Spa"
+  description="Unique Med Spa in Mission Valley, San Diego: BOTOX® Cosmetic, laser hair removal, sun damage and pigmentation laser, skin rejuvenation and radiofrequency skin tightening."
   path={PATH}
   jsonLd={jsonLd}
 >
@@ -45,7 +46,7 @@ const jsonLd = graph(orgNode({ description: MED_SPA_ORG_DESCRIPTION }), medSpaCl
     title="Unique Med Spa"
     lede="Consultation-based medical aesthetic treatments. Every treatment starts with a consultation."
   >
-    <p class="provider">At our Mission Valley med spa in San Diego we offer laser hair removal, laser and light treatments for sun damage and pigmentation, skin rejuvenation, and radiofrequency skin tightening. All medical treatments are at our Mission Valley spa.</p>
+    <p class="provider">At our Mission Valley med spa in San Diego we offer BOTOX® Cosmetic, laser hair removal, laser and light treatments for sun damage and pigmentation, skin rejuvenation, and radiofrequency skin tightening. All medical treatments are at our Mission Valley spa.</p>
     <p class="provider">Medical and aesthetic treatments are provided by Unique Med Spa Aesthetics Inc under the direction of its medical director, Dr. Steven Groke. Unique Med Spa is a separate business from Unique Spa House; treatments are booked and paid on Vagaro.</p>
     <ConfirmNote id="med-spa-wording" />
     <div class="b-actions">
@@ -74,6 +75,14 @@ const jsonLd = graph(orgNode({ description: MED_SPA_ORG_DESCRIPTION }), medSpaCl
       <p>Every treatment starts with a consultation, where your provider checks that it's right for you and picks the settings.</p>
     </div>
     <ul class="b-cards b-cards--3" role="list">
+      <li id="bx">
+        <article class="b-card treat">
+          <h3><a href="/med-spa/botox">BOTOX® Cosmetic</a></h3>
+          <p class="treat__machine">Allergan · given by a licensed nurse · book by phone</p>
+          <p>For frown lines, crow's feet and forehead lines. ${medspa.botox.price_unit} per unit.{todayLA() <= medspa.botox.special.ends && <span data-ends={medspa.botox.special.ends}> ${medspa.botox.special.unit} per unit through {longDate(medspa.botox.special.ends).replace(/, \d{4}$/, '')}.</span>}</p>
+          <p><a class="treat__more" href="/med-spa/botox">What it is, your visit and price<span class="sr-only">: BOTOX® Cosmetic</span></a></p>
+        </article>
+      </li>
       {medspa.treatments.map((t) => (
         <li id={t.slug}>
           <article class="b-card treat">
@@ -89,7 +98,7 @@ const jsonLd = graph(orgNode({ description: MED_SPA_ORG_DESCRIPTION }), medSpaCl
     <ul class="concern" role="list">
       {medspa.hubs.map((h) => <li><a href={`/med-spa/${h.slug}`}>{h.name.replace(/ in San Diego$/, '').replace(/ treatment$/, '')}</a></li>)}
     </ul>
-    <p class="b-note">Treatment names and machines are trademarks of their makers (Candela, Classys and TermoSalud). Results vary from person to person.</p>
+    <p class="b-note">Treatment names and machines are trademarks of their makers (Candela, Classys and TermoSalud; BOTOX® Cosmetic and Allē: Allergan, an AbbVie company). BOTOX® Cosmetic is a prescription medicine; see the <a href={medspa.botox.isi} target="_blank" rel="noopener">Important Safety Information<span class="sr-only"> (opens in a new tab)</span></a>. Results vary from person to person.</p>
   </Section>
 
   {consults.length > 0 && (

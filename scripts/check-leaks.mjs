@@ -64,7 +64,34 @@ const MED_SPA_ALLOW = {
 // here are lifted there; result claims, offer words, injectables, prices and every other banned term stay banned.
 const MED_SPA_TREATMENT_TERMS = new Set(['laser', 'Nordlys/Candela', 'RF', 'radiofrequency', 'med spa']);
 const onMedSpaPage = (rel) => rel.startsWith(MED_SPA_ALLOW.page);
-const medSpaTermLifted = (name, rel) => onMedSpaPage(rel) && MED_SPA_TREATMENT_TERMS.has(name);
+// Owner decision 15 Dec 2026 (Katy, "Med spa page copy", checked with her advisors; Ian approved this file change; CLAUDE.md
+// rule 13): the med spa section on the Mission Valley location page may use the same treatment terms as /med-spa/.
+const MED_SPA_SECTION_PAGES = ['/locations/san-diego/'];
+const medSpaTermLifted = (name, rel) => (onMedSpaPage(rel) || MED_SPA_SECTION_PAGES.includes(rel)) && MED_SPA_TREATMENT_TERMS.has(name);
+// Same decision: BOTOX® Cosmetic (Allergan) may be named and priced on /med-spa/ pages, the /specials/ Botox Bar Days
+// block and the Mission Valley location page. ONLY the exact brand spellings are removed there (case-sensitive), plus the
+// page path /med-spa/botox anywhere (links, sitemap). "filler", other injectables and every other term stay banned.
+const BOTOX_PAGES = ['/specials/', ...MED_SPA_SECTION_PAGES];
+const BOTOX_PATH = /\/med-spa\/botox(?![\w-])/g;
+const BOTOX_NAME = /BOTOX®(?: Cosmetic)?|\bBOTOX\b|\bBotox\b/g;
+// Allergan's own safety pages (Important Safety Information, Prescribing Information, Medication Guide), exact URLs only.
+const BOTOX_SAFETY_URLS = /https:\/\/www\.botoxcosmetic\.com\/(?=")|https:\/\/www\.rxabbvie\.com\/pdf\/(?:botox-cosmetic_pi|botox_medguide)\.pdf(?=")/g;
+function allowBotox(text, rel) {
+  let t = text.replace(BOTOX_PATH, '');
+  if (onMedSpaPage(rel) || BOTOX_PAGES.includes(rel)) t = t.replace(BOTOX_SAFETY_URLS, '').replace(BOTOX_NAME, '');
+  return t;
+}
+{
+  const INJ = /botox|filler/i;
+  const mustFail = [['BOTOX® Cosmetic', '/menu/'], ['Botox', '/'], ['botox deals', '/med-spa/'], ['filler', '/med-spa/botox/'], ['dermal filler', '/specials/'], ['/med-spa/botox-deals', '/'], ['<a href="https://www.botoxcosmetic.com/deals">', '/specials/'], ['<a href="https://www.botoxcosmetic.com/">', '/menu/']];
+  const mustPass = [['<a href="/med-spa/botox/">BOTOX® Cosmetic</a>', '/locations/san-diego/'], ['Botox Bar Days: BOTOX® Cosmetic', '/specials/'], ['<loc>https://x.com/med-spa/botox/</loc>', '/sitemap.xml'], ['<a href="https://www.botoxcosmetic.com/">ISI</a>', '/med-spa/botox/']];
+  let bad = 0;
+  for (const [s, rel] of mustFail) if (!INJ.test(allowBotox(s, rel))) { console.log(`SELF-TEST: Botox allowance let through ${JSON.stringify(s)} on ${rel}`); bad++; }
+  for (const [s, rel] of mustPass) if (INJ.test(allowBotox(s, rel))) { console.log(`SELF-TEST: Botox allowance blocked ${JSON.stringify(s)} on ${rel}`); bad++; }
+  if (medSpaTermLifted('laser', '/locations/del-mar/') || !medSpaTermLifted('laser', '/locations/san-diego/') || medSpaTermLifted('injectables', '/locations/san-diego/')) { console.log('SELF-TEST: location page term lifts wrong'); bad++; }
+  if (bad) { console.log(`\n✗ Botox allowance self-test failed (${bad})`); process.exit(1); }
+  console.log(`Botox allowance self-test: ${mustFail.length} must-fail and ${mustPass.length} must-pass cases OK`);
+}
 function allowMedSpa(text, rel) {
   let t = text.replace(MED_SPA_ALLOW.vagaro, '').replace(MED_SPA_ALLOW.navLink, '$1$2');
   if (onMedSpaPage(rel)) for (const [re, keep] of MED_SPA_ALLOW.pageOnly) t = t.replace(re, keep);
@@ -120,7 +147,7 @@ for (const f of files) {
     if (robots.length !== 1 || robots[0] !== ROBOTS) { console.log(`ROBOTS meta (${MODE.mode}: want "${ROBOTS}", got ${JSON.stringify(robots)}): ${rel}`); problems++; }
     text = text.replace(/<!--[\s\S]*?-->/g, '');
   }
-  text = allowMedSpa(text, rel);
+  text = allowBotox(allowMedSpa(text, rel), rel);
   for (const id of gatedIds) if (text.includes(id)) { console.log(`GATED SQUARE ID ${id} in ${rel}`); problems++; }
   for (const [re, name] of terms) {
     const m = text.match(re);

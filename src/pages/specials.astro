@@ -23,6 +23,8 @@ import { giftUrl, SPAS } from '../lib/catalog';
 import { graph, orgNode, spaNode, spaId, ORG_ID } from '../lib/schema';
 import { site, SITE_URL } from '../lib/site';
 import { todayLA, longDate } from '../lib/dates';
+import { claimVisible } from '../lib/confirm';
+import medspa from '../data/medspa.json';
 
 const today = todayLA();
 const month = new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' }).format(new Date(today + 'T12:00:00Z'));
@@ -40,6 +42,9 @@ const description = live.length
   ? `${month} specials on ${live.map((o) => o.title).join(' and ')} in San Diego and Del Mar. ${endLine} Book online.`
   : 'Monthly specials on massage, facials and body treatments in San Diego and Del Mar, plus eGift cards. Book online.';
 
+// Botox Bar Days (owner decision 15 Dec 2026, Katy): phone-booked, prices from medspa.json "botox"; hidden after it ends.
+const bx = medspa.botox;
+const botoxOn = claimVisible('med-spa-wording') && today <= bx.special.ends;
 const referLive = site.flags.refer_live;
 const rewardsLive = site.flags.rewards_live;
 
@@ -95,6 +100,24 @@ const jsonLd = ldOffers.length
       </p>
     )}
   </Section>
+
+  {botoxOn && (
+    <Section class="sp-bx" pad="tight" reveal={false} labelledby="bx-title">
+      <article class="sp-bx__card" data-ends={bx.special.ends}>
+        <h2 id="bx-title" class="sp-bx__title">{bx.special.name}: BOTOX® Cosmetic specials through {longDate(bx.special.ends)}</h2>
+        <ul class="sp-bx__list">
+          <li>${bx.special.unit} per unit (regularly ${bx.price_unit})</li>
+          <li>Full Face Special: ${bx.special.full_face} (regularly ${bx.special.full_face_regular}). Face only; the neck and masseters are not included.</li>
+          <li>Mission Valley only. Given by a licensed nurse.</li>
+        </ul>
+        <div class="sp-bx__actions">
+          <a class="btn btn--outline" href={site.phone.tel} data-track="call_click" data-track-props='{"placement":"specials-bx"}'><Icon name="phone" />Call {site.phone.display} to book</a>
+          <a class="link-arrow" href="/med-spa/botox">About BOTOX® Cosmetic<Icon name="arrow-right" /></a>
+        </div>
+        <p class="sp__terms">Offer ends {longDate(bx.special.ends)}. Treatment only after an assessment shows it is right for you. Results vary. Allē members earn points. BOTOX® Cosmetic is a prescription medicine; see the <a href={bx.isi} target="_blank" rel="noopener">Important Safety Information<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+      </article>
+    </Section>
+  )}
 
   <Section class="sp" pad="none" reveal={false} label="This month's specials">
     <ul class="sp__list" role="list">
@@ -192,6 +215,12 @@ const jsonLd = ldOffers.length
 </BaseLayout>
 
 <style>
+  .sp-bx__card { border: 1px solid var(--hairline); border-radius: var(--radius, 16px); padding: clamp(1.25rem, 4vw, 2rem); background: var(--paper); }
+  .sp-bx__title { font-size: clamp(1.4rem, 4vw, 2rem); margin-bottom: 0.75rem; }
+  .sp-bx__list { padding-left: 1.1rem; margin: 0 0 1rem; }
+  .sp-bx__list li { margin-bottom: 0.4rem; }
+  .sp-bx__actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; margin-bottom: 1rem; }
+  .sp-bx__actions .link-arrow { min-height: 44px; display: inline-flex; align-items: center; }
   .sp-hero__h1 { font-size: clamp(2.5rem, 1.5rem + 4vw, 5rem); max-width: 20ch; }
   .sp-hero__lede { margin-top: 1.25rem; }
   .sp-hero__how { display: flex; gap: 0.6rem; align-items: flex-start; margin-top: 1rem; color: var(--text-muted); font-size: var(--fs-label); }

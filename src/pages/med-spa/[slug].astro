@@ -19,6 +19,7 @@ import { claimVisible } from '../../lib/confirm';
 import { MED_SPA_VAGARO_URL } from '../../lib/nav';
 import { graph, orgNode, websiteNode, breadcrumbNode, webPageNode, faqNode, MED_SPA_ORG_DESCRIPTION } from '../../lib/schema';
 import MedSpaHub from '../../components/MedSpaHub.astro';
+import MedSpaBotox from '../../components/MedSpaBotox.astro';
 import medspa from '../../data/medspa.json';
 import '../../styles/pages-b.css';
 
@@ -30,9 +31,10 @@ export function getStaticPaths() {
   return [
     ...medspa.treatments.map((t) => ({ params: { slug: t.slug }, props: { t } })),
     ...medspa.hubs.map((h) => ({ params: { slug: h.slug }, props: { h } })),
+    { params: { slug: medspa.botox.slug }, props: { botox: true } },
   ];
 }
-const { t, h } = Astro.props as { t?: T; h?: H };
+const { t, h, botox } = Astro.props as { t?: T; h?: H; botox?: boolean };
 let PATH = '', others: T[] = [], consultUrl: string | null = null, consult: ReturnType<typeof findLiveService> = null, jsonLd: unknown = null;
 if (t) {
   PATH = `/med-spa/${t.slug}`;
@@ -49,6 +51,7 @@ if (t) {
 }
 ---
 {h && <MedSpaHub h={h} />}
+{botox && <MedSpaBotox />}
 {t && <BaseLayout title={t.title} description={t.description} path={PATH} jsonLd={jsonLd}>
   <PageIntro
     crumbs={[{ name: 'Home', href: '/' }, { name: 'Med Spa', href: '/med-spa' }, { name: t.name }]}
@@ -72,6 +75,7 @@ if (t) {
         <p><strong>Areas:</strong> {t.areas}</p>
         <p><strong>Is it right for me?</strong> {t.who}</p>
         {t.more && <p><a class="tp__hub" href={t.more.href}>{t.more.text}</a></p>}
+        {t.botox_note && <p>{t.botox_note} <a class="tp__hub" href="/med-spa/botox">BOTOX® Cosmetic</a></p>}
       </div>
     </div>
   </Section>
