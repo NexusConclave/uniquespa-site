@@ -46,7 +46,8 @@
         "text": "All laser treatments",
         "href": "/med-spa/light-based-treatments"
       },
-      "intro2": ""
+      "intro2": "",
+      "botox_note": ""
     },
     {
       "slug": "veins-and-redness",
@@ -83,7 +84,8 @@
         "text": "All laser treatments",
         "href": "/med-spa/light-based-treatments"
       },
-      "intro2": ""
+      "intro2": "",
+      "botox_note": ""
     },
     {
       "slug": "sun-spots",
@@ -123,7 +125,8 @@
       "more": {
         "text": "All sun damage and pigmentation treatments",
         "href": "/med-spa/sun-damage"
-      }
+      },
+      "botox_note": ""
     },
     {
       "slug": "fine-lines",
@@ -160,7 +163,8 @@
         "text": "All skin rejuvenation treatments",
         "href": "/med-spa/skin-rejuvenation"
       },
-      "intro2": ""
+      "intro2": "",
+      "botox_note": "For lines that form when you frown, squint or raise your brows, ask about BOTOX® Cosmetic."
     },
     {
       "slug": "acne",
@@ -197,7 +201,8 @@
         "text": "All laser treatments",
         "href": "/med-spa/light-based-treatments"
       },
-      "intro2": ""
+      "intro2": "",
+      "botox_note": ""
     },
     {
       "slug": "light-and-bright",
@@ -237,7 +242,8 @@
       "more": {
         "text": "All skin rejuvenation treatments",
         "href": "/med-spa/skin-rejuvenation"
-      }
+      },
+      "botox_note": ""
     },
     {
       "slug": "everesse",
@@ -276,7 +282,8 @@
       "more": {
         "text": "See all skin tightening options",
         "href": "/med-spa/skin-tightening"
-      }
+      },
+      "botox_note": ""
     },
     {
       "slug": "deep2-facial",
@@ -306,7 +313,8 @@
         "text": "All skin rejuvenation treatments",
         "href": "/med-spa/skin-rejuvenation"
       },
-      "intro2": ""
+      "intro2": "",
+      "botox_note": ""
     }
   ],
   "hubs": [
@@ -379,6 +387,10 @@
         [
           "Laser treatments",
           "/med-spa/light-based-treatments"
+        ],
+        [
+          "BOTOX® Cosmetic",
+          "/med-spa/botox"
         ]
       ],
       "small": "Results vary. A consultation decides whether a treatment is right for you. Everesse is a trademark of Classys.",
@@ -458,6 +470,10 @@
         [
           "Laser treatments",
           "/med-spa/light-based-treatments"
+        ],
+        [
+          "BOTOX® Cosmetic",
+          "/med-spa/botox"
         ]
       ],
       "small": "Results vary. A consultation decides whether a treatment is right for you. Candela, Gentle Pro and Nordlys are trademarks of Candela Corporation.",
@@ -490,6 +506,11 @@
               "href": "/med-spa/fine-lines"
             },
             {
+              "concern": "Lines when you frown, squint or raise your brows",
+              "treatment": "BOTOX® Cosmetic",
+              "href": "/med-spa/botox"
+            },
+            {
               "concern": "Loss of firmness",
               "treatment": "Everesse radiofrequency skin tightening",
               "href": "/med-spa/skin-tightening"
@@ -514,7 +535,7 @@
       "faq": [
         {
           "q": "What is the best skin rejuvenation treatment?",
-          "a": "It depends on your main concern. Spots and redness are treated with light and laser, and loose skin with radiofrequency. Your provider suggests the right one at your consultation."
+          "a": "It depends on your main concern. Spots and redness are treated with light and laser, lines that form when you move your face with BOTOX® Cosmetic, and loose skin with radiofrequency. Your provider suggests the right one at your consultation."
         },
         {
           "q": "Can I combine treatments?",
@@ -541,9 +562,13 @@
         [
           "Laser treatments",
           "/med-spa/light-based-treatments"
+        ],
+        [
+          "BOTOX® Cosmetic",
+          "/med-spa/botox"
         ]
       ],
-      "small": "Results vary. A consultation decides whether a treatment is right for you. Brand names belong to their owners.",
+      "small": "Results vary. A consultation decides whether a treatment is right for you. BOTOX® Cosmetic is a prescription medicine; see Allergan's Important Safety Information. Brand names belong to their owners.",
       "address": "Mission Valley: 2650 Camino del Rio N, Suite 108, San Diego, CA 92108."
     },
     {
@@ -650,5 +675,93 @@
       "small": "Results vary. A consultation decides whether a treatment is right for you. Candela, Gentle Pro and Nordlys are trademarks of Candela Corporation.",
       "address": "Mission Valley: 2650 Camino del Rio N, Suite 108, San Diego, CA 92108."
     }
-  ]
+  ],
+  "botox": {
+    "_note": "Owner decision 15 Dec 2026 (Katy, \"Med spa page copy\", checked with her advisors; Ian approved the rule change). BOTOX Cosmetic may be named and priced on /med-spa/ pages, the /specials/ Botox Bar Days block and the /locations/san-diego/ med spa section only. Booked by phone only (no Square item). Prices quoted by Katy; change only when she quotes new ones.",
+    "slug": "botox",
+    "name": "BOTOX® Cosmetic in Mission Valley",
+    "title": "BOTOX® Cosmetic in Mission Valley",
+    "description": "BOTOX® Cosmetic by Allergan at our Mission Valley med spa in San Diego. Given by a licensed nurse. $11 per unit. Call (858) 293-8900.",
+    "lede": "BOTOX® Cosmetic by Allergan, at our Mission Valley med spa in San Diego, for frown lines, crow's feet and forehead lines. A licensed nurse gives every treatment, under the oversight of our medical director, Dr. Steven Groke. We start with a short assessment to make sure it is right for you.",
+    "what": "BOTOX® Cosmetic is a prescription treatment made by Allergan. It is FDA approved to temporarily improve the look of moderate to severe frown lines, crow's feet and forehead lines, and the vertical bands between the neck and jaw, in adults. It works by relaxing the muscles that cause these lines when you frown, squint or raise your brows.",
+    "why": [
+      "Genuine BOTOX® Cosmetic from Allergan.",
+      "Given by a licensed nurse, with medical director oversight.",
+      "Priced per unit, so you pay only for what you need.",
+      "We are an Allē provider: you earn Allē points with every BOTOX® Cosmetic treatment.",
+      "Easy to reach in Mission Valley, just off I-8."
+    ],
+    "visit": [
+      [
+        "Assessment",
+        "Your nurse asks about your health and goals and looks at how your face moves."
+      ],
+      [
+        "Plan",
+        "You agree on the areas and the number of units before anything starts."
+      ],
+      [
+        "Treatment",
+        "After cleansing, your nurse gives a few small injections. Most people say it feels like a pinch. The treatment itself takes only a few minutes."
+      ],
+      [
+        "After",
+        "You can go back to your day. Your nurse tells you what to avoid for the rest of the day."
+      ]
+    ],
+    "price_unit": 11,
+    "special": {
+      "name": "Botox Bar Days",
+      "ends": "2027-01-31",
+      "unit": 8,
+      "full_face": 489,
+      "full_face_regular": 699
+    },
+    "faq": [
+      {
+        "q": "How soon will I see results?",
+        "a": "It differs from person to person. Your nurse explains what to expect for you at your assessment. Results vary."
+      },
+      {
+        "q": "How long does it last?",
+        "a": "Results are temporary. Your nurse can suggest when to come back."
+      },
+      {
+        "q": "Is there downtime?",
+        "a": "Very little. Most people go straight back to work or errands."
+      },
+      {
+        "q": "How many units will I need?",
+        "a": "It depends on the areas and on how strong your muscles are. Your nurse tells you the number of units and the price before treatment."
+      },
+      {
+        "q": "Do I earn Allē points?",
+        "a": "Yes. Allē is Allergan's loyalty program. Members earn points with each BOTOX® Cosmetic treatment. Terms apply."
+      },
+      {
+        "q": "Where do you offer it?",
+        "a": "Only at our Mission Valley spa in San Diego."
+      }
+    ],
+    "others": [
+      [
+        "Laser for fine lines",
+        "/med-spa/fine-lines"
+      ],
+      [
+        "Skin rejuvenation",
+        "/med-spa/skin-rejuvenation"
+      ],
+      [
+        "Skin tightening",
+        "/med-spa/skin-tightening"
+      ]
+    ],
+    "isi": "https://www.botoxcosmetic.com/",
+    "pi": "https://www.rxabbvie.com/pdf/botox-cosmetic_pi.pdf",
+    "medguide": "https://www.rxabbvie.com/pdf/botox_medguide.pdf",
+    "small": "BOTOX® Cosmetic is a prescription medicine. Treatment only after an assessment shows it is right for you. Results vary. BOTOX® Cosmetic and Allē are trademarks of Allergan, an AbbVie company.",
+    "address": "Mission Valley: 2650 Camino del Rio N, Suite 108, San Diego, CA 92108.",
+    "description_special": "BOTOX® Cosmetic by Allergan at our Mission Valley med spa in San Diego. Given by a licensed nurse. $11 per unit, $8 through January 31. Call (858) 293-8900."
+  }
 }
