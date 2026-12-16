@@ -176,7 +176,9 @@ function setSheetSpa(sp: string | null, opts: { collapse: boolean }) {
 function openSheet(opener: HTMLElement | null) {
   const d = sheet(); if (!d) return;
   const sp = store.get(SPA_KEY);
-  const valid = sp === 'SD' || sp === 'DM' ? sp : null;
+  // Only spas offered on this page (med spa pages list Mission Valley alone); one spa = chosen already.
+  const offered = Array.from(d.querySelectorAll<HTMLInputElement>('input[name="book-spa"]')).map((i) => i.value);
+  const valid = offered.length === 1 ? offered[0] : sp && offered.includes(sp) ? sp : null;
   setSheetSpa(valid, { collapse: !!valid });
   openDialog(d, opener, d.querySelector<HTMLElement>('#book-title'));
 }

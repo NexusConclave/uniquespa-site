@@ -5,20 +5,21 @@
  * Policies · Privacy · Accessibility · Terms · Google review links · Pause motion.
  */
 import { site, addressLine } from '../lib/site';
-import { SPAS, spaBookingUrl } from '../lib/catalog';
-import { TREATMENTS, offerLinks } from '../lib/nav';
+import { spaBookingUrl } from '../lib/catalog';
+import { TREATMENTS, offerLinks, pageSpas } from '../lib/nav';
 import { GUIDES_LIVE, GUIDES_HUB } from '../lib/guides';
 import LotusMark from './LotusMark.astro';
 import SnowCaps from './SnowCaps.astro';
 import Icon from './Icon.astro';
 import MotionToggle from './MotionToggle.astro';
 const year = new Date().getFullYear();
+const spas = pageSpas(Astro.url.pathname);
 ---
 <footer class="site-footer on-dark">
   <div class="container--wide footer__grid">
     <div class="footer__brand">
       <a class="footer__logo" href="/"><LotusMark size={34} /><span class="snowword">Unique Spa House<SnowCaps /></span></a>
-      <p class="footer__tag">Massage, facials and body treatments in San Diego (Mission Valley) and Del Mar.</p>
+      <p class="footer__tag">{spas.length > 1 ? 'Massage, facials and body treatments in San Diego (Mission Valley) and Del Mar.' : 'Massage, facials and body treatments in San Diego (Mission Valley).'}</p>
       <p class="footer__contact">
         <a href={site.phone.tel} data-track="call_click" data-track-props='{"placement":"footer"}'><Icon name="phone" />{site.phone.display}</a>
         <a href={site.sms} data-track="text_click" data-track-props='{"placement":"footer"}'><Icon name="message" />Text us</a>
@@ -26,7 +27,7 @@ const year = new Date().getFullYear();
       </p>
     </div>
 
-    {SPAS.map((sp) => {
+    {spas.map((sp) => {
       const s = site.spas[sp];
       return (
         <div class="footer__spa">

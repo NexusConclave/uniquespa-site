@@ -4,6 +4,7 @@
  */
 import { site } from './site';
 import { claimVisible } from './confirm';
+import { SPAS, type Spa } from './catalog';
 
 /** Unique Med Spa (separate business, books on Vagaro; owner decision 7 Nov 2026). Shown only while confirm.json
  *  "med-spa-wording" is visible (resolved, or PREVIEW), matching the /med-spa page gate. */
@@ -25,6 +26,13 @@ export const SPAS_LINKS: NavLink[] = [
   { label: 'San Diego (Mission Valley)', href: '/locations/san-diego' },
   { label: 'Del Mar', href: '/locations/del-mar' },
 ];
+
+/** Med spa pages are Mission Valley only (Katy, 15 Dec 2026): no Del Mar address, booking or wording on /med-spa/. */
+export function isMedSpaPath(path: string): boolean { return /^\/med-spa(\/|$)/.test(path); }
+export function pageSpas(path: string): Spa[] { return isMedSpaPath(path) ? ['SD'] : SPAS; }
+export function pageSpaLinks(path: string): NavLink[] {
+  return isMedSpaPath(path) ? SPAS_LINKS.filter((l) => l.href !== '/locations/del-mar') : SPAS_LINKS;
+}
 
 export function offerLinks(): NavLink[] {
   const l: NavLink[] = [{ label: 'This month', href: '/specials' }];

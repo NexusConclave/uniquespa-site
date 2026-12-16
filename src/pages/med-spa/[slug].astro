@@ -17,29 +17,39 @@ import { site } from '../../lib/site';
 import { findLiveService, bookUrl } from '../../lib/catalog';
 import { claimVisible } from '../../lib/confirm';
 import { MED_SPA_VAGARO_URL } from '../../lib/nav';
-import { graph, orgNode, websiteNode, breadcrumbNode, webPageNode, faqNode } from '../../lib/schema';
+import { graph, orgNode, websiteNode, breadcrumbNode, webPageNode, faqNode, MED_SPA_ORG_DESCRIPTION } from '../../lib/schema';
+import MedSpaHub from '../../components/MedSpaHub.astro';
 import medspa from '../../data/medspa.json';
 import '../../styles/pages-b.css';
 
 type T = (typeof medspa.treatments)[number];
+type H = (typeof medspa.hubs)[number];
+// Treatment pages and, from 15 Dec 2026, concern hub pages (medspa.hubs: skin tightening, sun damage, ...).
 export function getStaticPaths() {
   if (!claimVisible('med-spa-wording')) return [];
-  return medspa.treatments.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+  return [
+    ...medspa.treatments.map((t) => ({ params: { slug: t.slug }, props: { t } })),
+    ...medspa.hubs.map((h) => ({ params: { slug: h.slug }, props: { h } })),
+  ];
 }
-const { t } = Astro.props as { t: T };
-const PATH = `/med-spa/${t.slug}`;
-const others = medspa.treatments.filter((o) => o.slug !== t.slug);
-const consult = findLiveService(t.consult);
-const consultUrl = consult ? bookUrl(consult.options[0].square_id, 'SD') : null;
-const jsonLd = graph(
-  orgNode(),
-  websiteNode(),
-  webPageNode(PATH, t.name),
-  breadcrumbNode([{ name: 'Home', path: '/' }, { name: 'Med Spa', path: '/med-spa' }, { name: t.name, path: PATH }]),
-  faqNode(t.faq),
-);
+const { t, h } = Astro.props as { t?: T; h?: H };
+let PATH = '', others: T[] = [], consultUrl: string | null = null, consult: ReturnType<typeof findLiveService> = null, jsonLd: unknown = null;
+if (t) {
+  PATH = `/med-spa/${t.slug}`;
+  others = medspa.treatments.filter((o) => o.slug !== t.slug);
+  consult = findLiveService(t.consult);
+  consultUrl = consult ? bookUrl(consult.options[0].square_id, 'SD') : null;
+  jsonLd = graph(
+    orgNode({ description: MED_SPA_ORG_DESCRIPTION }),
+    websiteNode(),
+      webPageNode(PATH, t.name),
+    breadcrumbNode([{ name: 'Home', path: '/' }, { name: 'Med Spa', path: '/med-spa' }, { name: t.name, path: PATH }]),
+    faqNode(t.faq),
+  );
+}
 ---
-<BaseLayout title={t.title} description={t.description} path={PATH} jsonLd={jsonLd}>
+{h && <MedSpaHub h={h} />}
+{t && <BaseLayout title={t.title} description={t.description} path={PATH} jsonLd={jsonLd}>
   <PageIntro
     crumbs={[{ name: 'Home', href: '/' }, { name: 'Med Spa', href: '/med-spa' }, { name: t.name }]}
     title={t.name}
@@ -58,8 +68,10 @@ const jsonLd = graph(
       <div class="b-split__head"><h2 id="what-title">What it <em>is</em></h2></div>
       <div class="b-split__body">
         <p>{t.intro}</p>
+        {t.intro2 && <p>{t.intro2}</p>}
         <p><strong>Areas:</strong> {t.areas}</p>
         <p><strong>Is it right for me?</strong> {t.who}</p>
+        {t.more && <p><a class="tp__hub" href={t.more.href}>{t.more.text}</a></p>}
       </div>
     </div>
   </Section>
@@ -93,10 +105,11 @@ const jsonLd = graph(
     </div>
   </Section>
   <VagaroBook />
-</BaseLayout>
+</BaseLayout>}
 
 <style>
   .tp__machine { max-width: 62ch; }
+  .tp__hub { display: inline-block; min-height: 44px; padding-top: 0.6rem; }
   .tp__h { font-size: 1.35rem; margin-bottom: 0.5rem; }
   .tp__q { font-size: 1.1rem; margin: 1.25rem 0 0.25rem; font-family: inherit; font-weight: 600; }
   .tp__list { padding-left: 1.1rem; margin: 0; }

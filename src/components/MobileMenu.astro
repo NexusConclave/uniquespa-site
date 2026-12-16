@@ -4,7 +4,7 @@
  * Holds Book, Call, Text us and Ask Uni first, then the nav (Treatments, Our spas, Offers shown EXPANDED, About, Contact)
  * and the Pause motion toggle. Esc closes; focus returns to the Menu button (site.ts).
  */
-import { TREATMENTS, SPAS_LINKS, offerLinks, isCurrent } from '../lib/nav';
+import { TREATMENTS, pageSpaLinks, pageSpas, offerLinks, isCurrent } from '../lib/nav';
 import { site } from '../lib/site';
 import LotusMark from './LotusMark.astro';
 import SnowCaps from './SnowCaps.astro';
@@ -13,7 +13,7 @@ import MotionToggle from './MotionToggle.astro';
 const path = Astro.url.pathname;
 const groups = [
   { title: 'Treatments', links: TREATMENTS },
-  { title: 'Our spas', links: SPAS_LINKS },
+  { title: 'Our spas', links: pageSpaLinks(path) },
   { title: 'Offers', links: offerLinks() },
 ];
 ---
@@ -30,7 +30,7 @@ const groups = [
       <a class="btn btn--outline" href={site.sms} data-track="text_click" data-track-props='{"placement":"menu"}'><Icon name="message" />Text us</a>
       <button type="button" class="btn btn--outline" data-open="uni" aria-haspopup="dialog" data-track="chat_open" data-track-props='{"placement":"menu"}'>Ask Uni</button>
     </div>
-    <p class="meta">{site.phone.display} · both spas</p>
+    <p class="meta">{site.phone.display}{pageSpas(path).length > 1 ? ' · both spas' : ''}</p>
   </div>
   <nav aria-label="Main" class="mm__nav">
     {groups.map((g) => (

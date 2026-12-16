@@ -1,0 +1,110 @@
+---
+/**
+ * MedSpaHub — a concern page under /med-spa/ (skin tightening, sun damage, skin rejuvenation, laser treatments).
+ * Copy: src/data/medspa.json "hubs" (Katy, 15 Dec 2026, "Med spa page copy"), minus prices, "free", injectables and
+ * result wording (CLAUDE.md rules 13-15). Mission Valley only. Booking as on the treatment pages: consultation on Square
+ * (San Diego), treatments on Vagaro (Unique Med Spa, a separate business), or call/text.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from './Section.astro';
+import PageIntro from './PageIntro.astro';
+import Icon from './Icon.astro';
+import VagaroBook from './VagaroBook.astro';
+import { site } from '../lib/site';
+import { findLiveService, bookUrl } from '../lib/catalog';
+import { MED_SPA_VAGARO_URL } from '../lib/nav';
+import { graph, orgNode, websiteNode, breadcrumbNode, webPageNode, faqNode, MED_SPA_ORG_DESCRIPTION } from '../lib/schema';
+import medspa from '../data/medspa.json';
+import '../styles/pages-b.css';
+
+type H = (typeof medspa.hubs)[number];
+interface Section { h: string; p?: string[]; list?: string[]; rows?: Array<{ concern: string; treatment: string; href: string }>; link?: { text: string; href: string } }
+const { h } = Astro.props as { h: H };
+const PATH = `/med-spa/${h.slug}`;
+const consult = findLiveService(h.consult);
+const consultUrl = consult ? bookUrl(consult.options[0].square_id, 'SD') : null;
+const sections = h.sections as Section[];
+const jsonLd = graph(
+  orgNode({ description: MED_SPA_ORG_DESCRIPTION }),
+  websiteNode(),
+  webPageNode(PATH, h.name),
+  breadcrumbNode([{ name: 'Home', path: '/' }, { name: 'Med Spa', path: '/med-spa' }, { name: h.name, path: PATH }]),
+  faqNode(h.faq),
+);
+const id = (i: number) => `${h.slug}-s${i}`;
+---
+<BaseLayout title={h.title} description={h.description} path={PATH} jsonLd={jsonLd}>
+  <PageIntro crumbs={[{ name: 'Home', href: '/' }, { name: 'Med Spa', href: '/med-spa' }, { name: h.name }]} title={h.name} lede={h.lede}>
+    <div class="b-actions">
+      {consultUrl && <a class="btn btn--outline" href={consultUrl} target="_blank" rel="noopener" data-track="book_click" data-track-props={JSON.stringify({ spa: 'SD', service: consult!.id, placement: 'med-spa-hub' })}>Book a consultation<span class="sr-only"> in Mission Valley (opens in a new tab)</span><Icon name="arrow-up-right" /></a>}
+      <a class="btn btn--outline" href={MED_SPA_VAGARO_URL} data-vagaro target="_blank" rel="noopener" data-track="book_click" data-track-props='{"placement":"med-spa-hub"}'>Book a treatment<span class="sr-only"> on Vagaro (opens in a new tab)</span><Icon name="arrow-up-right" /></a>
+      <a class="btn btn--outline" href={site.phone.tel} data-track="call_click" data-track-props='{"placement":"med-spa-hub"}'><Icon name="phone" />Call {site.phone.display}</a>
+      <a class="btn btn--outline" href={site.sms} data-track="text_click" data-track-props='{"placement":"med-spa-hub"}'><Icon name="message" />Text us</a>
+    </div>
+  </PageIntro>
+
+  {sections.map((s, i) => (
+    <Section labelledby={id(i)} tone={i % 2 === 0 ? 'paper' : undefined}>
+      {s.rows ? (
+        <>
+          <div class="b-head"><h2 id={id(i)}>{s.h}</h2></div>
+          <ul class="b-cards b-cards--3" role="list">
+            {s.rows.map((r) => (
+              <li><article class="b-card hub__row">
+                <h3 class="hub__concern">{r.concern}</h3>
+                <p>{r.treatment}</p>
+                <p><a class="hub__link" href={r.href}>Learn more<span class="sr-only">: {r.treatment}</span></a></p>
+              </article></li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <div class="b-split">
+          <div class="b-split__head"><h2 id={id(i)}>{s.h}</h2></div>
+          <div class="b-split__body">
+            {s.p?.map((t) => <p>{t}</p>)}
+            {s.list && <ul class="hub__list">{s.list.map((t) => <li>{t}</li>)}</ul>}
+            {s.link && <p><a class="hub__link" href={s.link.href}>{s.link.text}</a></p>}
+          </div>
+        </div>
+      )}
+    </Section>
+  ))}
+
+  <Section labelledby="faq-title" tone={sections.length % 2 === 0 ? 'paper' : undefined}>
+    <div class="b-split">
+      <div class="b-split__head"><h2 id="faq-title">Common <em>questions</em></h2></div>
+      <div class="b-split__body">
+        {h.faq.map((f) => (<><h3 class="hub__q">{f.q}</h3><p>{f.a}</p></>))}
+      </div>
+    </div>
+  </Section>
+
+  <Section labelledby="book-title-hub" pad="tight">
+    <div class="b-end">
+      <h2 id="book-title-hub" class="b-end__title">Book your consultation</h2>
+      <p>Book a 30-minute consultation online, or call or text <a href={site.phone.tel} data-track="call_click" data-track-props='{"placement":"med-spa-hub-end"}'>{site.phone.display}</a>. {h.address}</p>
+      <div class="b-actions">
+        {consultUrl && <a class="btn btn--outline" href={consultUrl} target="_blank" rel="noopener" data-track="book_click" data-track-props={JSON.stringify({ spa: 'SD', service: consult!.id, placement: 'med-spa-hub-end' })}>Book a consultation<span class="sr-only"> in Mission Valley (opens in a new tab)</span><Icon name="arrow-up-right" /></a>}
+      </div>
+      <h3 class="hub__q">Other treatments</h3>
+      <ul class="hub__more" role="list">
+        {h.others.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+        <li><a href="/med-spa">All med spa treatments</a></li>
+      </ul>
+      <p class="b-note">{h.small}</p>
+      <p class="b-note">Medical and aesthetic treatments are provided under the direction of the medical director, Dr. Steven Groke, by a separate business from Unique Spa House. Consultations book online with us; treatments are booked and paid on Vagaro. Please don't share medical details in chat or forms; they're asked at your consultation.</p>
+    </div>
+  </Section>
+  <VagaroBook />
+</BaseLayout>
+
+<style>
+  .hub__concern { font-size: 1.2rem; margin-bottom: 0.25rem; }
+  .hub__q { font-size: 1.1rem; margin: 1.25rem 0 0.25rem; font-family: inherit; font-weight: 600; }
+  .hub__list { padding-left: 1.1rem; margin: 0; }
+  .hub__list li { margin-bottom: 0.4rem; }
+  .hub__link { display: inline-block; min-height: 44px; padding-top: 0.6rem; }
+  .hub__more { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  .hub__more a { display: inline-block; min-height: 44px; padding-top: 0.6rem; }
+</style>

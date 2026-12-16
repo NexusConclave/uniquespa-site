@@ -19,7 +19,7 @@ import { site } from '../../lib/site';
 import { findLiveService, bookUrl } from '../../lib/catalog';
 import { claimVisible } from '../../lib/confirm';
 import { MED_SPA_VAGARO_URL } from '../../lib/nav';
-import { graph, orgNode, breadcrumbNode } from '../../lib/schema';
+import { graph, orgNode, breadcrumbNode, medSpaClinicNode, MED_SPA_ORG_DESCRIPTION } from '../../lib/schema';
 import medspa from '../../data/medspa.json';
 import '../../styles/pages-b.css';
 
@@ -32,11 +32,11 @@ const consults = [
   { id: 'laser-consult', label: 'Laser and light consultation', note: 'Hair removal, veins and redness, sun spots, fine lines, acne, Light & Bright and deep2 facial' },
   { id: 'skin-tightening-consult', label: 'Skin tightening consultation', note: 'Everesse' },
 ].map((c) => { const s = findLiveService(c.id); return { ...c, url: s ? bookUrl(s.options[0].square_id, 'SD') : null }; }).filter((c) => c.url);
-const jsonLd = graph(orgNode(), breadcrumbNode([{ name: 'Home', path: '/' }, { name: 'Med Spa', path: PATH }]));
+const jsonLd = graph(orgNode({ description: MED_SPA_ORG_DESCRIPTION }), medSpaClinicNode(), breadcrumbNode([{ name: 'Home', path: '/' }, { name: 'Med Spa', path: PATH }]));
 ---
 <BaseLayout
-  title="Unique Med Spa | Unique Spa House"
-  description="Consultation-based medical aesthetic treatments by Unique Med Spa Aesthetics Inc. Book on Vagaro or call us."
+  title="Med spa in Mission Valley, San Diego | Unique Med Spa"
+  description="Unique Med Spa in Mission Valley, San Diego: laser hair removal, sun damage and pigmentation laser, skin rejuvenation and radiofrequency skin tightening."
   path={PATH}
   jsonLd={jsonLd}
 >
@@ -45,6 +45,7 @@ const jsonLd = graph(orgNode(), breadcrumbNode([{ name: 'Home', path: '/' }, { n
     title="Unique Med Spa"
     lede="Consultation-based medical aesthetic treatments. Every treatment starts with a consultation."
   >
+    <p class="provider">At our Mission Valley med spa in San Diego we offer laser hair removal, laser and light treatments for sun damage and pigmentation, skin rejuvenation, and radiofrequency skin tightening. All medical treatments are at our Mission Valley spa.</p>
     <p class="provider">Medical and aesthetic treatments are provided by Unique Med Spa Aesthetics Inc under the direction of its medical director, Dr. Steven Groke. Unique Med Spa is a separate business from Unique Spa House; treatments are booked and paid on Vagaro.</p>
     <ConfirmNote id="med-spa-wording" />
     <div class="b-actions">
@@ -83,6 +84,10 @@ const jsonLd = graph(orgNode(), breadcrumbNode([{ name: 'Home', path: '/' }, { n
           </article>
         </li>
       ))}
+    </ul>
+    <h3 class="concern__h">Browse by concern</h3>
+    <ul class="concern" role="list">
+      {medspa.hubs.map((h) => <li><a href={`/med-spa/${h.slug}`}>{h.name.replace(/ in San Diego$/, '').replace(/ treatment$/, '')}</a></li>)}
     </ul>
     <p class="b-note">Treatment names and machines are trademarks of their makers (Candela, Classys and TermoSalud). Results vary from person to person.</p>
   </Section>
@@ -124,5 +129,8 @@ const jsonLd = graph(orgNode(), breadcrumbNode([{ name: 'Home', path: '/' }, { n
   .treat h3 a { color: inherit; text-decoration: none; }
   .treat h3 a:hover { text-decoration: underline; }
   .treat__machine { color: var(--muted, #694E40); font-size: 0.95rem; }
+  .concern__h { font-size: 1.1rem; margin: 2rem 0 0.25rem; font-family: inherit; font-weight: 600; }
+  .concern { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  .concern a { display: inline-block; min-height: 44px; padding-top: 0.6rem; }
   .treat__more { display: inline-block; min-height: 44px; padding-top: 0.6rem; }
 </style>
